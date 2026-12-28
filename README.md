@@ -1,10 +1,15 @@
 # Mr. Brew by Nancynesia
 
-[![Mr. Brew: Classic V60 settings and a five-star journal entry](docs/preview.webp)](https://brew.nancynesia.com/)
+[![Mr. Brew: 185 g of Gayo Natural left after logging a 15 g brew](docs/preview.webp)](https://brew.nancynesia.com/#coffee)
 
-**[Try Classic V60](https://brew.nancynesia.com/?recipe=v60&dose=15&ratio=15&hotTemp=92)** · [Download demo (26s, MP4, Indonesian)](https://raw.githubusercontent.com/Yamastio/brew/main/docs/mr-brew.mp4) · [Run locally](#run-locally) · [Contribute](CONTRIBUTING.md)
+**[Track your beans](https://brew.nancynesia.com/#coffee)** · [Try Classic V60](https://brew.nancynesia.com/?recipe=v60&dose=15&ratio=15&hotTemp=92) · [Run locally](#run-locally) · [Contribute](CONTRIBUTING.md)
 
-Remember exactly how you brewed yesterday’s coffee. Mr. Brew guides each pour, saves your tasting notes on this device and lets you reuse the settings you liked. Free, no account required. Works offline after the first online load.
+How much coffee is left at home? Add a 200 g bag, select it for a 15 g brew and save the brew in your journal. Mr. Brew shows **185 g left** alongside that bag’s tasting history. Free, no account required. Works offline after the first online load.
+
+### Video demo · Bahasa Indonesia · MP4
+
+- [Kopi di rumah sisa berapa gram? (34 detik)](https://raw.githubusercontent.com/Yamastio/brew/main/docs/mr-brew-stok.mp4) — Tambahkan kemasan di [Koleksi → Biji kopi](https://brew.nancynesia.com/#coffee), pilih saat menyeduh, lalu simpan catatan. Stok kemasan itu otomatis berkurang sesuai dosis.
+- [Kopi kemarin enak. Bisa bikin lagi? (26 detik)](https://raw.githubusercontent.com/Yamastio/brew/main/docs/mr-brew.mp4) — Ikuti timer V60, beri nilai, lalu pakai lagi resep favoritmu.
 
 **Bahasa Indonesia:** [Coba V60 Klasik](https://brew.nancynesia.com/?recipe=v60&dose=15&ratio=15&hotTemp=92) dengan 15 g kopi dan 225 g air. Ketuk **Mulai menyeduh**, ikuti timer, lalu **Catat seduhan**. Besok, buka **Jurnal** dan ketuk **Pakai resep**.
 
