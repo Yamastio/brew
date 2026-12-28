@@ -22,9 +22,9 @@
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="icon" href="icon-192.png">
   <link rel="icon" type="image/svg+xml" href="brew.svg">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
   <script defer src="pwa.js?v=8"></script>
-  <script defer src="script.js?v=9"></script>
+  <script defer src="script.js?v=10"></script>
 </head>
 <body>
   <header><a href="#brew" class="brand"><img src="brew.svg" alt="" width="36" height="36">brew<span>.</span></a>
@@ -122,16 +122,20 @@
   </dialog>
   <dialog class="sheet" id="overview" aria-labelledby="overviewTitle">
     <div class="row"><h2 id="overviewTitle" data-i18n="overview"></h2><button data-close data-label="close" autofocus>×</button></div>
-    <div class="overview-clock"><strong id="overviewTime"></strong><span id="overviewNext"></span></div>
+    <div class="overview-summary">
+      <div class="overview-clock"><span id="overviewRecipe"></span><span id="overviewCount"></span></div>
+      <div class="overview-clock"><strong id="overviewTime"></strong><span id="overviewNext"></span></div>
+      <progress id="overviewProgress" aria-labelledby="overviewRecipe" value="0"></progress>
+    </div>
     <div id="overviewScroll" tabindex="0"><ol id="overviewList"></ol></div>
-    <button class="primary" data-close data-i18n="backTimer"></button>
+    <div class="overview-actions"><button id="overviewToggle"></button><button class="primary" data-close data-i18n="backTimer"></button></div>
   </dialog>
   <dialog id="about" class="sheet" aria-labelledby="aboutTitle">
     <div class="row"><h2 id="aboutTitle" data-i18n="about"></h2><button data-close data-label="close">×</button></div>
     <img src="brew.svg" width="76" height="76" alt="">
     <h2>brew. <small>by Nancynesia</small></h2>
     <p>Better coffee, one pour at a time.</p>
-    <p data-i18n="credits"></p><p class="hint">Brew v2.3 · MIT · © 2026 Nancynesia</p>
+    <p data-i18n="credits"></p><p class="hint">Brew v2.4 · MIT · © 2026 Nancynesia</p>
     <a href="https://nancynesia.com/" target="_blank" rel="noopener">nancynesia.com ↗</a>
   </dialog>
   <div class="toast" id="toast" role="status"></div>

@@ -335,6 +335,11 @@
 
   function elapsed() { return running ? base + (performance.now() - startAt) / 1000 : base; }
   let cueRun = 0;
+  const beeps = new Set();
+  function stopBeeps() {
+    for (const osc of beeps) osc.stop();
+    beeps.clear();
+  }
   function showCueStatus(messages = []) {
     if (typeof navigator.vibrate !== 'function') messages.push('noBuzz');
     if (!el.sound.checked && !$('vibration').checked) messages.push('muted');
@@ -360,15 +365,20 @@
       const play = () => {
         if (run !== cueRun || !el.sound.checked) return;
         if (ctx.state !== 'running') return report('blockedSound');
-        for (const delay of [0, 0.32]) {
-          const start = ctx.currentTime + delay;
+        stopBeeps();
+        const now = ctx.currentTime;
+        for (const delay of [0, 0.18, 0.36]) {
+          const start = now + delay;
           const osc = ctx.createOscillator(), gain = ctx.createGain();
-          osc.frequency.value = 880;
+          osc.frequency.value = 1760;
           gain.gain.setValueAtTime(0, start);
-          gain.gain.linearRampToValueAtTime(0.32, start + 0.015);
-          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.26);
+          gain.gain.linearRampToValueAtTime(0.18, start + 0.004);
+          gain.gain.setValueAtTime(0.18, start + 0.085);
+          gain.gain.linearRampToValueAtTime(0, start + 0.1);
           osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(start); osc.stop(start + 0.27);
+          beeps.add(osc);
+          osc.onended = () => { beeps.delete(osc); osc.disconnect(); gain.disconnect(); };
+          osc.start(start); osc.stop(start + 0.1);
         }
         report(test ? 'tested' : '');
       };
@@ -384,7 +394,7 @@
   el.sound.onchange = () => {
     $('mute').setAttribute('aria-pressed',el.sound.checked);
     if (el.sound.checked) alertStep(true);
-    else { cueRun++; showCueStatus(); }
+    else { cueRun++; stopBeeps(); showCueStatus(); }
   };
   const focusMode = $('focusMode');
   document.body.append(focusMode);
@@ -395,24 +405,36 @@
     overview.showModal();
     render();
   };
-  function updateOverview(idx, next, finished) {
+  $('overviewToggle').onclick = () => {
+    if (base >= currentRecipe().endTime) overview.close();
+    el.goBtn.click();
+  };
+  function updateOverview(idx, next, finished, elapsedTime) {
     if (!overview.open) return;
+    const recipe = currentRecipe();
+    $('overviewProgress').max = recipe.endTime;
+    $('overviewProgress').value = elapsedTime;
     $('overviewTime').textContent = `${el.time.textContent} / ${el.targetTime.textContent}`;
-    $('overviewNext').textContent = finished ? t('done') : !running ? t('paused') : `${t('next')} ${$('countdown').textContent}`;
+    $('overviewNext').textContent = finished ? t('done') : !running ? t('paused') : `${t('next')} · ${$('countdown').textContent}`;
+    $('overviewNext').classList.toggle('soon',running && !!next && next.t-elapsedTime <= 5);
+    $('overviewToggle').textContent = el.goBtn.textContent;
     if (overviewIndex === idx) return;
     overviewIndex = idx;
+    $('overviewRecipe').textContent = localized(recipe.name);
+    $('overviewCount').textContent = `${t('step')} ${Math.max(1,idx+1)}/${recipe.steps.length}`;
     const list = $('overviewList');
     list.replaceChildren(...Array.from(el.stepList.children, (step, i) => {
       const row = step.cloneNode(true);
       if (i === idx) row.setAttribute('aria-current','step');
-      const label = i === idx ? 'now' : i === idx-1 ? 'previous' : i === idx+1 && next ? 'next' : null;
+      const label = i === idx ? (finished ? 'done' : 'now') : i === idx-1 ? 'previous' : i === idx+1 && next ? 'next' : null;
       if (label) row.querySelector('.step-copy').prepend(node('b',t(label)));
       return row;
     }));
     const current = list.children[idx];
     if (current) {
       const panel = $('overviewScroll');
-      panel.scrollTop = current.offsetTop - (panel.clientHeight-current.offsetHeight)/2;
+      const room = Math.max(0,panel.clientHeight-current.offsetHeight);
+      panel.scrollTop = current.offsetTop - Math.min(room/2,Math.max(0,room-(current.nextElementSibling?.offsetHeight || 0)));
     }
   }
   function openFocus() {
@@ -472,7 +494,7 @@
     el.nextText.textContent = next ? describe(next) : '';
     $('countdown').parentElement.hidden = !next;
     $('countdown').classList.toggle('urgent',!!next && next.t-e <= 5);
-    updateOverview(idx,next,finished);
+    updateOverview(idx,next,finished,e);
   }
 
   function lockScreen() {
