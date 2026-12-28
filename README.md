@@ -21,6 +21,16 @@ These are adaptations with suggested timings. For Tetsu Kasuya’s 4:6, balance 
 
 Save tasting notes, ratings and favorites, compare brews, or share recipe settings by URL. Sound and vibration have separate controls. Open Brew online once to cache the app for offline use.
 
+## Recipe library
+
+Open **Recipes / Resep** to search by method, brewer or author. Tap a card to load it, or star it for **Collection / Koleksi**. The last saved brew appears above search results when the search field is empty.
+
+Create or duplicate a recipe, enter times as `m:ss` starting at `0:00`, and enter grams per pour. Zero grams marks a wait. Move instructions with the arrows or drag the control group on desktop. The time slots stay fixed. The preview scales pours to dose and ratio. Switch steps support valve and temperature settings. Custom iced recipes use 40% ice. Editor temperatures use Celsius. Duplicating a 4:6 profile captures its current pours.
+
+Use **Export** on a custom recipe and **Import recipe** on another device to transfer JSON. Shared custom links include recipe instructions and parameters in the URL fragment. Anyone with the link can view them. Tap **Save a copy** to keep a shared recipe. Journal entries include a snapshot of the custom recipe; editing the collection leaves past brews intact. Favorites are local to this browser.
+
+Use the top-right settings icon to turn the 3–2–1 countdown on or off. Skip it with **Start now**.
+
 ## Journal privacy and migration
 
 Journal entries stay in browser `localStorage`. Clearing site data removes them. Backups contain private notes in plain text. Keep them outside the repository.

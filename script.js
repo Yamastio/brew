@@ -90,6 +90,7 @@
 
   const COPY = {
     id: {
+      recipes:'Resep',collection:'Koleksi',search:'Cari resep atau alat',create:'+ Buat',recent:'Seduhan terakhir',mine:'Resep saya',duplicate:'Duplikat',edit:'Edit',recipeTitle:'Nama resep',equipment:'Alat',addStep:'+ Tambah langkah',saveRecipe:'Simpan resep',prepare:'Hitung mundur 3–2–1',skip:'Mulai sekarang',stepHelp:'Mulai 0:00. Isi waktu dan gram tiap tuangan (0 untuk jeda). Jumlah air otomatis disesuaikan dengan dosis dan rasio. Langkah selesai ditambahkan otomatis.',instruction:'Instruksi',badRecipe:'Periksa nama, urutan waktu, suhu dan jumlah tuangan. Mulai 0:00, minimal satu tuangan.',emptyRecipes:'Belum ada resep. Buat resep atau tandai favorit di menu Resep.',noResults:'Resep tidak ditemukan.',removeRecipe:'Hapus resep dari koleksi? Riwayat jurnal tetap tersimpan.',exportRecipe:'Ekspor',importRecipe:'Impor resep (.json)',up:'Naik',down:'Turun',invalidRecipe:'File resep tidak valid.',saveCopy:'Simpan salinan',storeFail:'Gagal menyimpan koleksi. Periksa penyimpanan browser.',
       balance:'Rasa', strength:'Kekuatan', lightBody:'Ringan',regular:'Sedang',strong:'Kuat',ice:'Es',icedTotal:'AIR + ES',icePrep:'Masukkan es ke teko, pasang V60 berisi kopi, lalu nolkan timbangan sebelum mulai.',
       backup:'Cadangan jurnal', exportJournal:'Ekspor jurnal (.json)', importJournal:'Impor jurnal',
       backupHint:'File berisi catatan pribadi. Simpan di tempat aman. Impor hanya menambah seduhan baru tanpa menimpa catatan di perangkat ini.',
@@ -105,6 +106,7 @@
       edition: 'PANDUAN SEDUH · VOL. 01', eyebrow: 'PERLAHAN. SEDUH LEBIH BAIK.', heroTitle: 'Cangkir<br><em>berikutnya.</em>', heroCopy: 'Seduhan yang nikmat dimulai dari beberapa keputusan kecil. Atur resep, ikuti ritmenya, lalu sesuaikan dengan seleramu.', chooseRecipe: 'Pilih resep', twoMethods: 'DUA METODE', dialIn: 'Atur seduhan', yourVariables: 'SESUAI SELERAMU', coffeeDose: 'Dosis kopi', ratio: 'Rasio', grind: 'Ukuran gilingan', clicks: 'klik', waterTemp: 'Suhu air', advanced: 'Pengaturan air lanjutan', roomTemp: 'Air suhu ruang', finalTemp: 'Target suhu tuangan akhir', totalWater: 'TOTAL AIR', hotWater: 'Air panas', roomWater: 'Suhu ruang', shareRecipe: 'Bagikan resep', startBrew: 'Mulai menyeduh', brewAlong: 'Panduan seduh', ready: 'SIAP', targetTime: 'TARGET WAKTU', currentStep: 'LANGKAH SEKARANG', pressStart: 'Tekan mulai saat siap', start: 'Mulai', pause: 'Jeda', resume: 'Lanjut', reset: 'Reset', alerts: 'Bunyi & getar tiap langkah', brewJournal: 'Jurnal seduhan', storedLocally: 'TERSIMPAN DI PERANGKAT INI', tastingNote: 'Catatan rasa', notePlaceholder: 'Apa yang terasa di cangkir ini?', saveBrew: 'Simpan seduhan', privacyNote: 'Jurnal tersimpan di browser ini. Tautan berbagi hanya memuat pengaturan resep.', footer: 'Dibuat untuk ritual kecil menikmati kopi.', backTop: 'KE ATAS ↑', next: 'Berikutnya', in: 'dalam', switch: 'Switch', open: 'Buka', close: 'Tutup', step: 'Langkah', saved: 'Seduhan tersimpan.', deleted: 'Catatan dihapus.', copied: 'Tautan resep disalin.', copyFailed: 'Tidak bisa menyalin tautan.', emptyJournal: 'Belum ada catatan. Simpan hasil seduhan untuk mulai membuat jurnal.', noNote: 'Tanpa catatan rasa', delete: 'Hapus catatan', hot: 'panas', cool: 'sejuk', pourLabel: 'Tuang {pour} g · total {total} g', ratioInvalid: 'Rasio harus lebih besar dari 0.'
     },
     en: {
+      recipes:'Recipes',collection:'Collection',search:'Search recipes or brewers',create:'+ New',recent:'Last brew',mine:'My recipes',duplicate:'Duplicate',edit:'Edit',recipeTitle:'Recipe name',equipment:'Brewer',addStep:'+ Add step',saveRecipe:'Save recipe',prepare:'3–2–1 countdown',skip:'Start now',stepHelp:'Start at 0:00. Enter times and grams per pour (0 for a wait). Pours scale to dose and ratio. The finish step is added automatically.',instruction:'Instruction',badRecipe:'Check the name, times, temperatures and pours. Start at 0:00 with at least one pour.',emptyRecipes:'Create a recipe or mark a favorite in Recipes.',noResults:'No recipes found.',removeRecipe:'Delete this recipe from your collection? Journal history will remain.',exportRecipe:'Export',importRecipe:'Import recipe (.json)',up:'Move up',down:'Move down',invalidRecipe:'Invalid recipe file.',saveCopy:'Save a copy',storeFail:'Could not save collection. Check browser storage.',
       balance:'Balance',strength:'Strength',lightBody:'Light',regular:'Medium',strong:'Strong',ice:'Ice',icedTotal:'WATER + ICE',icePrep:'Put ice in the server, add the V60 with grounds, then tare the scale before starting.',
       backup:'Journal backup', exportJournal:'Export journal (.json)', importJournal:'Import journal',
       backupHint:'This file contains private notes. Keep it safe. Import adds new brews without overwriting entries on this device.',
@@ -133,12 +135,12 @@
     try { localStorage.setItem(key,value); } catch { showToast(t('storageIssue')); }
   }
   let language = readPreference('ritual-language') === 'en' ? 'en' : 'id';
-  const preferences = ['theme','unit','sound','vibration','screen','defaultDose','defaultGrind'];
+  const preferences = ['theme','unit','sound','vibration','screen','defaultDose','defaultGrind','prepare'];
   const tags = ['sweet','acidic','bitter','fruity','floral','nutty','clean','balanced'];
   const chosenTags = new Set();
   const temperatures = ['hotTemp','roomTemp','coolTemp'];
   const fields = ['dose','ratio','grind',...temperatures];
-  let pendingRecipe, page;
+  let page, custom;
   function storePrefs() {
     const prefs = {};
     for(const key of preferences) prefs[key] = $(key).type === 'checkbox' ? $(key).checked : $(key).value;
@@ -167,15 +169,20 @@
     RECIPES.kasuya.steps = fourSix($('balance').value,$('strength').value);
   }
   function snapshot() {
-    return Object.fromEntries(activeFields().map(key => [key,temperatures.includes(key) ? readTemp(key) : $(key).value]));
+    const data = Object.fromEntries(activeFields().map(key => [key,temperatures.includes(key) ? readTemp(key) : $(key).value]));
+    if (selected==='custom') data.definition = custom;
+    return data;
   }
   function valid() {
     return activeFields().every(key => $(key).value !== '' && $(key).validity.valid) &&
       (isV60() || (readTemp('roomTemp') <= readTemp('coolTemp') && readTemp('coolTemp') <= readTemp('hotTemp')));
   }
   function navigate() {
-    page = ['notes','settings'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'brew';
-    document.querySelectorAll('.page').forEach(section => section.hidden = section.id !== page);
+    page = ['notes','settings','recipes','collection'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'brew';
+    const library = ['recipes','collection'].includes(page);
+    document.querySelectorAll('.page').forEach(section => section.hidden = section.id !== (library?'library':page));
+    if (library) { $('searchRecipe').value=''; renderLibrary(); }
+    $('settingsLink').setAttribute('aria-current',page==='settings'?'page':'false');
     document.querySelectorAll('.tabs a').forEach(link => link.setAttribute('aria-current',link.hash === '#'+page ? 'page' : 'false'));
     el.shareBtn.hidden = page !== 'brew';
     window.scrollTo(0,0); render();
@@ -187,7 +194,8 @@
   const t = key => COPY[language][key] || COPY.en[key] || key;
   const localized = value => typeof value === 'string' ? value : (value[language] || value.en);
   const boundedNumber = (value, min, max, fallback) => Math.min(max, Math.max(min, Number.isFinite(parseFloat(value)) ? parseFloat(value) : fallback));
-  const currentRecipe = () => RECIPES[selected];
+  const currentRecipe = () => selected==='custom' ? customPlan : RECIPES[selected];
+  const isIced = () => selected==='iced' || (selected==='custom' && custom.brewer==='iced');
   const dose = () => boundedNumber(el.dose.value, 5, 40, 10);
   const ratio = () => boundedNumber(el.ratio.value, 8, 25, 15);
 
@@ -209,9 +217,9 @@
 
   function renderRecipes() {
     $('brewer').textContent = isV60() ? 'HARIO V60' : 'HARIO SWITCH';
-    $('byline').textContent = currentRecipe().author || (isV60() ? (language === 'id' ? '3 tuangan' : '3 pours') : 'Tetsu Kasuya');
+    $('byline').textContent = selected==='custom' ? t('mine') : currentRecipe().author || (isV60() ? (language === 'id' ? '3 tuangan' : '3 pours') : 'Tetsu Kasuya');
     $('picker').querySelector('img').src = isV60() ? 'v60.svg' : 'switch.svg';
-    const iced = selected === 'iced';
+    const iced = isIced();
     $('profile').hidden = selected !== 'kasuya';
     $('advanced').hidden = isV60();
     $('icePrep').hidden = !iced;
@@ -221,42 +229,29 @@
     el.hotWater.previousElementSibling.textContent = t(isV60() && !iced ? 'waterTemp' : 'hotWater');
     $('recipeName').textContent = localized(currentRecipe().name);
     $('duration').textContent = fmt(currentRecipe().endTime);
-    el.recipeOptions.innerHTML = '';
-    Object.keys(RECIPES).forEach(key => {
-      const recipe = RECIPES[key];
-      if (key === 'v60' || key === 'hybrid') el.recipeOptions.append(node('h3', recipe.brewer || 'Hario Switch'));
-      const button = document.createElement('button');
-      button.type = 'button'; button.className = 'recipe-card' + (selected === key ? ' selected' : '');
-      button.setAttribute('aria-pressed', selected === key ? 'true' : 'false');
-      button.innerHTML = '<span class="recipe-icon" aria-hidden="true">◉</span><span><strong>' + localized(recipe.name) + '</strong><small>' + localized(recipe.description) + '</small></span><span class="select-mark" aria-hidden="true">' + (selected === key ? '●' : '○') + '</span>';
-      button.querySelector('.select-mark').textContent = fmt(recipe.endTime);
-      button.querySelector('.select-mark').removeAttribute('aria-hidden');
-      button.addEventListener('click', () => {
-        pendingRecipe = key;
-        for (const card of el.recipeOptions.querySelectorAll('button')) {
-          card.classList.toggle('selected',card === button);
-          card.setAttribute('aria-pressed',card === button);
-        }
-      });
-      el.recipeOptions.appendChild(button);
-    });
+    $('saveCopy').hidden=selected!=='custom' || collection.items.some(isCurrentCopy);
+    if (selected==='custom') setCustom(custom);
+    if (['recipes','collection'].includes(page)) renderLibrary();
   }
 
-  $('picker').onclick = () => { pendingRecipe = selected; renderRecipes(); $('recipes').showModal(); el.recipeOptions.querySelector('.selected').scrollIntoView({block:'nearest'}); };
-  $('confirm').onclick = () => {
-    if (pendingRecipe !== selected) {
-      selected = pendingRecipe;
+  $('picker').onclick = () => { location.hash='recipes'; };
+  function chooseRecipe(key, definition) {
+    if ((running || base>0) && !confirm(t('replaceAsk'))) return;
+    resetTimer();
+    if (key !== selected || definition) {
+      selected = key;
+      if (definition) { setCustom(definition); el.dose.value=definition.dose; }
       el.ratio.value = currentRecipe().totalRatio;
       el.hotTemp.value = displayTemp(currentRecipe().hotTemp ?? 90);
       if (!isV60()) el.coolTemp.value = displayTemp(currentRecipe().coolTemp);
       resetTimer(); renderRecipes(); updateInfo(); saveSettings();
     }
-    $('recipes').close();
-  };
+    location.hash='brew';
+  }
 
   function calcWater() {
     const r = currentRecipe(), grams = dose(), totalRatio = ratio(), total = totalRatio * grams;
-    if (r === RECIPES.iced) {
+    if (isIced()) {
       const ice = Math.round(total*0.4);
       return {total,ice,hot:Math.round(total)-ice,room:0};
     }
@@ -277,10 +272,16 @@
       const saved = JSON.parse(readPreference('ritual-settings') || 'null');
       if (saved) {
         setProfile(saved);
-        if (Object.hasOwn(RECIPES,saved.selected)) selected = saved.selected;
+        if (saved.selected==='custom' && validDefinition(saved.definition)) {setCustom(saved.definition);selected='custom';}
+        else if (Object.hasOwn(RECIPES,saved.selected)) selected = saved.selected;
         ['dose', 'ratio', 'grind', 'hotTemp', 'roomTemp', 'coolTemp'].forEach(key => { if (saved[key] !== undefined) $(key).value = saved[key]; });
       }
-      const params = new URLSearchParams(location.search);
+      const params = recipeParams();
+      if (params.get('recipe')==='custom') {
+        const def=JSON.parse(params.get('definition'));
+        if (!validDefinition(def)) throw Error();
+        setCustom(def); selected='custom';
+      }
       if (Object.hasOwn(RECIPES,params.get('recipe'))) {
         selected = params.get('recipe'); el.hotTemp.value = currentRecipe().hotTemp ?? 90;
         el.ratio.value = currentRecipe().totalRatio;
@@ -288,7 +289,7 @@
         if (!isV60()) el.coolTemp.value = currentRecipe().coolTemp;
       }
       activeFields().forEach(key => { if (fields.includes(key) && params.has(key)) $(key).value = params.get(key); });
-    } catch (_) {}
+    } catch (_) { showToast(t('invalidRecipe')); }
   }
 
   function updateInfo() {
@@ -297,7 +298,7 @@
     el.totalWater.innerHTML = Math.round(water.total) + ' <small>g</small>';
     el.hotWater.textContent = isV60() ? el.hotTemp.value + $('unit').value : (Math.round(water.total)-Math.round(water.room)) + ' ml';
     el.roomWater.textContent = Math.round(water.room) + ' ml';
-    if (selected==='iced') {
+    if (isIced()) {
       el.hotWater.textContent = water.hot + ' g';
       el.roomWater.textContent = water.ice + ' g';
     }
@@ -313,7 +314,7 @@
     const before = r.steps.slice(0, index).reduce((sum, s) => sum + (s.pourRatio || 0), 0);
     const weights = r.steps.reduce((sum,s)=>sum+(s.pourRatio||0),0);
     const water = calcWater();
-    const target = weight => Math.round((weight/weights)*(selected==='iced'?water.hot:water.total));
+    const target = weight => Math.round((weight/weights)*(isIced()?water.hot:water.total));
     const total = target(before + step.pourRatio);
     return {pour:total - target(before), total};
   }
@@ -328,7 +329,10 @@
       const text = localized(step.text).replace('{room}', room);
       const amountsNow = amounts(index);
       const amount = amountsNow && t('pourLabel').replace('{pour}',amountsNow.pour).replace('{total}',amountsNow.total);
-      li.innerHTML = '<span class="step-time">' + step.label + '</span><span class="step-copy">' + text + (amount ? '<small class="pour-amount">' + amount + '</small>' : '') + '<small>' + detail + '</small></span>';
+      const time=node('span',step.label), copy=node('span',text);
+      time.className='step-time'; copy.className='step-copy';
+      if (amount) { const grams=node('small',amount); grams.className='pour-amount'; copy.append(grams); }
+      copy.append(node('small',detail)); li.append(time,copy);
       el.stepList.appendChild(li);
     });
   }
@@ -520,7 +524,8 @@
     const url = new URL(location.href);
     url.search = url.hash = '';
     url.searchParams.set('recipe', selected);
-    for (const [key,value] of Object.entries(snapshot())) url.searchParams.set(key,value);
+    for (const [key,value] of Object.entries(snapshot())) url.searchParams.set(key,key==='definition'?JSON.stringify(value):value);
+    if (selected==='custom') { url.hash='plan='+url.search.slice(1); url.search=''; }
     try { await navigator.clipboard.writeText(url.toString()); showToast(t('copied')); }
     catch (_) { window.prompt(t('copyFailed'), url.toString()); }
   }
@@ -545,7 +550,7 @@
   function validEntry(item) {
     const text = (value,max) => typeof value === 'string' && value.length <= max;
     const number = (value,min,max) => (typeof value === 'number' || (text(value,16) && value.trim())) && Number(value)>=min && Number(value)<=max;
-    return item && text(item.id,100) && item.id && text(item.recipe,40) && Object.hasOwn(RECIPES,item.recipe) &&
+    return item && text(item.id,100) && item.id && text(item.recipe,40) && knownRecipe(item) &&
       (item.recipe !== 'kasuya' || (['balanced','sweet','acidic'].includes(item.balance) && ['lightBody','regular','strong'].includes(item.strength))) &&
       text(item.createdAt,40) && Number.isFinite(Date.parse(item.createdAt)) &&
       number(item.dose,5,40) && number(item.ratio,8,25) && number(item.grind,1,60) && number(item.hotTemp,60,100) &&
@@ -609,6 +614,7 @@
   function reuse(item) {
     if ((running || (base && base < currentRecipe().endTime)) && !confirm(t('replaceAsk'))) return;
     resetTimer(); selected = item.recipe;
+    if (selected==='custom') setCustom(item.definition);
     if (selected==='kasuya') setProfile(item);
     const defaults = {dose:10, ratio:15, grind:28, hotTemp:currentRecipe().hotTemp ?? 90, roomTemp:28, coolTemp:currentRecipe().coolTemp ?? 70};
     for (const [key, fallback] of Object.entries(defaults)) el[key].value = item[key] ?? fallback;
@@ -622,7 +628,7 @@
     const temp = value => value == null ? '—' : unit(displayTemp(value),$('unit').value);
     return {
       date:new Date(item.createdAt).toLocaleDateString(language === 'id' ? 'id-ID' : 'en-GB', {day:'numeric', month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),
-      beans:item.beans, roast:item.roast, method:localized(RECIPES[item.recipe].name) + (item.recipe==='kasuya' ? ` · ${t(item.balance)} · ${t(item.strength)}` : ''), rating:item.rating ? `${item.rating}/5` : '—',
+      beans:item.beans, roast:item.roast, method:item.recipe==='custom'?item.definition.name:localized(RECIPES[item.recipe].name) + (item.recipe==='kasuya' ? ` · ${t(item.balance)} · ${t(item.strength)}` : ''), rating:item.rating ? `${item.rating}/5` : '—',
       coffeeDose:unit(item.dose,'g'), ratio:`1:${item.ratio}`, grind:unit(item.grind,t('clicks')),
       waterTemp:temp(item.hotTemp), roomTemp:temp(item.roomTemp), finalTemp:temp(item.coolTemp), flavors:item.tags?.map(t).join(', '), tastingNote:item.note
     };
@@ -649,7 +655,7 @@
       if (chosenTags.has(key)) chosenTags.delete(key); else chosenTags.add(key);
       event.currentTarget.setAttribute('aria-pressed',chosenTags.has(key));
     },chosenTags.has(key))));
-    const entries = readJournal().filter(item => item && Object.hasOwn(RECIPES,item.recipe));
+    const entries = readJournal().filter(knownRecipe);
     const rated = entries.filter(item=>item.rating);
     const avg = rated.length ? (rated.reduce((sum,item)=>sum+item.rating,0)/rated.length).toFixed(1) : '—';
     $('stats').replaceChildren(node('strong',`${entries.length} ${t('brews')}`),node('strong',`★ ${avg} ${t('avg')}`));
@@ -714,7 +720,7 @@
   };
   $('screen').onchange = () => running && $('screen').checked ? lockScreen() : unlockScreen();
   $('vibration').onchange = () => showCueStatus();
-  for(const key of preferences.slice(0,5)) $(key).addEventListener('change',storePrefs);
+  for(const key of preferences.filter(key=>!key.startsWith('default'))) $(key).addEventListener('change',storePrefs);
   $('apply').onclick = () => {
     for(const key of ['defaultDose','defaultGrind']) {
       $(key).required = true;
@@ -723,11 +729,33 @@
     el.dose.value = $('defaultDose').value; el.grind.value = $('defaultGrind').value;
     storePrefs(); saveSettings(); updateInfo(); location.hash='brew';
   };
+  let preparation;
+  function finishPreparation() {
+    if (!$('prestart').open) return;
+    clearInterval(preparation); $('prestart').close(); openFocus(); startTimer();
+  }
+  $('skip').onclick=finishPreparation;
+  $('prestart').onclose=()=>clearInterval(preparation);
   function beginOrLog() {
     if (!valid()) { $('advanced').open = true; showToast(t('invalid')); return; }
     if (base >= currentRecipe().endTime) {
       closeFocus();
       $('add').click();
+      return;
+    }
+    if (!running && !base && $('prepare').checked) {
+      if (el.sound.checked) {
+        try {
+          audioCtx ||= new (window.AudioContext || window.webkitAudioContext)();
+          audioCtx.resume().catch(()=>showCueStatus(['blockedSound']));
+        } catch { showCueStatus(['blockedSound']); }
+      }
+      const end=performance.now()+3000;
+      $('seconds').textContent='3'; $('prestart').showModal();
+      preparation=setInterval(()=>{
+        const left=Math.ceil((end-performance.now())/1000);
+        if (left<=0) finishPreparation(); else $('seconds').textContent=left;
+      },100);
       return;
     }
     openFocus();
@@ -790,6 +818,200 @@
       if (action === 'minus') unit.prepend(button); else unit.append(button);
     }
   });
+  // A journal entry carries its own recipe so later edits cannot change an old brew.
+  let customPlan, editingId, collection={items:[],pins:[]};
+  const knownRecipe = item => item && (item.recipe==='custom' ? validDefinition(item.definition) : Object.hasOwn(RECIPES,item.recipe));
+  function validDefinition(d) {
+    const range=(v,min,max)=>Number.isFinite(v) && v>=min && v<=max;
+    const text=(s,max)=>typeof s==='string' && s.trim().length>0 && s.length<=max;
+    return d && text(d.name,48) && ['V60','Switch','iced'].includes(d.brewer) &&
+      range(d.dose,5,40) && Number.isInteger(d.dose*2) && range(d.ratio,8,25) && Number.isInteger(d.ratio*2) &&
+      range(d.temp,60,100) && range(d.cool,0,d.temp) && Number.isInteger(d.end) && range(d.end,1,5999) &&
+      Array.isArray(d.steps) && d.steps.length>0 && d.steps.length<=24 && d.steps.every((s,i)=>
+        s && text(s.text,120) && Number.isInteger(s.at) && (i ? s.at>d.steps[i-1].at : s.at===0) && s.at<d.end &&
+        range(s.grams,0,1000) && ['Buka','Tutup'].includes(s.sw) && ['hot','cool'].includes(s.temp)) && d.steps.some(s=>s.grams>0);
+  }
+  function isCurrentCopy(d) { return selected==='custom' && JSON.stringify(d)===JSON.stringify(custom); }
+  function setCustom(d) {
+    custom=d;
+    const switchMode=d.brewer==='Switch';
+    const steps=d.steps.map(s=>({t:s.at,label:fmt(s.at),text:s.text,pourRatio:s.grams,
+      sw:switchMode?s.sw:null,temp:switchMode && (s.grams || s.text.includes('{room}'))?s.temp:s.grams?'hot':null,note:s.grams?t('waterTemp'):t('step')}));
+    const weight=steps.reduce((sum,s)=>sum+s.pourRatio,0);
+    const hot=steps.reduce((sum,s)=>sum+(s.temp==='hot'?s.pourRatio:0),0);
+    if (d.brewer==='iced') steps.push({...RECIPES.iced.steps.at(-1),t:d.end,label:fmt(d.end)});
+    else if (switchMode) steps.push(stage(d.end,0,'Sajikan kopi','Serve coffee','Selesai','Done'));
+    else steps.push(serve(d.end));
+    customPlan={name:d.name,brewer:switchMode?'Switch':'V60',totalRatio:d.ratio,hotRatio:d.ratio*hot/weight,hotTemp:d.temp,coolTemp:d.cool,endTime:d.end,steps};
+  }
+  try {
+    const stored=JSON.parse(readPreference('brew-collection'));
+    if (Array.isArray(stored?.items) && stored.items.every(d=>validDefinition(d) && typeof d.id==='string') && Array.isArray(stored.pins)) collection=stored;
+  } catch {}
+  function persist(items,pins) {
+    try { localStorage.setItem('brew-collection',JSON.stringify({items,pins})); }
+    catch { if ($('editor').open) $('recipeError').textContent=t('storeFail'); else showToast(t('storeFail')); return false; }
+    collection={items,pins}; renderRecipes(); return true;
+  }
+  function renderLibrary() {
+    const {items,pins}=collection, list=el.recipeOptions;
+    $('libraryTitle').textContent=t(page);
+    const search=$('searchRecipe').value.trim().toLowerCase();
+    const recent=readJournal().filter(knownRecipe).at(-1);
+    $('recent').hidden=!recent || !!search || page==='collection';
+    if (recent) {
+      const info=brewDetails(recent);
+      $('recent').replaceChildren(node('small',t('recent')),node('strong',`${info.method} · ${info.coffeeDose} · ${info.ratio}`));
+      $('recent').onclick=()=>reuse(recent);
+    }
+    list.replaceChildren();
+    const groups=new Map([['favorites',[]],['mine',[]],['V60',[]],['Hario Switch',[]]]);
+    const catalog=[...items.map(d=>[d.id,d,true]),...Object.entries(RECIPES)];
+    for (const [key,r,own] of catalog) {
+      const name=localized(r.name), brewer=own?r.brewer:r.brewer||'Hario Switch', pinned=pins.includes(key);
+      const group=pinned?'favorites':own?'mine':brewer;
+      const detail=own?`${brewer} · ${r.dose} g · 1:${r.ratio}`:localized(r.description);
+      if (page==='collection' && !pinned && !own) continue;
+      if (![name,brewer,detail,r.author||(!own&&!r.brewer?'Tetsu Kasuya':'')].join(' ').toLowerCase().includes(search)) continue;
+      const card=node('article','');card.className='library-card';
+      const use=action('',()=>chooseRecipe(own?'custom':key,own?r:null));
+      use.className='recipe-use';use.append(node('strong',name),node('small',`${fmt(own?r.end:r.endTime)} · ${detail}`));
+      if (own?isCurrentCopy(r):selected===key) card.classList.add('selected');
+      const pin=action(pinned?'★':'☆',()=>persist(items,pinned?pins.filter(id=>id!==key):[key,...pins]),pinned);
+      pin.setAttribute('aria-label',`${t('favorites')} · ${name}`);pin.className='pin';
+      const controls=node('div','');controls.className='recipe-controls';
+      if (own) controls.append(action(t('edit'),()=>openEditor(r,r.id)));
+      controls.append(action(t('duplicate'),()=>{
+        const copy=own?r:copyBuiltin(key);
+        openEditor({...copy,name:copy.name.slice(0,38)+(language==='id'?' · Salinan':' · Copy')});
+      }));
+      if (own) controls.append(action(t('exportRecipe'),()=>{
+        const a=node('a','');a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'brew-recipe',version:1,recipe:r})],{type:'application/json'}));
+        a.download='brew-recipe.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+      }),action(language==='id'?'Hapus':'Delete',()=>{
+        if (confirm(t('removeRecipe'))) persist(items.filter(d=>d.id!==key),pins.filter(id=>id!==key));
+      }));
+      card.append(use,pin,controls);groups.get(group).push(card);
+    }
+    for (const [title,cards] of groups) if (cards.length) list.append(node('h3',t(title).replace('♥','★')),...cards);
+    if (!list.children.length) list.append(node('p',t(search?'noResults':'emptyRecipes')));
+  }
+  $('searchRecipe').oninput=renderLibrary;
+  $('saveCopy').onclick=()=>openEditor(custom);
+  window.addEventListener('storage',event=>{
+    if (event.key==='brew-collection') {
+      try {
+        const other=JSON.parse(event.newValue);
+        if (Array.isArray(other?.items) && other.items.every(validDefinition) && Array.isArray(other.pins)) {
+          collection=other;renderRecipes();
+        }
+      } catch {}
+    }
+  });
+  function copyBuiltin(key) {
+    const r=RECIPES[key], grams=el.dose.validity.valid?dose():15, factor=key==='iced'?0.6:1;
+    const sum=r.steps.reduce((n,s)=>n+(s.pourRatio||0),0);
+    return {name:localized(r.name),brewer:key==='iced'?'iced':r.brewer||'Switch',dose:grams,ratio:r.totalRatio,temp:r.hotTemp||90,cool:r.coolTemp||70,end:r.endTime,
+      steps:r.steps.slice(0,-1).map(s=>({at:s.t,text:localized(s.text),grams:+((s.pourRatio||0)*grams*r.totalRatio*factor/sum).toFixed(3),sw:s.sw||'Buka',temp:s.temp||'hot'}))};
+  }
+  const toSeconds=value=>{const [m,s]=value.split(':');return Number(m)*60+Number(s);};
+  function addStep(s) {
+    const row=node('fieldset',''); row.className='custom-step';
+    const at=node('input',''),grams=node('input',''),text=node('input','');
+    at.pattern='[0-9]{1,2}:[0-5][0-9]';at.value=fmt(s.at);at.required=true;at.setAttribute('aria-label','m:ss');
+    Object.assign(grams,{type:'number',min:0,max:1000,step:'any',required:true,value:s.grams});grams.setAttribute('aria-label','g');
+    Object.assign(text,{required:true,maxLength:120,value:s.text,placeholder:t('instruction')});text.setAttribute('aria-label',t('instruction'));
+    const sw=node('select',''),temp=node('select','');
+    sw.add(new Option(t('open'),'Buka'));sw.add(new Option(t('close'),'Tutup'));sw.value=s.sw;
+    temp.add(new Option(t('hot'),'hot'));temp.add(new Option(t('cool'),'cool'));temp.value=s.temp;
+    sw.setAttribute('aria-label','Switch');temp.setAttribute('aria-label',t('waterTemp'));
+    const buttons=node('div','');
+    function move(other) {
+      if (!other) return;
+      const a=other.querySelector('input');[at.value,a.value]=[a.value,at.value];
+      if (other===row.previousElementSibling) other.before(row);else other.after(row);
+      previewPours();
+    }
+    for (const [symbol,label,fn] of [['↑','up',()=>move(row.previousElementSibling)],['↓','down',()=>move(row.nextElementSibling)],['×','delete',()=>{row.remove();previewPours();}]]) {
+      const button=action(symbol,fn);button.setAttribute('aria-label',t(label));buttons.append(button);
+    }
+    const timeLabel=node('label','m:ss'),gramLabel=node('label','g');
+    timeLabel.append(at);gramLabel.append(grams);
+    row.append(timeLabel,gramLabel,buttons,text,sw,temp);$('customSteps').append(row);
+    buttons.draggable=true;
+    buttons.ondragstart=e=>{dragged=row;e.dataTransfer.setData('text/plain',at.value);};
+    buttons.ondragend=()=>{dragged=null;};
+    row.ondragover=e=>{if(dragged) e.preventDefault();};
+    row.ondrop=e=>{
+      if (!dragged || dragged===row) return;
+      e.preventDefault();
+      const times=Array.from($('customSteps').children,r=>r.querySelector('input').value);
+      if (dragged.compareDocumentPosition(row)&Node.DOCUMENT_POSITION_FOLLOWING) row.after(dragged); else row.before(dragged);
+      Array.from($('customSteps').children).forEach((r,i)=>r.querySelector('input').value=times[i]);
+      previewPours();
+    };
+    row.read=()=>({at:toSeconds(at.value),grams:+grams.value,text:text.value.trim(),sw:sw.value,temp:temp.value});
+  }
+  let dragged;
+  function previewPours() {
+    const total=$('customDose').value*$('customRatio').value;
+    const target=Math.round(total)-($('customBrewer').value==='iced'?Math.round(total*0.4):0);
+    const grams=Array.from($('customSteps').children,row=>row.read().grams).filter(n=>n>0);
+    const sum=grams.reduce((a,b)=>a+b,0);
+    let weight=0,previous=0;
+    const pours=grams.map(g=>{weight+=g;const next=Math.round(weight/sum*target);const delta=next-previous;previous=next;return delta;});
+    $('pourPreview').textContent=pours.length?`${pours.join(' + ')} = ${target} g`:'—';
+    $('addStep').disabled=$('customSteps').children.length>=24;
+  }
+  $('recipeForm').oninput=previewPours;
+  function brewerChanged() {
+    const hide=$('customBrewer').value!=='Switch';
+    $('coolField').hidden=$('customCool').disabled=hide;
+    $('customSteps').classList.toggle('no-switch',hide);
+    previewPours();
+  }
+  $('customBrewer').onchange=brewerChanged;
+  $('addStep').onclick=()=>{
+    const steps=$('customSteps'); if (steps.children.length>=24) return;
+    const at=steps.children.length?(steps.lastElementChild.read().at||0)+30:0;
+    addStep({at,grams:0,text:'',sw:'Buka',temp:'hot'});
+    previewPours();
+    if (at>=toSeconds($('endAt').value)) $('endAt').value=fmt(at+30);
+    steps.lastElementChild.querySelectorAll('input')[2].focus();
+  };
+  function openEditor(d,id) {
+    editingId=id;
+    $('editTitle').textContent=id?t('edit'):t('create').replace('+ ','');$('recipeError').textContent='';
+    $('customName').value=d.name;$('customBrewer').value=d.brewer;$('customDose').value=d.dose;
+    $('customRatio').value=d.ratio;$('customTemp').value=d.temp;$('customCool').value=d.cool;$('customCool').required=true;
+    $('endAt').value=fmt(d.end);$('customSteps').replaceChildren();d.steps.forEach(addStep);brewerChanged();
+    $('editor').showModal();$('editor').scrollTop=0;
+  }
+  $('createRecipe').onclick=()=>openEditor({name:'',brewer:'V60',dose:15,ratio:16,temp:92,cool:70,end:150,steps:[
+    {at:0,text:'Bloom',grams:45,sw:'Buka',temp:'hot'},{at:30,text:t('hotWater'),grams:195,sw:'Buka',temp:'hot'}]});
+  $('recipeForm').onsubmit=event=>{
+    event.preventDefault();
+    const d={id:editingId||crypto.randomUUID(),name:$('customName').value.trim(),brewer:$('customBrewer').value,dose:+$('customDose').value,ratio:+$('customRatio').value,temp:+$('customTemp').value,
+      cool:$('customCool').disabled?Math.min(70,+$('customTemp').value):+$('customCool').value,end:toSeconds($('endAt').value),steps:Array.from($('customSteps').children,row=>row.read())};
+    if (!validDefinition(d) || (d.brewer==='Switch' && d.cool<readTemp('roomTemp'))) { $('recipeError').textContent=t('badRecipe');return; }
+    $('searchRecipe').value='';
+    if (persist([d,...collection.items.filter(item=>item.id!==editingId)],collection.pins)) {
+      $('editor').close(); if (!running && !base) chooseRecipe('custom',d);
+    }
+  };
+  $('importRecipe').onclick=()=>$('recipeFile').click();
+  $('recipeFile').onchange=async event=>{
+    const file=event.target.files[0];event.target.value='';if (!file) return;
+    try {
+      if (file.size>65536) throw Error();
+      const data=JSON.parse(await file.text());
+      if (data.format!=='brew-recipe'||data.version!==1||!validDefinition(data.recipe)) throw Error();
+      openEditor(data.recipe);
+    } catch {showToast(t('invalidRecipe'));}
+  };
+  function recipeParams() {
+    return new URLSearchParams(location.hash.startsWith('#plan=')?location.hash.slice(6):location.search);
+  }
   let prefs = {};
   try { prefs = JSON.parse(readPreference('ritual-prefs') || '{}') || {}; } catch {}
   for (const key of preferences) if (key in prefs) {
@@ -799,8 +1021,8 @@
   $('vibration').disabled = !navigator.vibrate;
   $('screen').disabled = !navigator.wakeLock;
   loadSettings();
-  const params = new URLSearchParams(location.search);
-  if (prefs.defaultDose && !params.has('dose')) el.dose.value=prefs.defaultDose;
+  const params = recipeParams();
+  if (prefs.defaultDose && !params.has('dose') && selected!=='custom') el.dose.value=prefs.defaultDose;
   if (prefs.defaultGrind && !params.has('grind')) el.grind.value=prefs.defaultGrind;
   setTemps(temperatures.map(key => Number($(key).value)));
   $('timeline').open = matchMedia('(min-width:900px)').matches;

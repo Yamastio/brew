@@ -22,20 +22,21 @@
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="icon" href="icon-192.png">
   <link rel="icon" type="image/svg+xml" href="brew.svg">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <script defer src="pwa.js?v=8"></script>
-  <script defer src="script.js?v=10"></script>
+  <script defer src="script.js?v=11"></script>
 </head>
 <body>
   <header><a href="#brew" class="brand"><img src="brew.svg" alt="" width="36" height="36">brew<span>.</span></a>
     <button id="shareBtn"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg><span data-i18n="shareRecipe"></span></button>
     <button id="live" hidden></button>
+    <a id="settingsLink" href="#settings" data-label="settings"><svg viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="6" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></a>
   </header>
   <main>
     <section id="brew" class="page">
       <div class="recipe-panel">
         <h1 data-i18n="headline"></h1>
-        <button id="picker" aria-haspopup="dialog">
+        <button id="picker">
           <img src="switch.svg" alt=""><span><small id="brewer"></small><strong id="recipeName"></strong><span><span id="byline"></span> · <b id="duration"></b></span></span>
           <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
         </button>
@@ -58,6 +59,7 @@
         <div class="water"><div><small data-i18n="totalWater"></small><strong id="totalWater"></strong></div><div><span data-i18n="hotWater"></span><b id="hotWater"></b></div><div><span data-i18n="roomWater"></span><b id="roomWater"></b></div></div>
         <p class="hint" id="icePrep" data-i18n="icePrep" hidden></p>
         <div class="cta"><button id="startBrew" class="primary"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg><span></span></button><button id="stop" data-i18n="reset" hidden></button></div>
+        <button id="saveCopy" hidden data-i18n="saveCopy"></button>
       </div>
       <section id="brewPanel">
         <details id="timeline"><summary data-i18n="timeline"></summary><ol id="stepList"></ol></details>
@@ -69,6 +71,13 @@
           <div class="timer-actions"><button id="resetBtn" data-i18n="reset"></button><button id="overviewBtn" aria-haspopup="dialog" aria-controls="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg><span data-i18n="overview"></span></button><button id="goBtn"></button></div>
         </div></dialog>
       </section>
+    </section>
+    <section id="library" class="page" hidden>
+      <h1 id="libraryTitle"></h1>
+      <div class="library-tools"><input type="search" id="searchRecipe" data-i18n-placeholder="search" data-label="search"><button class="primary" id="createRecipe" data-i18n="create"></button></div>
+      <button id="recent" hidden></button>
+      <div id="recipeOptions"></div>
+      <button id="importRecipe" data-i18n="importRecipe"></button><input type="file" hidden id="recipeFile" accept=".json,application/json">
     </section>
     <section class="page" id="notes" hidden>
       <div class="row"><h1 data-i18n="brewJournal"></h1><button class="primary" id="add" data-label="logCup">+</button></div>
@@ -88,6 +97,7 @@
         <label><span data-i18n="soundLabel"></span><input type="checkbox" id="sound" checked></label>
         <label><span data-i18n="vibration"></span><input type="checkbox" id="vibration" checked></label>
         <label><span data-i18n="screen"></span><input type="checkbox" id="screen" checked></label>
+        <label><span data-i18n="prepare"></span><input type="checkbox" id="prepare" checked></label>
         <button id="testCue" data-i18n="testCue"></button><p id="cueStatus" role="status"></p>
       </div>
       <div class="card"><h3 data-i18n="defaults"></h3>
@@ -106,9 +116,28 @@
     </section>
   </main>
   <nav class="tabs"><a href="#brew"><svg viewBox="0 0 24 24"><path d="M3 8h14v7a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 9h2a3 3 0 0 1 0 6h-2M7 2v2m5-2v2"/></svg><span data-i18n="brew"></span></a>
-    <a href="#notes"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18m4-12h4m-4 4h3"/></svg><span data-i18n="journal"></span></a>
-    <a href="#settings"><svg viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="6" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg><span data-i18n="settings"></span></a></nav>
-  <dialog id="recipes" class="sheet" aria-labelledby="choose"><div class="row"><h2 id="choose" data-i18n="chooseRecipe"></h2><button data-close data-label="close">×</button></div><div id="recipeOptions"></div><button id="confirm" class="primary" data-i18n="confirm"></button></dialog>
+    <a href="#recipes"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg><span data-i18n="recipes"></span></a>
+    <a href="#collection"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5Z"/></svg><span data-i18n="collection"></span></a>
+    <a href="#notes"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18m4-12h4m-4 4h3"/></svg><span data-i18n="journal"></span></a></nav>
+  <dialog id="prestart" class="sheet"><h2 data-i18n="prepare"></h2><strong id="seconds" role="timer"></strong><button class="primary" id="skip" data-i18n="skip"></button><button data-close data-i18n="clear"></button></dialog>
+  <dialog id="editor" class="sheet" aria-labelledby="editTitle">
+    <div class="row"><h2 id="editTitle"></h2><button data-close data-label="close">×</button></div>
+    <form id="recipeForm">
+      <label><span data-i18n="recipeTitle"></span><input id="customName" required maxlength="48"></label>
+      <div class="grid">
+        <label><span data-i18n="equipment"></span><select id="customBrewer"><option>V60</option><option>Switch</option><option value="iced">V60 · Iced</option></select></label>
+        <label><span data-i18n="coffeeDose"></span> (g)<input required type="number" id="customDose" min="5" max="40" step="0.5"></label>
+        <label><span data-i18n="ratio"></span> (1:x)<input required type="number" id="customRatio" min="8" max="25" step="0.5"></label>
+        <label><span data-i18n="waterTemp"></span> (°C)<input required type="number" id="customTemp" min="60" max="100" step="any"></label>
+        <label id="coolField"><span data-i18n="finalTemp"></span> (°C)<input type="number" id="customCool" min="0" max="100" step="any"></label>
+      </div>
+      <h3 data-i18n="timeline"></h3><p class="hint" data-i18n="stepHelp"></p><div id="customSteps"></div>
+      <output id="pourPreview"></output>
+      <button type="button" id="addStep" data-i18n="addStep"></button>
+      <label><span data-i18n="targetTime"></span> (m:ss)<input required id="endAt" pattern="[0-9]{1,2}:[0-5][0-9]"></label>
+      <p id="recipeError" role="alert"></p><button class="primary" data-i18n="saveRecipe"></button>
+    </form>
+  </dialog>
   <dialog id="entry" class="sheet" aria-labelledby="logTitle">
     <div class="row"><h2 id="logTitle" data-i18n="logCup"></h2><button data-close data-label="close">×</button></div>
     <form id="noteForm"><strong id="journalRecipe"></strong>
@@ -135,7 +164,7 @@
     <img src="brew.svg" width="76" height="76" alt="">
     <h2>brew. <small>by Nancynesia</small></h2>
     <p>Better coffee, one pour at a time.</p>
-    <p data-i18n="credits"></p><p class="hint">Brew v2.4 · MIT · © 2026 Nancynesia</p>
+    <p data-i18n="credits"></p><p class="hint">Brew v2.5 · MIT · © 2026 Nancynesia</p>
     <a href="https://nancynesia.com/" target="_blank" rel="noopener">nancynesia.com ↗</a>
   </dialog>
   <div class="toast" id="toast" role="status"></div>
