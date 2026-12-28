@@ -14,7 +14,7 @@
     tools.hidden = !ready;
     status.textContent = id ? 'Siap digunakan offline' : 'Ready for offline use';
     button.hidden = installed || (!ios && !promptEvent);
-    button.textContent = id ? 'Pasang Brew' : 'Install Brew';
+    button.textContent = id ? 'Pasang Mr. Brew' : 'Install Mr. Brew';
     help.textContent = id ? 'Di Safari, ketuk Bagikan, pilih Tambah ke Layar Utama, lalu ketuk Tambah.' : 'In Safari, tap Share, choose Add to Home Screen, then tap Add.';
     if (button.hidden) help.hidden = true;
   }
@@ -33,5 +33,5 @@
   navigator.serviceWorker.register('./sw.js').then(async () => {
     await navigator.serviceWorker.ready;
     ready = true; update();
-  }).catch(error => console.warn('Brew offline:', error));
+  }).catch(error => console.warn('Mr. Brew offline:', error));
 })();

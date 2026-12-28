@@ -1,4 +1,4 @@
-/* Brew by Nancynesia. Legacy storage keys preserve journals on the original host. */
+/* Mr. Brew by Nancynesia. Legacy storage keys preserve journals on the original host. */
 (function () {
   'use strict';
 
@@ -100,7 +100,7 @@
       backup:'Cadangan jurnal', exportJournal:'Ekspor jurnal (.json)', importJournal:'Impor jurnal',
       backupHint:'File berisi catatan pribadi. Simpan di tempat aman. Impor hanya menambah seduhan baru tanpa menimpa catatan di perangkat ini.',
       imported:'Seduhan baru yang diimpor:', invalidBackup:'File tidak bisa dibaca atau format jurnal tidak valid. Tidak ada data yang diubah.',
-      about:'Tentang Brew', credits:'Adaptasi metode Tetsu Kasuya (4:6 dan Hybrid), James Hoffmann (Ultimate dan Better 1 Cup), serta Lance Hedrick (1-2-1). Referensi V60 Klasik: Calculate.Coffee. Waktu dan rasio bisa disesuaikan dengan selera. Font DM Sans dan Manrope berlisensi SIL OFL.',
+      about:'Tentang Mr. Brew', credits:'Adaptasi metode Tetsu Kasuya (4:6 dan Hybrid), James Hoffmann (Ultimate dan Better 1 Cup), serta Lance Hedrick (1-2-1). Referensi V60 Klasik: Calculate.Coffee. Waktu dan rasio bisa disesuaikan dengan selera. Font DM Sans dan Manrope berlisensi SIL OFL.',
       overview:'Ikhtisar', backTimer:'Kembali ke timer', previous:'Sebelumnya', now:'Sekarang',
       today:'Hari ini', yesterday:'Kemarin', storageIssue:'Penyimpanan browser tidak tersedia.',
       brew:'Seduh', settings:'Pengaturan', appearance:'Tampilan', system:'Sistem', light:'Terang', dark:'Gelap', language:'Bahasa', unit:'Satuan suhu', soundLabel:'Suara', vibration:'Getaran', screen:'Layar tetap menyala', defaults:'Pengaturan awal', apply:'Gunakan sebagai bawaan', confirm:'Pilih resep ini', resetAsk:'Reset waktu seduh ke 0:00?', all:'Semua', avg:'Rata-rata', brews:'Seduhan', flavors:'Karakter rasa', sweet:'Manis', acidic:'Asam', bitter:'Pahit', fruity:'Buah', floral:'Bunga', nutty:'Kacang', clean:'Bersih', balanced:'Seimbang', total:'Total', muted:'Suara dan getaran nonaktif.', invalid:'Cek dosis, rasio, gilingan dan suhu. Suhu akhir harus di antara suhu ruang dan suhu air panas.',
@@ -121,7 +121,7 @@
       backup:'Journal backup', exportJournal:'Export journal (.json)', importJournal:'Import journal',
       backupHint:'This file contains private notes. Keep it safe. Import adds new brews without overwriting entries on this device.',
       imported:'New brews imported:', invalidBackup:'Unreadable file or invalid journal format. No data changed.',
-      about:'About Brew', credits:'Adapted from Tetsu Kasuya (4:6 and Hybrid), James Hoffmann (Ultimate and Better 1 Cup) and Lance Hedrick (1-2-1). Classic V60 reference: Calculate.Coffee. Times and ratios are starting points. DM Sans and Manrope are licensed under the SIL OFL.',
+      about:'About Mr. Brew', credits:'Adapted from Tetsu Kasuya (4:6 and Hybrid), James Hoffmann (Ultimate and Better 1 Cup) and Lance Hedrick (1-2-1). Classic V60 reference: Calculate.Coffee. Times and ratios are starting points. DM Sans and Manrope are licensed under the SIL OFL.',
       overview:'Overview', backTimer:'Back to timer', previous:'Previous', now:'Now',
       today:'Today', yesterday:'Yesterday', storageIssue:'Browser storage is unavailable.',
       brew:'Brew', settings:'Settings', appearance:'Appearance', system:'System', light:'Light', dark:'Dark', language:'Language', unit:'Temperature unit', soundLabel:'Sound', vibration:'Vibration', screen:'Keep screen awake', defaults:'Brew defaults', apply:'Set as defaults', confirm:'Use this recipe', resetAsk:'Reset brew time to 0:00?', all:'All', avg:'Average', brews:'Brews', flavors:'Flavor notes', sweet:'Sweet', acidic:'Acidic', bitter:'Bitter', fruity:'Fruity', floral:'Floral', nutty:'Nutty', clean:'Clean', balanced:'Balanced', total:'Total', muted:'Sound and vibration are off.', invalid:'Check dose, ratio, grind and temperature. Final temperature must be between room and hot water temperatures.',

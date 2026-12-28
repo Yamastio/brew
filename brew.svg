@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <path fill="#183d32" d="M0 0h512v512H0z"/>
-  <path fill="#f8f6f1" d="M135 115a24 24 0 0 1 48 0v98a128 128 0 1 1-48 100z"/>
-  <path fill="#183d32" d="M181 263h164l-61 76h-42z"/>
-  <path stroke="#183d32" stroke-width="12" stroke-linecap="round" d="M181 249h164m-121 105h78"/>
-  <path fill="#c35e30" d="M263 365c-3 6-17 21-17 30a17 17 0 0 0 34 0c0-9-14-24-17-30"/>
+  <title>Mr.</title>
+  <g transform="translate(12 12) scale(.953125)">
+  <path fill="#f8f6f1" d="M72 354V154h53l54 110 54-110h52v200h-46V235l-44 89h-33l-44-89v119zM308 354V205h44v25c11-20 30-30 55-28v45c-33-3-53 12-53 44v63z"/>
+  <circle cx="413" cy="330" r="27" fill="#ef8856"/>
+  </g>
 </svg>

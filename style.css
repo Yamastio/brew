@@ -18,13 +18,13 @@ header,main{width:min(100%,600px);margin:auto;padding:0 var(--pad)}
 header,.row,.focus-head,.upcoming,.water,.card label{display:flex;justify-content:space-between;align-items:center;gap:10px}
 header{height:64px}
 .brand{font:800 26px Manrope;letter-spacing:-1.6px;gap:0}
-.brand img{border-radius:50%;margin-right:8px}
+.brand img{border-radius:12px;margin-right:7px;outline:1px solid #f8f6f126;outline-offset:-1px}
 #aboutBtn{width:100%;color:var(--muted)}
 #about img{margin:16px 0 8px;border-radius:22px}
 #about p{margin:12px 0;line-height:1.5}
 #about small{font-size:14px;letter-spacing:0;color:var(--muted)}
 #backupStatus:empty{display:none}
-.brand span,h1 em,#stars,#journalRecipe{color:var(--accent)}
+h1 em,#stars,#journalRecipe{color:var(--accent)}
 #shareBtn,#live{font-size:14px;color:var(--muted)}
 #shareBtn svg{width:18px}
 h1{font:normal clamp(31px,8.8vw,44px)/1.12 Georgia,serif;letter-spacing:-.045em;margin:10px 0 18px}

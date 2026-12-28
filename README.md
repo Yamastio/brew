@@ -1,8 +1,8 @@
-# brew. by Nancynesia
+# Mr. Brew by Nancynesia
 
 Better coffee, one pour at a time.
 
-[Open Brew](https://brew.nancynesia.com/) · [Try Classic V60](https://brew.nancynesia.com/?recipe=v60&dose=15&ratio=15&hotTemp=92)
+[Open Mr. Brew](https://brew.nancynesia.com/) · [Try Classic V60](https://brew.nancynesia.com/?recipe=v60&dose=15&ratio=15&hotTemp=92)
 
 Mobile-first coffee guide in Indonesian and English. Adjust dose, ratio, grind and water temperature, then follow the timer. Open **Overview / Ikhtisar** to see previous and upcoming pours while the clock runs.
 
@@ -19,7 +19,7 @@ Mobile-first coffee guide in Indonesian and English. Adjust dose, ratio, grind a
 
 These are adaptations with suggested timings. For Tetsu Kasuya’s 4:6, balance changes the first two pours (40% combined). Strength splits the remaining 60% into one, two or three pours. Ultimate and Better 1 Cup adapt James Hoffmann’s methods; 1-2-1 adapts Lance Hedrick’s long bloom. For iced coffee, put 40% of the water weight in the server as ice and tare before pouring. Scale targets count hot water only.
 
-Save tasting notes, ratings and favorites, compare brews, or share recipe settings by URL. Sound and vibration have separate controls. Open Brew online once to cache the app for offline use.
+Save tasting notes, ratings and favorites, compare brews, or share recipe settings by URL. Sound and vibration have separate controls. Open Mr. Brew online once to cache the app for offline use.
 
 ## Recipe library
 
@@ -57,10 +57,10 @@ Journal JSON includes the bag collection. Keep the backup private. Imports skip 
 
 Journal entries stay in browser `localStorage`. Clearing site data removes them. Backups contain private notes in plain text. Keep them outside the repository.
 
-Each domain has separate storage. To bring a Ritual journal to Brew:
+Each domain has separate storage. To bring a Ritual journal to Mr. Brew:
 
 1. In the original browser profile, open [old settings](https://ritual-brew.pages.dev/#settings) and select **Export journal (.json) / Ekspor jurnal (.json)**.
-2. Open [Brew settings](https://brew.nancynesia.com/#settings), select **Import journal / Impor jurnal** and choose the saved file.
+2. Open [Mr. Brew settings](https://brew.nancynesia.com/#settings), select **Import journal / Impor jurnal** and choose the saved file.
 3. Check the journal. Import skips existing IDs and leaves the original journal intact. Later edits do not sync across domains.
 
 ## Run locally
