@@ -1,9 +1,9 @@
 // Bump the revision whenever the offline bundle changes.
 const prefix = `ritual:${self.registration.scope}:`;
-const revision = '17';
+const revision = '18';
 const version = prefix + revision;
 const files = [
-  './', 'style.css?v=17', 'script.js?v=17', 'pwa.js?v=17', 'v60.svg', 'brew.svg?v=17',
+  './', 'style.css?v=18', 'script.js?v=18', 'qrcode.js?v=18', 'brew-card.js?v=18', 'pwa.js?v=17', 'v60.svg', 'brew.svg?v=17',
   'switch.svg', 'manifest.webmanifest', 'dm-sans.woff2', 'manrope.woff2',
   'icon-180.png?v=17', 'icon-192.png?v=17', 'icon-512.png?v=17'
 ].map(file => new URL(file, self.registration.scope).href);
@@ -23,13 +23,14 @@ self.addEventListener('install', event => {
     }
     const home = await fresh(files[0]);
     const html = await home.clone().text();
-    if (!files.slice(1,4).every(url => html.includes(`"${url.slice(files[0].length)}"`))) {
+    const scripts = files.slice(1,6);
+    if (!scripts.every(url => html.includes(`"${url.slice(files[0].length)}"`))) {
       throw new Error('Brew: incompatible HTML and assets');
     }
     const cache = await caches.open(version);
     await Promise.all([
-      ...files.slice(1,4).map(async url => cache.put(url, await fresh(url))),
-      cache.addAll(files.slice(4).map(url => new Request(url, {cache:'reload'})))
+      ...scripts.map(async url => cache.put(url, await fresh(url))),
+      cache.addAll(files.slice(6).map(url => new Request(url, {cache:'reload'})))
     ]);
     await cache.put(files[0], home);
     await self.skipWaiting();

@@ -19,6 +19,14 @@ How much coffee is left at home? Add a 200 g bag, select it for a 15 g brew and 
 2. Start the timer. Pour 45 g, then add 90 g twice. The timer shows both the next addition and the total on your scale.
 3. Rate the cup and write one tasting note. Reuse the recipe from your journal, or try **Dial-In** to adjust one variable.
 
+## Share a Brew Card
+
+<img src="docs/brew-card.png" width="270" alt="Example Brew Card for Gayo Natural, a 15 g Classic V60 with recipe QR">
+
+Open **Journal / Jurnal → Brew Card** on a saved cup. Preview the 1080 × 1920 PNG, then save it or use the system share sheet on supported devices. The image is generated locally, even offline. The bean name, linked roaster, roast, brew settings, rating and flavor tags can appear in the image. Check the preview: long text is shortened. Private tasting notes are opt-in.
+
+The optional QR opens the recipe on brew.nancynesia.com. It excludes journal notes, ratings, bean inventory and IDs. Custom recipes require opting in because the QR includes the recipe name and steps. Links longer than 1,000 characters are omitted.
+
 ## Recipes
 
 Mobile-first coffee guide in Indonesian and English. Adjust dose, ratio, grind and water temperature, then follow the timer. Open **Overview / Ikhtisar** to see previous and upcoming pours while the clock runs.
@@ -98,12 +106,14 @@ Production uses Cloudflare Pages Direct Upload. Git pushes do not deploy. With W
 
 ```sh
 out=$(mktemp -d)
-git archive HEAD -- index.html style.css script.js pwa.js sw.js manifest.webmanifest \
-  '*.svg' '*.png' '*.woff2' '*-LICENSE.txt' LICENSE | tar -x -C "$out"
+git archive HEAD -- index.html style.css script.js pwa.js sw.js brew-card.js qrcode.js manifest.webmanifest \
+  '*.svg' 'icon-*.png' preview.png '*.woff2' '*-LICENSE.txt' LICENSE | tar -x -C "$out"
 npx wrangler@4 pages deploy "$out" --project-name YOUR_PROJECT --branch main
 ```
 
 ## Credits
+
+Offline QR generation: [qrcode-generator 2.0.4](https://www.npmjs.com/package/qrcode-generator/v/2.0.4) by Kazuhiko Arase (MIT, see [license](qrcode-LICENSE.txt)).
 
 Hybrid recipes adapted from Tetsu Kasuya’s methods. Classic V60 reference: [Calculate.Coffee](https://calculate.coffee/v60/classic).
 

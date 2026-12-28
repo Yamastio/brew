@@ -78,6 +78,13 @@ li.active{background:var(--sage)}
 .tabs a[aria-current=page]:before{content:'';position:absolute;top:7px;width:50px;height:30px;border-radius:30px;background:var(--sage);z-index:-1}
 dialog{color:inherit;background:var(--paper);border:none;padding:0}
 dialog::backdrop{background:#071b15a6;backdrop-filter:blur(4px)}
+#cardPreview{display:block;width:min(100%,29dvh);height:auto;margin:10px auto;border-radius:14px;background:var(--sage)}
+#brewCard label{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px}
+#brewCard input{width:20px;height:20px;accent-color:var(--primary);flex:none}
+#cardStatus{font-size:14px;margin:6px 0 12px}
+.cardActions{display:flex;gap:10px}
+.cardActions button{flex:1;min-height:48px}
+#saveCard{background:var(--sage)}
 .sheet{margin:auto auto 0;width:min(100%,550px);max-width:100%;max-height:92dvh;padding:14px var(--pad) calc(20px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;overscroll-behavior:contain}
 .sheet:before{content:'';display:block;margin:0 auto 8px;width:40px;height:4px;border-radius:4px;background:var(--line)}
 .row button,#exitFocus,#mute{min-width:48px;width:48px;font-size:28px;font-weight:400}

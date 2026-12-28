@@ -22,9 +22,11 @@
   <link rel="apple-touch-icon" href="icon-180.png?v=17">
   <link rel="icon" href="icon-192.png?v=17">
   <link rel="icon" type="image/svg+xml" href="brew.svg?v=17">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
   <script defer src="pwa.js?v=17"></script>
-  <script defer src="script.js?v=17"></script>
+  <script defer src="qrcode.js?v=18"></script>
+  <script defer src="brew-card.js?v=18"></script>
+  <script defer src="script.js?v=18"></script>
 </head>
 <body>
   <header><a href="#brew" class="brand" aria-label="Mr. Brew"><img src="brew.svg?v=17" alt="Mr." width="40" height="40">Brew</a>
@@ -173,6 +175,14 @@
       <p id="bagError" role="alert"></p><button class="primary" data-i18n="saveBag"></button>
     </form>
   </dialog>
+  <dialog id="brewCard" class="sheet" aria-labelledby="cardTitle">
+    <div class="row"><h2 id="cardTitle">Brew Card</h2><button data-close data-label="close">×</button></div>
+    <img id="cardPreview" alt="Brew Card" width="1080" height="1920">
+    <label><input type="checkbox" id="cardNotes"><span data-i18n="includeNotes"></span></label>
+    <label><input type="checkbox" id="cardQR"><span id="qrLabel"></span></label>
+    <p class="hint" role="status" id="cardStatus"></p>
+    <div class="cardActions"><button id="saveCard" data-i18n="saveCard"></button><button class="primary" id="shareCard" data-i18n="sendCard"></button></div>
+  </dialog>
   <dialog id="entry" class="sheet" aria-labelledby="logTitle">
     <div class="row"><h2 id="logTitle" data-i18n="logCup"></h2><button data-close data-label="close">×</button></div>
     <form id="noteForm"><strong id="journalRecipe"></strong>
@@ -210,7 +220,7 @@
     <img src="brew.svg?v=17" width="76" height="76" alt="">
     <h2>Mr. Brew <small>by Nancynesia</small></h2>
     <p>Better coffee, one pour at a time.</p>
-    <p data-i18n="credits"></p><p class="hint">Mr. Brew v2.8.1 · MIT · © 2026 Nancynesia</p>
+    <p data-i18n="credits"></p><p class="hint">Mr. Brew v2.9 · MIT · © 2026 Nancynesia</p>
     <a href="https://nancynesia.com/" target="_blank" rel="noopener">nancynesia.com ↗</a>
   </dialog>
   <div class="toast" id="toast" role="status"></div>

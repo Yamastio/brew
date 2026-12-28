@@ -90,6 +90,7 @@
 
   const COPY = {
     id: {
+      includeNotes:'Sertakan catatan rasa pribadi',saveCard:'Unduh PNG',sendCard:'Bagikan',recipeQR:'QR resep',customQR:'QR resep termasuk nama dan semua langkah pribadi',cardFallback:'Unduh PNG untuk dibagikan dari galeri.',cardError:'Gagal membuat kartu. Coba lagi.',qrLong:'Resep terlalu panjang untuk QR. Kartu dibuat tanpa QR.',scanCard:'Pindai untuk mencoba resep',cardDose:'Kopi',cardGrind:'Gilingan',cardTemp:'Suhu air',cardRatio:'Rasio',cardTaste:'Karakter rasa',cardReady:'Periksa isi kartu sebelum membagikan.',
       insights:'Insight',period:'Periode statistik',weekRange:'7 hari',monthRange:'30 hari',consumed:'Kopi terpakai',activeDays:'Hari aktif',activity:'Aktivitas seduh',lastYear:'12 bulan terakhir',calendar:'Kalender seduh',calendarRange:'13 minggu terakhir, termasuk minggu ini',ratingTrend:'Tren nilai rasa',ratedCount:'seduhan dinilai',topMethods:'Resep terpopuler',topBeans:'Biji kopi terpopuler',rankHint:'Urutan berdasarkan jumlah seduhan. ♥ menunjukkan jumlah favorit.',tagHint:'Jumlah seduhan per karakter. Satu seduhan bisa punya beberapa karakter.',dialStats:'Hasil Dial-In',improved:'Naik',unchanged:'Tetap',declined:'Turun',unpaired:'Tanpa pasangan nilai',dialHintStats:'Persentase percobaan dengan nilai lebih tinggi dari seduhan awal. Hanya pasangan dengan dua nilai yang dihitung.',noPeriod:'Tidak ada seduhan pada periode ini. Coba periode lain.',noMetric:'Belum ada data.',noRatings:'Beri nilai seduhan untuk melihat tren.',noTrials:'Belum ada percobaan Dial-In pada periode ini.',low:'Sedikit',high:'Banyak',averageScore:'Nilai rata-rata',daily:'Per hari',monthly:'Per bulan',
       tasteQuestion:'Apa yang ingin kamu perbaiki?',tooSour:'Terlalu asam',tooBitter:'Terlalu pahit',tooWeak:'Terlalu encer',tooStrong:'Terlalu pekat',dryCup:'Sepat',flatCup:'Kurang manis',justRight:'Sudah pas',
       reverseClicks:'Di grinder saya, angka lebih besar berarti lebih halus.',applyDial:'Terapkan ke seduhan berikutnya',undoTrial:'Kembalikan',dialHint:'Coba satu perubahan dengan biji yang sama. Saran ini titik awal; catatan lama tetap utuh.',
@@ -111,6 +112,7 @@
       edition: 'PANDUAN SEDUH · VOL. 01', eyebrow: 'PERLAHAN. SEDUH LEBIH BAIK.', heroTitle: 'Cangkir<br><em>berikutnya.</em>', heroCopy: 'Seduhan yang nikmat dimulai dari beberapa keputusan kecil. Atur resep, ikuti ritmenya, lalu sesuaikan dengan seleramu.', chooseRecipe: 'Pilih resep', twoMethods: 'DUA METODE', dialIn: 'Atur seduhan', yourVariables: 'SESUAI SELERAMU', coffeeDose: 'Dosis kopi', ratio: 'Rasio', grind: 'Ukuran gilingan', clicks: 'klik', waterTemp: 'Suhu air', advanced: 'Pengaturan air lanjutan', roomTemp: 'Air suhu ruang', finalTemp: 'Target suhu tuangan akhir', totalWater: 'TOTAL AIR', hotWater: 'Air panas', roomWater: 'Suhu ruang', shareRecipe: 'Bagikan resep', startBrew: 'Mulai menyeduh', brewAlong: 'Panduan seduh', ready: 'SIAP', targetTime: 'TARGET WAKTU', currentStep: 'LANGKAH SEKARANG', pressStart: 'Tekan mulai saat siap', start: 'Mulai', pause: 'Jeda', resume: 'Lanjut', reset: 'Reset', alerts: 'Bunyi & getar tiap langkah', brewJournal: 'Jurnal seduhan', storedLocally: 'TERSIMPAN DI PERANGKAT INI', tastingNote: 'Catatan rasa', notePlaceholder: 'Apa yang terasa di cangkir ini?', saveBrew: 'Simpan seduhan', privacyNote: 'Jurnal tersimpan di browser ini. Tautan berbagi hanya memuat pengaturan resep.', footer: 'Dibuat untuk ritual kecil menikmati kopi.', backTop: 'KE ATAS ↑', next: 'Berikutnya', in: 'dalam', switch: 'Switch', open: 'Buka', close: 'Tutup', step: 'Langkah', saved: 'Seduhan tersimpan.', deleted: 'Catatan dihapus.', copied: 'Tautan resep disalin.', copyFailed: 'Tidak bisa menyalin tautan.', emptyJournal: 'Belum ada catatan. Simpan hasil seduhan untuk mulai membuat jurnal.', noNote: 'Tanpa catatan rasa', delete: 'Hapus catatan', hot: 'panas', cool: 'sejuk', pourLabel: 'Tuang {pour} g · total {total} g', ratioInvalid: 'Rasio harus lebih besar dari 0.'
     },
     en: {
+      includeNotes:'Include private tasting notes',saveCard:'Save PNG',sendCard:'Share',recipeQR:'Recipe QR code',customQR:'Recipe QR including name and all custom steps',cardFallback:'Save the PNG to share from your gallery.',cardError:'Could not create card. Try again.',qrLong:'Recipe too long for QR. Card created without QR.',scanCard:'Scan to try this recipe',cardDose:'Coffee',cardGrind:'Grind',cardTemp:'Water temp',cardRatio:'Ratio',cardTaste:'Flavor profile',cardReady:'Check the preview before sharing.',
       insights:'Insights',period:'Statistics period',weekRange:'7 days',monthRange:'30 days',consumed:'Coffee used',activeDays:'Active days',activity:'Brew activity',lastYear:'Last 12 months',calendar:'Brew calendar',calendarRange:'Last 13 weeks, including this week',ratingTrend:'Rating trend',ratedCount:'rated brews',topMethods:'Most brewed recipes',topBeans:'Most brewed beans',rankHint:'Ranked by brew count. ♥ shows how many were marked as favorites.',tagHint:'Brews per flavor. A brew can have multiple flavors.',dialStats:'Dial-In results',improved:'Higher',unchanged:'Same',declined:'Lower',unpaired:'Missing rating pair',dialHintStats:'Share of trials rated higher than their original brew. Only pairs with both ratings count.',noPeriod:'No brews in this period. Try another range.',noMetric:'No data yet.',noRatings:'Rate a brew to see the trend.',noTrials:'No Dial-In trials in this period.',low:'Less',high:'More',averageScore:'Average rating',daily:'Daily',monthly:'Monthly',
       tasteQuestion:'What would you like to improve?',tooSour:'Too sour',tooBitter:'Too bitter',tooWeak:'Too weak',tooStrong:'Too strong',dryCup:'Astringent',flatCup:'Not sweet enough',justRight:'Just right',
       reverseClicks:'On my grinder, higher numbers mean a finer grind.',applyDial:'Apply to next brew',undoTrial:'Restore',dialHint:'Try one change with the same beans. This is a starting point. The original entry stays intact.',
@@ -938,11 +940,18 @@
           $('comparison').focus();$('comparison').scrollIntoView();
         }));
       }
-      buttons.append(remove);
+      const cardButton=action('Brew Card',()=>openBrewCard(item));
+      cardButton.setAttribute('aria-haspopup','dialog');
+      buttons.append(cardButton,remove);
       row.append(content,favorite,buttons); el.journalList.appendChild(row);
     });
   }
 
+  function openBrewCard(item) {
+    const bag=readBags().find(b=>b.id===item.bagId);
+    const switchMode=item.recipe==='custom'?item.definition.brewer==='Switch':RECIPES[item.recipe].brewer!=='V60';
+    showBrewCard({item,info:brewDetails(item),roaster:bag?.roaster,switchMode,t});
+  }
   $('all').onclick = () => {onlyFavorites=false; renderJournal();};
   el.languageBtn.onchange = () => {language=el.languageBtn.value;writePreference('ritual-language',language);translatePage();};
   $('add').onclick = () => {
