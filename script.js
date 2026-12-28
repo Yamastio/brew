@@ -2,6 +2,21 @@
 (function () {
   'use strict';
 
+  const fmt = sec => Math.floor(sec / 60) + ':' + String(Math.floor(sec % 60)).padStart(2, '0');
+  function stage(t, pourRatio, id, en, noteId, noteEn = noteId) {
+    return {t, label:fmt(t), pourRatio, temp:pourRatio ? 'hot' : null, text:{id,en}, note:{id:noteId,en:noteEn}};
+  }
+  const bloom = (weight, seconds) => stage(0,weight,'Basahi semua bubuk, putar V60 perlahan','Wet the grounds and gently swirl',`Bloom ${seconds} dtk`,`Bloom ${seconds}s`);
+  const drain = t => stage(t,0,'Putar V60 perlahan, biarkan air turun','Gently swirl and let drain','Drawdown');
+  const serve = t => stage(t,0,'Angkat V60 dan sajikan','Lift the V60 and serve','Target waktu','Target time');
+  function fourSix(balance, strength) {
+    const first = {sweet:15,balanced:20,acidic:25}[balance];
+    const count = {lightBody:1,regular:2,strong:3}[strength];
+    return [stage(0,first,'Basahi seluruh bubuk kopi','Wet all the grounds','Bloom'),
+      stage(45,40-first,'Tuang memutar hingga 40%','Pour in circles to 40%','Rasa','Balance'),
+      ...Array.from({length:count},(_,i)=>stage(90+i*45,60/count,'Tuang setelah air surut','Pour once the bed drains','Kekuatan','Strength')),
+      serve(90+(count-1)*45+30)];
+  }
   const RECIPES = {
     v60: {
       name: { id: 'V60 Klasik', en: 'Classic V60' },
@@ -14,6 +29,35 @@
         { t: 105, label: '1:45', text: { id: 'Biarkan air menetes sampai habis', en: 'Let the coffee finish draining' }, note: { id: 'Drawdown', en: 'Drawdown' } },
         { t: 150, label: '2:30', text: { id: 'Angkat V60 dan sajikan', en: 'Lift the V60 and serve' }, note: { id: 'Target waktu', en: 'Target time' } }
       ]
+    },
+    kasuya: {
+      name:'4:6 Method', author:'Tetsu Kasuya', brewer:'V60', totalRatio:15, hotTemp:92,
+      description:{id:'Gilingan kasar. Atur rasa dan kekuatan seduhan.',en:'Coarse grind. Adjust balance and strength.'},
+      steps:fourSix('balanced','strong'), get endTime(){return this.steps.at(-1).t;}
+    },
+    ultimate: {
+      name:'Ultimate V60', author:'James Hoffmann', brewer:'V60', totalRatio:16.5, hotTemp:98, endTime:210,
+      description:{id:'Gilingan sedang-halus. Tuang bertahap hingga 60%, lalu 100%.',en:'Medium-fine grind. Pour to 60%, then 100%.'},
+      steps:[bloom(12,45),stage(45,48,'Tuang hingga 60% pada 1:15','Reach 60% by 1:15','Tuang cepat','Fast pour'),
+        stage(75,40,'Tuang lebih pelan hingga 1:45','Slow the pour until 1:45','Tuangan akhir','Final pour'),
+        stage(105,0,'Aduk sekali ke tiap arah','Stir once in each direction','Aduk','Stir'),drain(115),serve(210)]
+    },
+    oneCup: {
+      name:'Better 1 Cup V60', author:'James Hoffmann', brewer:'V60', totalRatio:16.5, hotTemp:98, endTime:180,
+      description:{id:'Gilingan sedang-halus. Lima tuangan sama besar untuk satu cangkir.',en:'Medium-fine grind. Five equal pours for one cup.'},
+      steps:[bloom(1,45),...[45,65,85,105].map(t=>stage(t,1,'Tuang memutar selama 10 detik','Pour in circles for 10 seconds','Tuang bertahap','Pulse pour')),drain(115),serve(180)]
+    },
+    lance: {
+      name:'1-2-1', author:'Lance Hedrick', brewer:'V60', totalRatio:17, hotTemp:95, endTime:210,
+      description:{id:'Gilingan sedang-kasar. Bloom dua menit, lalu satu tuangan panjang.',en:'Medium-coarse grind. Two-minute bloom, then one continuous pour.'},
+      steps:[bloom(3,120),stage(120,14,'Tuang sisa air dengan aliran stabil','Pour the remaining water steadily','Tuangan utama','Main pour'),drain(165),serve(210)]
+    },
+    iced: {
+      name:'Japanese Iced Coffee', brewer:'V60', totalRatio:16, hotTemp:96, endTime:150,
+      description:{id:'Gilingan agak halus. Seduh langsung di atas es (40%).',en:'Medium-fine grind. Brew directly over ice (40%).'},
+      steps:[bloom(2,45),stage(45,4,'Tuang memutar perlahan','Pour slowly in circles','Tuangan kedua','Second pour'),
+        stage(80,3.6,'Tuang sisa air panas','Pour the remaining hot water','Tuangan akhir','Final pour'),drain(105),
+        stage(150,0,'Angkat V60, putar teko hingga es larut','Lift the V60 and swirl until the ice melts','Sajikan','Serve')]
     },
     hybrid: {
       name: { id: 'Hybrid Method', en: 'Hybrid Method' },
@@ -46,10 +90,11 @@
 
   const COPY = {
     id: {
+      balance:'Rasa', strength:'Kekuatan', lightBody:'Ringan',regular:'Sedang',strong:'Kuat',ice:'Es',icedTotal:'AIR + ES',icePrep:'Masukkan es ke teko, pasang V60 berisi kopi, lalu nolkan timbangan sebelum mulai.',
       backup:'Cadangan jurnal', exportJournal:'Ekspor jurnal (.json)', importJournal:'Impor jurnal',
       backupHint:'File berisi catatan pribadi. Simpan di tempat aman. Impor hanya menambah seduhan baru tanpa menimpa catatan di perangkat ini.',
       imported:'Seduhan baru yang diimpor:', invalidBackup:'File tidak bisa dibaca atau format jurnal tidak valid. Tidak ada data yang diubah.',
-      about:'Tentang Brew', credits:'Panduan seduh V60 dan Hario Switch. Resep Hybrid diadaptasi dari metode Tetsu Kasuya. Referensi V60: Calculate.Coffee. Font DM Sans dan Manrope menggunakan lisensi SIL OFL.',
+      about:'Tentang Brew', credits:'Adaptasi metode Tetsu Kasuya (4:6 dan Hybrid), James Hoffmann (Ultimate dan Better 1 Cup), serta Lance Hedrick (1-2-1). Referensi V60 Klasik: Calculate.Coffee. Waktu dan rasio bisa disesuaikan dengan selera. Font DM Sans dan Manrope berlisensi SIL OFL.',
       overview:'Ikhtisar', backTimer:'Kembali ke timer', previous:'Sebelumnya', now:'Sekarang',
       today:'Hari ini', yesterday:'Kemarin', storageIssue:'Penyimpanan browser tidak tersedia.',
       brew:'Seduh', settings:'Pengaturan', appearance:'Tampilan', system:'Sistem', light:'Terang', dark:'Gelap', language:'Bahasa', unit:'Satuan suhu', soundLabel:'Suara', vibration:'Getaran', screen:'Layar tetap menyala', defaults:'Pengaturan awal', apply:'Gunakan sebagai bawaan', confirm:'Pilih resep ini', resetAsk:'Reset waktu seduh ke 0:00?', all:'Semua', avg:'Rata-rata', brews:'Seduhan', flavors:'Karakter rasa', sweet:'Manis', acidic:'Asam', bitter:'Pahit', fruity:'Buah', floral:'Bunga', nutty:'Kacang', clean:'Bersih', balanced:'Seimbang', total:'Total', muted:'Suara dan getaran nonaktif.', invalid:'Cek dosis, rasio, gilingan dan suhu. Suhu akhir harus di antara suhu ruang dan suhu air panas.',
@@ -60,10 +105,11 @@
       edition: 'PANDUAN SEDUH · VOL. 01', eyebrow: 'PERLAHAN. SEDUH LEBIH BAIK.', heroTitle: 'Cangkir<br><em>berikutnya.</em>', heroCopy: 'Seduhan yang nikmat dimulai dari beberapa keputusan kecil. Atur resep, ikuti ritmenya, lalu sesuaikan dengan seleramu.', chooseRecipe: 'Pilih resep', twoMethods: 'DUA METODE', dialIn: 'Atur seduhan', yourVariables: 'SESUAI SELERAMU', coffeeDose: 'Dosis kopi', ratio: 'Rasio', grind: 'Ukuran gilingan', clicks: 'klik', waterTemp: 'Suhu air', advanced: 'Pengaturan air lanjutan', roomTemp: 'Air suhu ruang', finalTemp: 'Target suhu tuangan akhir', totalWater: 'TOTAL AIR', hotWater: 'Air panas', roomWater: 'Suhu ruang', shareRecipe: 'Bagikan resep', startBrew: 'Mulai menyeduh', brewAlong: 'Panduan seduh', ready: 'SIAP', targetTime: 'TARGET WAKTU', currentStep: 'LANGKAH SEKARANG', pressStart: 'Tekan mulai saat siap', start: 'Mulai', pause: 'Jeda', resume: 'Lanjut', reset: 'Reset', alerts: 'Bunyi & getar tiap langkah', brewJournal: 'Jurnal seduhan', storedLocally: 'TERSIMPAN DI PERANGKAT INI', tastingNote: 'Catatan rasa', notePlaceholder: 'Apa yang terasa di cangkir ini?', saveBrew: 'Simpan seduhan', privacyNote: 'Jurnal tersimpan di browser ini. Tautan berbagi hanya memuat pengaturan resep.', footer: 'Dibuat untuk ritual kecil menikmati kopi.', backTop: 'KE ATAS ↑', next: 'Berikutnya', in: 'dalam', switch: 'Switch', open: 'Buka', close: 'Tutup', step: 'Langkah', saved: 'Seduhan tersimpan.', deleted: 'Catatan dihapus.', copied: 'Tautan resep disalin.', copyFailed: 'Tidak bisa menyalin tautan.', emptyJournal: 'Belum ada catatan. Simpan hasil seduhan untuk mulai membuat jurnal.', noNote: 'Tanpa catatan rasa', delete: 'Hapus catatan', hot: 'panas', cool: 'sejuk', pourLabel: 'Tuang {pour} g · total {total} g', ratioInvalid: 'Rasio harus lebih besar dari 0.'
     },
     en: {
+      balance:'Balance',strength:'Strength',lightBody:'Light',regular:'Medium',strong:'Strong',ice:'Ice',icedTotal:'WATER + ICE',icePrep:'Put ice in the server, add the V60 with grounds, then tare the scale before starting.',
       backup:'Journal backup', exportJournal:'Export journal (.json)', importJournal:'Import journal',
       backupHint:'This file contains private notes. Keep it safe. Import adds new brews without overwriting entries on this device.',
       imported:'New brews imported:', invalidBackup:'Unreadable file or invalid journal format. No data changed.',
-      about:'About Brew', credits:'A brewing guide for V60 and Hario Switch. Hybrid recipes adapted from Tetsu Kasuya’s methods. V60 reference: Calculate.Coffee. DM Sans and Manrope are licensed under the SIL OFL.',
+      about:'About Brew', credits:'Adapted from Tetsu Kasuya (4:6 and Hybrid), James Hoffmann (Ultimate and Better 1 Cup) and Lance Hedrick (1-2-1). Classic V60 reference: Calculate.Coffee. Times and ratios are starting points. DM Sans and Manrope are licensed under the SIL OFL.',
       overview:'Overview', backTimer:'Back to timer', previous:'Previous', now:'Now',
       today:'Today', yesterday:'Yesterday', storageIssue:'Browser storage is unavailable.',
       brew:'Brew', settings:'Settings', appearance:'Appearance', system:'System', light:'Light', dark:'Dark', language:'Language', unit:'Temperature unit', soundLabel:'Sound', vibration:'Vibration', screen:'Keep screen awake', defaults:'Brew defaults', apply:'Set as defaults', confirm:'Use this recipe', resetAsk:'Reset brew time to 0:00?', all:'All', avg:'Average', brews:'Brews', flavors:'Flavor notes', sweet:'Sweet', acidic:'Acidic', bitter:'Bitter', fruity:'Fruity', floral:'Floral', nutty:'Nutty', clean:'Clean', balanced:'Balanced', total:'Total', muted:'Sound and vibration are off.', invalid:'Check dose, ratio, grind and temperature. Final temperature must be between room and hot water temperatures.',
@@ -112,7 +158,14 @@
     });
   }
   const isV60 = () => currentRecipe().brewer === 'V60';
-  const activeFields = () => isV60() ? ['dose','ratio','grind','hotTemp'] : fields;
+  const activeFields = () => isV60() ? ['dose','ratio','grind','hotTemp',...(selected==='kasuya'?['balance','strength']:[])] : fields;
+  function setProfile(source) {
+    for (const [key,fallback] of [['balance','balanced'],['strength','strong']]) {
+      $(key).value = source[key];
+      if (!$(key).value) $(key).value = fallback;
+    }
+    RECIPES.kasuya.steps = fourSix($('balance').value,$('strength').value);
+  }
   function snapshot() {
     return Object.fromEntries(activeFields().map(key => [key,temperatures.includes(key) ? readTemp(key) : $(key).value]));
   }
@@ -137,7 +190,6 @@
   const currentRecipe = () => RECIPES[selected];
   const dose = () => boundedNumber(el.dose.value, 5, 40, 10);
   const ratio = () => boundedNumber(el.ratio.value, 8, 25, 15);
-  const fmt = sec => Math.floor(sec / 60) + ':' + String(Math.floor(sec % 60)).padStart(2, '0');
 
   function translatePage() {
     document.documentElement.lang = language;
@@ -157,10 +209,16 @@
 
   function renderRecipes() {
     $('brewer').textContent = isV60() ? 'HARIO V60' : 'HARIO SWITCH';
-    $('byline').textContent = isV60() ? (language === 'id' ? '3 tuangan' : '3 pours') : 'Tetsu Kasuya';
+    $('byline').textContent = currentRecipe().author || (isV60() ? (language === 'id' ? '3 tuangan' : '3 pours') : 'Tetsu Kasuya');
     $('picker').querySelector('img').src = isV60() ? 'v60.svg' : 'switch.svg';
-    $('advanced').hidden = el.roomWater.parentElement.hidden = isV60();
-    el.hotWater.previousElementSibling.textContent = t(isV60() ? 'waterTemp' : 'hotWater');
+    const iced = selected === 'iced';
+    $('profile').hidden = selected !== 'kasuya';
+    $('advanced').hidden = isV60();
+    $('icePrep').hidden = !iced;
+    el.roomWater.parentElement.hidden = isV60() && !iced;
+    el.totalWater.previousElementSibling.textContent = t(iced?'icedTotal':'totalWater');
+    el.roomWater.previousElementSibling.textContent = t(iced?'ice':'roomWater');
+    el.hotWater.previousElementSibling.textContent = t(isV60() && !iced ? 'waterTemp' : 'hotWater');
     $('recipeName').textContent = localized(currentRecipe().name);
     $('duration').textContent = fmt(currentRecipe().endTime);
     el.recipeOptions.innerHTML = '';
@@ -184,12 +242,12 @@
     });
   }
 
-  $('picker').onclick = () => { pendingRecipe = selected; renderRecipes(); $('recipes').showModal(); };
+  $('picker').onclick = () => { pendingRecipe = selected; renderRecipes(); $('recipes').showModal(); el.recipeOptions.querySelector('.selected').scrollIntoView({block:'nearest'}); };
   $('confirm').onclick = () => {
     if (pendingRecipe !== selected) {
-      const switchingBrewer = isV60() !== (RECIPES[pendingRecipe].brewer === 'V60');
       selected = pendingRecipe;
-      if (switchingBrewer) el.hotTemp.value = displayTemp(currentRecipe().hotTemp ?? 90);
+      el.ratio.value = currentRecipe().totalRatio;
+      el.hotTemp.value = displayTemp(currentRecipe().hotTemp ?? 90);
       if (!isV60()) el.coolTemp.value = displayTemp(currentRecipe().coolTemp);
       resetTimer(); renderRecipes(); updateInfo(); saveSettings();
     }
@@ -198,6 +256,10 @@
 
   function calcWater() {
     const r = currentRecipe(), grams = dose(), totalRatio = ratio(), total = totalRatio * grams;
+    if (r === RECIPES.iced) {
+      const ice = Math.round(total*0.4);
+      return {total,ice,hot:Math.round(total)-ice,room:0};
+    }
     if (isV60()) return {total,hot:total,room:0};
     const recipeScale = totalRatio / r.totalRatio;
     const before = Math.min(r.hotRatio * recipeScale, totalRatio) * grams;
@@ -214,15 +276,18 @@
     try {
       const saved = JSON.parse(readPreference('ritual-settings') || 'null');
       if (saved) {
+        setProfile(saved);
         if (Object.hasOwn(RECIPES,saved.selected)) selected = saved.selected;
         ['dose', 'ratio', 'grind', 'hotTemp', 'roomTemp', 'coolTemp'].forEach(key => { if (saved[key] !== undefined) $(key).value = saved[key]; });
       }
       const params = new URLSearchParams(location.search);
       if (Object.hasOwn(RECIPES,params.get('recipe'))) {
         selected = params.get('recipe'); el.hotTemp.value = currentRecipe().hotTemp ?? 90;
+        el.ratio.value = currentRecipe().totalRatio;
+        if (selected==='kasuya') setProfile(Object.fromEntries(params));
         if (!isV60()) el.coolTemp.value = currentRecipe().coolTemp;
       }
-      activeFields().forEach(key => { if (params.has(key)) $(key).value = params.get(key); });
+      activeFields().forEach(key => { if (fields.includes(key) && params.has(key)) $(key).value = params.get(key); });
     } catch (_) {}
   }
 
@@ -232,6 +297,10 @@
     el.totalWater.innerHTML = Math.round(water.total) + ' <small>g</small>';
     el.hotWater.textContent = isV60() ? el.hotTemp.value + $('unit').value : (Math.round(water.total)-Math.round(water.room)) + ' ml';
     el.roomWater.textContent = Math.round(water.room) + ' ml';
+    if (selected==='iced') {
+      el.hotWater.textContent = water.hot + ' g';
+      el.roomWater.textContent = water.ice + ' g';
+    }
     el.targetTime.textContent = fmt(r.endTime);
     if (!valid()) el.totalWater.textContent = el.hotWater.textContent = el.roomWater.textContent = '—';
     renderSteps(); render();
@@ -242,9 +311,11 @@
     const r = currentRecipe(), step = r.steps[index];
     if (!step.pourRatio) return '';
     const before = r.steps.slice(0, index).reduce((sum, s) => sum + (s.pourRatio || 0), 0);
-    const scale = dose() * ratio() / r.totalRatio;
-    const total = Math.round((before + step.pourRatio) * scale);
-    return {pour:total - Math.round(before * scale), total};
+    const weights = r.steps.reduce((sum,s)=>sum+(s.pourRatio||0),0);
+    const water = calcWater();
+    const target = weight => Math.round((weight/weights)*(selected==='iced'?water.hot:water.total));
+    const total = target(before + step.pourRatio);
+    return {pour:total - target(before), total};
   }
 
   function renderSteps() {
@@ -453,6 +524,7 @@
     const text = (value,max) => typeof value === 'string' && value.length <= max;
     const number = (value,min,max) => (typeof value === 'number' || (text(value,16) && value.trim())) && Number(value)>=min && Number(value)<=max;
     return item && text(item.id,100) && item.id && text(item.recipe,40) && Object.hasOwn(RECIPES,item.recipe) &&
+      (item.recipe !== 'kasuya' || (['balanced','sweet','acidic'].includes(item.balance) && ['lightBody','regular','strong'].includes(item.strength))) &&
       text(item.createdAt,40) && Number.isFinite(Date.parse(item.createdAt)) &&
       number(item.dose,5,40) && number(item.ratio,8,25) && number(item.grind,1,60) && number(item.hotTemp,60,100) &&
       (item.roomTemp == null || number(item.roomTemp,0,50)) && (item.coolTemp == null || number(item.coolTemp,0,100)) &&
@@ -515,6 +587,7 @@
   function reuse(item) {
     if ((running || (base && base < currentRecipe().endTime)) && !confirm(t('replaceAsk'))) return;
     resetTimer(); selected = item.recipe;
+    if (selected==='kasuya') setProfile(item);
     const defaults = {dose:10, ratio:15, grind:28, hotTemp:currentRecipe().hotTemp ?? 90, roomTemp:28, coolTemp:currentRecipe().coolTemp ?? 70};
     for (const [key, fallback] of Object.entries(defaults)) el[key].value = item[key] ?? fallback;
     setTemps(temperatures.map(key => Number(el[key].value)));
@@ -527,7 +600,7 @@
     const temp = value => value == null ? '—' : unit(displayTemp(value),$('unit').value);
     return {
       date:new Date(item.createdAt).toLocaleDateString(language === 'id' ? 'id-ID' : 'en-GB', {day:'numeric', month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),
-      beans:item.beans, roast:item.roast, method:localized(RECIPES[item.recipe].name), rating:item.rating ? `${item.rating}/5` : '—',
+      beans:item.beans, roast:item.roast, method:localized(RECIPES[item.recipe].name) + (item.recipe==='kasuya' ? ` · ${t(item.balance)} · ${t(item.strength)}` : ''), rating:item.rating ? `${item.rating}/5` : '—',
       coffeeDose:unit(item.dose,'g'), ratio:`1:${item.ratio}`, grind:unit(item.grind,t('clicks')),
       waterTemp:temp(item.hotTemp), roomTemp:temp(item.roomTemp), finalTemp:temp(item.coolTemp), flavors:item.tags?.map(t).join(', '), tastingNote:item.note
     };
@@ -649,6 +722,9 @@
   };
   el.startBrew.addEventListener('click', beginOrLog);
   el.shareBtn.addEventListener('click', shareRecipe);
+  $('profile').onchange = () => {
+    setProfile(snapshot()); resetTimer(); renderRecipes(); updateInfo(); saveSettings();
+  };
   [el.dose, el.ratio, el.grind, el.hotTemp, el.roomTemp, el.coolTemp].forEach(input => input.addEventListener('input', () => { saveSettings(); updateInfo(); }));
   el.noteForm.addEventListener('submit', event => {
     event.preventDefault();

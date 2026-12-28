@@ -184,3 +184,8 @@ time{font-size:13px}
 #overviewList .active b{color:var(--ink)}
 @media(max-height:500px){#overview[open]{max-height:100dvh;gap:2px;padding-block:4px}#overview:before{display:none}#overview .primary{min-height:44px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#recipes[open]{display:flex;flex-direction:column}
+#recipes .row,#recipes:before,#confirm{flex:none}
+#recipeOptions{overflow:auto;overscroll-behavior:contain;margin-bottom:10px}
+#profile select{display:block;width:100%;margin-top:5px}
+#icePrep{margin-top:10px;font-size:14px;line-height:1.45}

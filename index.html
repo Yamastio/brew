@@ -22,9 +22,9 @@
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="icon" href="icon-192.png">
   <link rel="icon" type="image/svg+xml" href="brew.svg">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <script defer src="pwa.js?v=8"></script>
-  <script defer src="script.js?v=8"></script>
+  <script defer src="script.js?v=9"></script>
 </head>
 <body>
   <header><a href="#brew" class="brand"><img src="brew.svg" alt="" width="36" height="36">brew<span>.</span></a>
@@ -46,12 +46,17 @@
             <label><span data-i18n="grind"></span><div class="input-unit"><input id="grind" type="number" min="1" max="60" value="28"><b data-i18n="clicks"></b></div></label>
             <label><span data-i18n="waterTemp"></span><div class="input-unit"><input id="hotTemp" type="number" min="60" max="100" value="90"><b>°C</b></div></label>
           </div>
+          <div id="profile" class="grid" hidden>
+            <label class="field"><span data-i18n="balance"></span><select id="balance"><option value="balanced" data-i18n="balanced"></option><option value="sweet" data-i18n="sweet"></option><option value="acidic" data-i18n="acidic"></option></select></label>
+            <label class="field"><span data-i18n="strength"></span><select id="strength"><option value="strong" data-i18n="strong"></option><option value="regular" data-i18n="regular"></option><option value="lightBody" data-i18n="lightBody"></option></select></label>
+          </div>
           <details id="advanced"><summary data-i18n="advanced"></summary><div class="grid">
             <label><span data-i18n="roomTemp"></span><div class="input-unit"><input id="roomTemp" type="number" min="0" max="50" value="28"><b>°C</b></div></label>
             <label><span data-i18n="finalTemp"></span><div class="input-unit"><input id="coolTemp" type="number" min="0" max="100" value="70"><b>°C</b></div></label>
           </div></details>
         </fieldset>
         <div class="water"><div><small data-i18n="totalWater"></small><strong id="totalWater"></strong></div><div><span data-i18n="hotWater"></span><b id="hotWater"></b></div><div><span data-i18n="roomWater"></span><b id="roomWater"></b></div></div>
+        <p class="hint" id="icePrep" data-i18n="icePrep" hidden></p>
         <div class="cta"><button id="startBrew" class="primary"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg><span></span></button><button id="stop" data-i18n="reset" hidden></button></div>
       </div>
       <section id="brewPanel">
@@ -126,7 +131,7 @@
     <img src="brew.svg" width="76" height="76" alt="">
     <h2>brew. <small>by Nancynesia</small></h2>
     <p>Better coffee, one pour at a time.</p>
-    <p data-i18n="credits"></p><p class="hint">Brew v2.2 · MIT · © 2026 Nancynesia</p>
+    <p data-i18n="credits"></p><p class="hint">Brew v2.3 · MIT · © 2026 Nancynesia</p>
     <a href="https://nancynesia.com/" target="_blank" rel="noopener">nancynesia.com ↗</a>
   </dialog>
   <div class="toast" id="toast" role="status"></div>

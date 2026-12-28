@@ -9,8 +9,15 @@ Mobile-first coffee guide in Indonesian and English. Adjust dose, ratio, grind a
 | Brewer | Recipe | Time |
 | --- | --- | --- |
 | V60 | Classic V60 | 2:30 |
+| V60 | [4:6 Method](https://brew.nancynesia.com/?recipe=kasuya&dose=20) | 2:00–3:30 |
+| V60 | [Ultimate V60](https://brew.nancynesia.com/?recipe=ultimate&dose=30) | 3:30 |
+| V60 | [Better 1 Cup V60](https://brew.nancynesia.com/?recipe=oneCup&dose=15) | 3:00 |
+| V60 | [1-2-1](https://brew.nancynesia.com/?recipe=lance&dose=15) | 3:30 |
+| V60 | [Japanese Iced Coffee](https://brew.nancynesia.com/?recipe=iced&dose=20) | 2:30 |
 | Hario Switch | Hybrid Method | 2:00 |
 | Hario Switch | New Hybrid Method | 3:30 |
+
+These are adaptations with suggested timings. For Tetsu Kasuya’s 4:6, balance changes the first two pours (40% combined). Strength splits the remaining 60% into one, two or three pours. Ultimate and Better 1 Cup adapt James Hoffmann’s methods; 1-2-1 adapts Lance Hedrick’s long bloom. For iced coffee, put 40% of the water weight in the server as ice and tare before pouring. Scale targets count hot water only.
 
 Save tasting notes, ratings and favorites, compare brews, or share recipe settings by URL. Sound and vibration have separate controls. Open Brew online once to cache the app for offline use.
 
