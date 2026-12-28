@@ -1,9 +1,9 @@
 // Bump the revision whenever the offline bundle changes.
 const prefix = `ritual:${self.registration.scope}:`;
-const revision = '14';
+const revision = '15';
 const version = prefix + revision;
 const files = [
-  './', 'style.css?v=13', 'script.js?v=13', 'pwa.js?v=8', 'v60.svg', 'brew.svg',
+  './', 'style.css?v=14', 'script.js?v=14', 'pwa.js?v=8', 'v60.svg', 'brew.svg',
   'switch.svg', 'manifest.webmanifest', 'dm-sans.woff2', 'manrope.woff2',
   'icon-180.png', 'icon-192.png', 'icon-512.png'
 ].map(file => new URL(file, self.registration.scope).href);

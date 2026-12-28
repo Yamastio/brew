@@ -90,6 +90,7 @@
 
   const COPY = {
     id: {
+      insights:'Insight',period:'Periode statistik',weekRange:'7 hari',monthRange:'30 hari',consumed:'Kopi terpakai',activeDays:'Hari aktif',activity:'Aktivitas seduh',lastYear:'12 bulan terakhir',calendar:'Kalender seduh',calendarRange:'13 minggu terakhir, termasuk minggu ini',ratingTrend:'Tren nilai rasa',ratedCount:'seduhan dinilai',topMethods:'Resep terpopuler',topBeans:'Biji kopi terpopuler',rankHint:'Urutan berdasarkan jumlah seduhan. ♥ menunjukkan jumlah favorit.',tagHint:'Jumlah seduhan per karakter. Satu seduhan bisa punya beberapa karakter.',dialStats:'Hasil Dial-In',improved:'Naik',unchanged:'Tetap',declined:'Turun',unpaired:'Tanpa pasangan nilai',dialHintStats:'Persentase percobaan dengan nilai lebih tinggi dari seduhan awal. Hanya pasangan dengan dua nilai yang dihitung.',noPeriod:'Tidak ada seduhan pada periode ini. Coba periode lain.',noMetric:'Belum ada data.',noRatings:'Beri nilai seduhan untuk melihat tren.',noTrials:'Belum ada percobaan Dial-In pada periode ini.',low:'Sedikit',high:'Banyak',averageScore:'Nilai rata-rata',daily:'Per hari',monthly:'Per bulan',
       tasteQuestion:'Apa yang ingin kamu perbaiki?',tooSour:'Terlalu asam',tooBitter:'Terlalu pahit',tooWeak:'Terlalu encer',tooStrong:'Terlalu pekat',dryCup:'Sepat',flatCup:'Kurang manis',justRight:'Sudah pas',
       reverseClicks:'Di grinder saya, angka lebih besar berarti lebih halus.',applyDial:'Terapkan ke seduhan berikutnya',undoTrial:'Kembalikan',dialHint:'Coba satu perubahan dengan biji yang sama. Saran ini titik awal; catatan lama tetap utuh.',
       finer:'Giling sedikit lebih halus untuk membantu ekstraksi jika rasa asamnya tajam.',coarser:'Giling sedikit lebih kasar untuk mengurangi ekstraksi dan rasa pahit.',lessWater:'Kurangi air per gram kopi untuk memperkuat rasa.',moreWater:'Tambah air per gram kopi agar seduhan terasa lebih ringan.',warmer:'Coba air sedikit lebih panas jika rasa manis belum muncul. Suhu lebih tinggi bisa meningkatkan ekstraksi.',cooler:'Coba turunkan suhu air panas untuk mengurangi ekstraksi.',gentle:'Tuang lebih dekat ke permukaan kopi dan kurangi adukan agar partikel halus tidak terlalu banyak bergerak.',even:'Basahi semua bubuk secara merata saat tuangan pertama. Hindari bagian yang tetap kering.',repeatSame:'Pertahankan takaran dan teknik untuk menguji konsistensi.',technique:'Teknik',gentleCue:'Tuang dari dekat, kurangi adukan.',evenCue:'Basahi seluruh bubuk secara merata.',sameCup:'Pertahankan resep',compareTrial:'Bandingkan dengan awal',
@@ -110,6 +111,7 @@
       edition: 'PANDUAN SEDUH · VOL. 01', eyebrow: 'PERLAHAN. SEDUH LEBIH BAIK.', heroTitle: 'Cangkir<br><em>berikutnya.</em>', heroCopy: 'Seduhan yang nikmat dimulai dari beberapa keputusan kecil. Atur resep, ikuti ritmenya, lalu sesuaikan dengan seleramu.', chooseRecipe: 'Pilih resep', twoMethods: 'DUA METODE', dialIn: 'Atur seduhan', yourVariables: 'SESUAI SELERAMU', coffeeDose: 'Dosis kopi', ratio: 'Rasio', grind: 'Ukuran gilingan', clicks: 'klik', waterTemp: 'Suhu air', advanced: 'Pengaturan air lanjutan', roomTemp: 'Air suhu ruang', finalTemp: 'Target suhu tuangan akhir', totalWater: 'TOTAL AIR', hotWater: 'Air panas', roomWater: 'Suhu ruang', shareRecipe: 'Bagikan resep', startBrew: 'Mulai menyeduh', brewAlong: 'Panduan seduh', ready: 'SIAP', targetTime: 'TARGET WAKTU', currentStep: 'LANGKAH SEKARANG', pressStart: 'Tekan mulai saat siap', start: 'Mulai', pause: 'Jeda', resume: 'Lanjut', reset: 'Reset', alerts: 'Bunyi & getar tiap langkah', brewJournal: 'Jurnal seduhan', storedLocally: 'TERSIMPAN DI PERANGKAT INI', tastingNote: 'Catatan rasa', notePlaceholder: 'Apa yang terasa di cangkir ini?', saveBrew: 'Simpan seduhan', privacyNote: 'Jurnal tersimpan di browser ini. Tautan berbagi hanya memuat pengaturan resep.', footer: 'Dibuat untuk ritual kecil menikmati kopi.', backTop: 'KE ATAS ↑', next: 'Berikutnya', in: 'dalam', switch: 'Switch', open: 'Buka', close: 'Tutup', step: 'Langkah', saved: 'Seduhan tersimpan.', deleted: 'Catatan dihapus.', copied: 'Tautan resep disalin.', copyFailed: 'Tidak bisa menyalin tautan.', emptyJournal: 'Belum ada catatan. Simpan hasil seduhan untuk mulai membuat jurnal.', noNote: 'Tanpa catatan rasa', delete: 'Hapus catatan', hot: 'panas', cool: 'sejuk', pourLabel: 'Tuang {pour} g · total {total} g', ratioInvalid: 'Rasio harus lebih besar dari 0.'
     },
     en: {
+      insights:'Insights',period:'Statistics period',weekRange:'7 days',monthRange:'30 days',consumed:'Coffee used',activeDays:'Active days',activity:'Brew activity',lastYear:'Last 12 months',calendar:'Brew calendar',calendarRange:'Last 13 weeks, including this week',ratingTrend:'Rating trend',ratedCount:'rated brews',topMethods:'Most brewed recipes',topBeans:'Most brewed beans',rankHint:'Ranked by brew count. ♥ shows how many were marked as favorites.',tagHint:'Brews per flavor. A brew can have multiple flavors.',dialStats:'Dial-In results',improved:'Higher',unchanged:'Same',declined:'Lower',unpaired:'Missing rating pair',dialHintStats:'Share of trials rated higher than their original brew. Only pairs with both ratings count.',noPeriod:'No brews in this period. Try another range.',noMetric:'No data yet.',noRatings:'Rate a brew to see the trend.',noTrials:'No Dial-In trials in this period.',low:'Less',high:'More',averageScore:'Average rating',daily:'Daily',monthly:'Monthly',
       tasteQuestion:'What would you like to improve?',tooSour:'Too sour',tooBitter:'Too bitter',tooWeak:'Too weak',tooStrong:'Too strong',dryCup:'Astringent',flatCup:'Not sweet enough',justRight:'Just right',
       reverseClicks:'On my grinder, higher numbers mean a finer grind.',applyDial:'Apply to next brew',undoTrial:'Restore',dialHint:'Try one change with the same beans. This is a starting point. The original entry stays intact.',
       finer:'Grind a little finer to increase extraction if the acidity tastes sharp.',coarser:'Grind a little coarser to reduce extraction and bitterness.',lessWater:'Use less water per gram of coffee for a stronger cup.',moreWater:'Use more water per gram of coffee for a lighter cup.',warmer:'If sweetness is hard to taste, try slightly hotter water to increase extraction.',cooler:'Try slightly cooler brewing water to reduce extraction.',gentle:'Pour closer to the bed and stir less to reduce disturbance of fine particles.',even:'Saturate the bed evenly on the first pour. Avoid dry pockets.',repeatSame:'Repeat the same settings and technique to check consistency.',technique:'Technique',gentleCue:'Pour close to the bed and stir less.',evenCue:'Wet all the grounds evenly.',sameCup:'Keep this recipe',compareTrial:'Compare with original',
@@ -186,7 +188,10 @@
       (isV60() || (readTemp('roomTemp') <= readTemp('coolTemp') && readTemp('coolTemp') <= readTemp('hotTemp')));
   }
   function navigate() {
-    page = ['notes','settings','recipes','collection','coffee'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'brew';
+    const insights=location.hash==='#insights';
+    page = insights?'notes':['notes','settings','recipes','collection','coffee'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'brew';
+    $('insightPanel').hidden=!insights;$('journalHistory').hidden=insights;
+    for (const tab of $('journalTabs').children) tab.setAttribute('aria-current',tab.hash===location.hash?'page':'false');
     if (page!=='notes') filterBag='';
     if (page==='notes') renderJournal();
     if (page==='coffee') renderBags();
@@ -710,12 +715,16 @@
     location.hash = 'brew';
     return true;
   }
+  function methodName(item) {
+    if (item.recipe==='custom') return item.definition.name;
+    return localized(RECIPES[item.recipe].name) + (item.recipe==='kasuya' ? ` · ${t(item.balance)} · ${t(item.strength)}` : '');
+  }
   function brewDetails(item) {
     const unit = (value, suffix) => value == null || value === '' ? '—' : `${value} ${suffix}`;
     const temp = value => value == null ? '—' : unit(displayTemp(value),$('unit').value);
     return {
       date:new Date(item.createdAt).toLocaleDateString(language === 'id' ? 'id-ID' : 'en-GB', {day:'numeric', month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),
-      beans:item.beans, roast:item.roast, method:item.recipe==='custom'?item.definition.name:localized(RECIPES[item.recipe].name) + (item.recipe==='kasuya' ? ` · ${t(item.balance)} · ${t(item.strength)}` : ''), rating:item.rating ? `${item.rating}/5` : '—',
+      beans:item.beans, roast:item.roast, method:methodName(item), rating:item.rating ? `${item.rating}/5` : '—',
       coffeeDose:unit(item.dose,'g'), ratio:`1:${item.ratio}`, grind:unit(item.grind,t('clicks')),
       waterTemp:temp(item.hotTemp), roomTemp:temp(item.roomTemp), finalTemp:temp(item.coolTemp), flavors:item.tags?.map(t).join(', '), tastingNote:item.note
     };
@@ -740,6 +749,134 @@
     }
     box.append(action(t('clear'), () => { comparing.clear(); renderJournal(); }));
   }
+  let periodDays=30;
+  // Index local calendar days independently of daylight-saving changes.
+  const dayMs=86400000;
+  function dayIndex(date) {
+    return Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/dayMs;
+  }
+  const monthIndex=date=>date.getFullYear()*12+date.getMonth();
+  function insightNode(tag,cls,text='') {
+    const element=node(tag,text);element.className=cls;return element;
+  }
+  function renderInsights(entries) {
+    const root=$('insightContent'),now=new Date(),today=dayIndex(now);
+    const locale=language==='id'?'id-ID':'en-GB';
+    const number=n=>n.toLocaleString(locale,{maximumFractionDigits:2});
+    const dateLabel=(day,options={day:'numeric',month:'short'})=>new Date(day*dayMs).toLocaleDateString(locale,{...options,timeZone:'UTC'});
+    const card=(title,hint)=>{
+      const box=insightNode('section','insight-card');box.append(node('h3',t(title)));
+      if(hint) box.append(insightNode('p','hint',t(hint)));
+      root.append(box);return box;
+    };
+    root.replaceChildren();
+    for (const btn of $('periods').children) btn.setAttribute('aria-pressed',Number(btn.dataset.days)===periodDays);
+    const all=entries.map(item=>{const date=new Date(item.createdAt);return {item,day:dayIndex(date),month:monthIndex(date)};}).filter(row=>row.day<=today);
+    if (!all.length) {root.append(insightNode('p','hint',t('emptyJournal')));return;}
+    const rows=all.filter(row=>!periodDays||row.day>today-periodDays);
+    const rated=rows.filter(({item})=>item.rating>0);
+    const average=items=>items.reduce((sum,{item})=>sum+item.rating,0)/items.length;
+    const metrics=insightNode('div','insight-metrics');
+    for(const [label,value] of [['brews',rows.length],['consumed',number(rows.reduce((sum,{item})=>sum+Number(item.dose),0))+' g'],['activeDays',new Set(rows.map(r=>r.day)).size],['averageScore',rated.length?'★ '+number(average(rated)):'—']]) {
+      const stat=node('div','');stat.append(node('small',t(label)),node('strong',value));metrics.append(stat);
+    }
+    root.append(metrics);
+    if (!rows.length) root.append(insightNode('p','hint',t('noPeriod')));
+    const span=periodDays||12;
+    const buckets=Array.from({length:span},(_,i)=>{
+      const offset=span-1-i;
+      const label=periodDays?dateLabel(today-offset):new Date(now.getFullYear(),now.getMonth()-offset,1).toLocaleDateString(locale,{month:'short',year:'2-digit'});
+      return {label,count:0,grams:0,total:0,rated:0};
+    });
+    for(const {item,day,month} of rows) {
+      const bucket=buckets[span-1-(periodDays?today-day:monthIndex(now)-month)];
+      if(!bucket) continue;
+      bucket.count++;bucket.grams+=Number(item.dose);
+      if(item.rating>0){bucket.rated++;bucket.total+=item.rating;}
+    }
+    function plot(isRating) {
+      const box=card(isRating?'ratingTrend':'activity',periodDays?'daily':'lastYear');
+      const peak=isRating?5:Math.max(1,...buckets.map(b=>b.count));
+      box.querySelector('.hint').textContent+=` · ${isRating?'★':t('brews')} 0–${peak}`;
+      const chart=insightNode('div','brew-chart'),detail=insightNode('p','chart-detail');
+      detail.setAttribute('aria-live','polite');
+      const axis=insightNode('div','chart-axis');axis.append(node('span',buckets[0].label),node('span',buckets.at(-1).label));
+      const controls=insightNode('div','chart-controls');
+      const previous=action('‹',()=>chart.querySelector('[aria-pressed=true]')?.previousElementSibling?.click());
+      const next=action('›',()=>chart.querySelector('[aria-pressed=true]')?.nextElementSibling?.click());
+      previous.setAttribute('aria-label',t('previous'));next.setAttribute('aria-label',t('next'));
+      controls.append(previous,detail,next);
+      let last;
+      for(const b of buckets) {
+        const value=isRating?(b.rated?b.total/b.rated:0):b.count;
+        const text=b.label+' · '+(isRating?(b.rated?`★ ${number(value)} · ${b.rated} ${t('ratedCount')}`:'—'):`${b.count} ${t('brews')} · ${number(b.grams)} g`);
+        const btn=action('',()=>{
+          for(const bar of chart.children) bar.setAttribute('aria-pressed',bar===btn);
+          previous.disabled=!btn.previousElementSibling;next.disabled=!btn.nextElementSibling;
+          detail.textContent=text;
+        },false);
+        btn.setAttribute('aria-label',text);btn.title=text;
+        const bar=node('span','');bar.style.height=`${value/peak*100}%`;btn.append(bar);chart.append(btn);
+        if(value) last=btn;
+      }
+      if(last){box.append(chart,axis,controls);last.click();}
+      else box.append(insightNode('p','hint',t(isRating?'noRatings':'noMetric')));
+    }
+    if(rows.length) {plot(false);plot(true);}
+    // Calendar has a fixed window so changing the summary range keeps its context.
+    const calendar=card('calendar','calendarRange');
+    const grid=insightNode('div','brew-calendar'),legend=insightNode('div','calendar-key'),selectedDay=insightNode('p','chart-detail');
+    selectedDay.setAttribute('aria-live','polite');
+    const days=new Map();
+    for (const {day} of all) days.set(day,(days.get(day)||0)+1);
+    const first=today-((now.getDay()+6)%7)-84;
+    for(let i=0;i<7;i++) grid.append(node('small',dateLabel(first+i,{weekday:'narrow'})));
+    for(let day=first;day<=today;day++) {
+      const count=days.get(day)||0,text=`${dateLabel(day,{weekday:'short',day:'numeric',month:'short'})} · ${count} ${t('brews')}`;
+      const btn=action('',()=>{
+        grid.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
+        btn.setAttribute('aria-pressed','true');selectedDay.textContent=text;
+      },false);
+      btn.title=text;btn.setAttribute('aria-label',text);btn.dataset.level=Math.min(4,count);grid.append(btn);
+    }
+    grid.lastChild.click();legend.append(node('span',t('low')));
+    for(let n=0;n<=4;n++){const tile=node('i','');tile.dataset.level=n;legend.append(tile);}
+    legend.append(node('span',t('high')));calendar.append(grid,legend,selectedDay);
+    if (!rows.length) return;
+    function ranking(title,labels) {
+      const flavors=title==='flavors',box=card(title,flavors?'tagHint':'rankHint'),counts=new Map();
+      for (const {item} of rows) for(const label of new Set(labels(item))) {
+        if (!label) continue;
+        const rank=counts.get(label)||{count:0,favorites:0};rank.count++;if(item.favorite)rank.favorites++;counts.set(label,rank);
+      }
+      const sorted=Array.from(counts).sort((a,b)=>b[1].count-a[1].count||b[1].favorites-a[1].favorites);
+      if (!sorted.length) box.append(insightNode('p','hint',t('noMetric')));
+      for(const [label,rank] of sorted.slice(0,flavors?tags.length:5)) {
+        const line=insightNode('div','insight-rank');
+        line.append(node('span',label),node('strong',`${rank.count}${!flavors&&rank.favorites?' · ♥ '+rank.favorites:''}`));
+        const bar=node('meter','');bar.max=rows.length;bar.value=rank.count;bar.setAttribute('aria-label',label);line.append(bar);box.append(line);
+      }
+    }
+    ranking('topMethods',item=>[methodName(item)]);
+    ranking('topBeans',item=>[item.beans?.trim()]);
+    ranking('flavors',item=>(item.tags||[]).map(t));
+    const dial=card('dialStats'),byId=new Map(all.map(({item})=>[item.id,item]));
+    const results={improved:0,unchanged:0,declined:0,unpaired:0};
+    for(const {item} of rows) {
+      if(!item.dialFrom) continue;
+      const original=byId.get(item.dialFrom);
+      if(!original?.rating||!item.rating||item===original) {results.unpaired++;continue;}
+      const delta=item.rating-original.rating;
+      results[delta>0?'improved':delta<0?'declined':'unchanged']++;
+    }
+    const paired=results.improved+results.unchanged+results.declined;
+    if (!paired&&!results.unpaired) {dial.append(insightNode('p','hint',t('noTrials')));return;}
+    dial.append(insightNode('strong','dial-score',paired?`${Math.round(100*results.improved/paired)}% (${results.improved}/${paired})`:'—'),insightNode('p','hint',t('dialHintStats')));
+    for(const [key,count] of Object.entries(results)) {
+      const line=insightNode('div','insight-rank');line.append(node('span',t(key)),node('strong',count));dial.append(line);
+    }
+  }
+  for (const button of $('periods').children) button.onclick=()=>{periodDays=Number(button.dataset.days);renderJournal();};
   function renderJournal() {
     updateStars();
     $('tags').replaceChildren(...tags.map(key => action(t(key),event => {
@@ -750,6 +887,7 @@
     $('bagFilter').hidden=!bag;
     $('bagFilter').textContent=bag?`${bag.name} ×`:'';
     const entries = readJournal().filter(item=>knownRecipe(item) && (!bag||item.bagId===bag.id));
+    if (!$('insightPanel').hidden) { renderInsights(entries);return; }
     const rated = entries.filter(item=>item.rating);
     const avg = rated.length ? (rated.reduce((sum,item)=>sum+item.rating,0)/rated.length).toFixed(1) : '—';
     $('stats').replaceChildren(node('strong',`${entries.length} ${t('brews')}`),node('strong',`★ ${avg} ${t('avg')}`));

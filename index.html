@@ -22,9 +22,9 @@
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="icon" href="icon-192.png">
   <link rel="icon" type="image/svg+xml" href="brew.svg">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
   <script defer src="pwa.js?v=8"></script>
-  <script defer src="script.js?v=13"></script>
+  <script defer src="script.js?v=14"></script>
 </head>
 <body>
   <header><a href="#brew" class="brand"><img src="brew.svg" alt="" width="36" height="36">brew<span>.</span></a>
@@ -91,10 +91,17 @@
     </section>
     <section class="page" id="notes" hidden>
       <div class="row"><h1 data-i18n="brewJournal"></h1><button class="primary" id="add" data-label="logCup">+</button></div>
-      <button id="bagFilter" hidden></button><div id="stats" class="water"></div>
+      <nav class="collection-tabs" id="journalTabs"><a href="#notes" data-i18n="history"></a><a href="#insights" data-i18n="insights"></a></nav>
+      <button id="bagFilter" hidden></button>
+      <div id="insightPanel" hidden>
+        <div id="periods" role="group" data-label="period"><button data-days="7" data-i18n="weekRange"></button><button data-days="30" data-i18n="monthRange"></button><button data-days="0" data-i18n="all"></button></div>
+        <div id="insightContent"></div>
+      </div>
+      <div id="journalHistory"><div id="stats" class="water"></div>
       <div class="filters"><button id="all" data-i18n="all" aria-pressed="true"></button><button id="favorites" aria-pressed="false" data-i18n="favorites"></button></div>
       <div id="comparison" tabindex="-1" hidden></div><div id="journalList"></div>
       <p class="hint" data-i18n="privacyNote"></p>
+      </div>
     </section>
     <section class="page" id="settings" hidden>
       <h1 data-i18n="settings"></h1>
@@ -203,7 +210,7 @@
     <img src="brew.svg" width="76" height="76" alt="">
     <h2>brew. <small>by Nancynesia</small></h2>
     <p>Better coffee, one pour at a time.</p>
-    <p data-i18n="credits"></p><p class="hint">Brew v2.7 · MIT · © 2026 Nancynesia</p>
+    <p data-i18n="credits"></p><p class="hint">Brew v2.8 · MIT · © 2026 Nancynesia</p>
     <a href="https://nancynesia.com/" target="_blank" rel="noopener">nancynesia.com ↗</a>
   </dialog>
   <div class="toast" id="toast" role="status"></div>

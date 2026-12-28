@@ -31,6 +31,14 @@ Use **Export** on a custom recipe and **Import recipe** on another device to tra
 
 Use the top-right settings icon to turn the 3–2–1 countdown on or off. Skip it with **Start now**.
 
+## Brew insights
+
+[Journal → Insights](https://brew.nancynesia.com/#insights) summarizes saved brews on this device. Select the last 7 or 30 local calendar days (including today), or all history. All-time totals cover the full journal; the two charts show the latest 12 calendar months. Tap a bar or use the arrows to explore dates. The activity calendar always shows 13 weeks, starting on Monday.
+
+Coffee used is the sum of logged doses, including manual entries. Unrated cups count toward volume but not average ratings. Recipe and bean names are ranked by brew count, with hearts for journal favorites. Each flavor counts at most once per cup. Open a bag’s history before switching to Insights for a bag-specific view.
+
+Dial-In improvement compares each trial in the selected period with its original entry, even if the original is older. Only pairs with both ratings count in the percentage. Missing originals and missing ratings are reported separately from scored pairs.
+
 ## Dial-In
 
 Open **Journal → Dial-In** on a saved brew. Choose a taste issue to preview one adjustment. Grind suggestions assume smaller numbers mean finer grounds unless you select the reverse option. Temperature changes use 2 °C steps, shown in your preferred unit. At the limits of a setting, the assistant tries another variable or suggests a pouring technique. These offline rules are starting points for experimentation.
