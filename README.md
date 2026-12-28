@@ -1,8 +1,20 @@
 # Mr. Brew by Nancynesia
 
-Better coffee, one pour at a time.
+[![Mr. Brew: Classic V60 settings and a five-star journal entry](docs/preview.webp)](https://brew.nancynesia.com/)
 
-[Open Mr. Brew](https://brew.nancynesia.com/) · [Try Classic V60](https://brew.nancynesia.com/?recipe=v60&dose=15&ratio=15&hotTemp=92)
+**[Try Classic V60](https://brew.nancynesia.com/?recipe=v60&dose=15&ratio=15&hotTemp=92)** · [Download demo (26s, MP4, Indonesian)](https://raw.githubusercontent.com/Yamastio/brew/main/docs/mr-brew.mp4) · [Run locally](#run-locally) · [Contribute](CONTRIBUTING.md)
+
+Remember exactly how you brewed yesterday’s coffee. Mr. Brew guides each pour, saves your tasting notes on this device and lets you reuse the settings you liked. Free, no account required. Works offline after the first online load.
+
+**Bahasa Indonesia:** [Coba V60 Klasik](https://brew.nancynesia.com/?recipe=v60&dose=15&ratio=15&hotTemp=92) dengan 15 g kopi dan 225 g air. Ketuk **Mulai menyeduh**, ikuti timer, lalu **Catat seduhan**. Besok, buka **Jurnal** dan ketuk **Pakai resep**.
+
+## Your first cup
+
+1. Start with **15 g coffee**, **225 g water** and **92 °C**. Set the grind for your grinder.
+2. Start the timer. Pour 45 g, then add 90 g twice. The timer shows both the next addition and the total on your scale.
+3. Rate the cup and write one tasting note. Reuse the recipe from your journal, or try **Dial-In** to adjust one variable.
+
+## Recipes
 
 Mobile-first coffee guide in Indonesian and English. Adjust dose, ratio, grind and water temperature, then follow the timer. Open **Overview / Ikhtisar** to see previous and upcoming pours while the clock runs.
 
@@ -81,7 +93,8 @@ Production uses Cloudflare Pages Direct Upload. Git pushes do not deploy. With W
 
 ```sh
 out=$(mktemp -d)
-git archive HEAD -- . ':!README.md' ':!.gitignore' | tar -x -C "$out"
+git archive HEAD -- index.html style.css script.js pwa.js sw.js manifest.webmanifest \
+  '*.svg' '*.png' '*.woff2' '*-LICENSE.txt' LICENSE | tar -x -C "$out"
 npx wrangler@4 pages deploy "$out" --project-name YOUR_PROJECT --branch main
 ```
 
