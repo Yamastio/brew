@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f6f1">
+  <meta name="description" content="Kalkulator, timer dan jurnal seduhan V60 dan Hario Switch. Coffee brew timer and journal.">
+  <title>Brew — Coffee Brewing Companion by Nancynesia</title>
+  <meta name="application-name" content="Brew">
+  <meta name="apple-mobile-web-app-title" content="Brew">
+  <meta name="author" content="Nancynesia">
+  <link rel="canonical" href="https://brew.nancynesia.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brew">
+  <meta property="og:title" content="Brew by Nancynesia">
+  <meta property="og:description" content="Better coffee, one pour at a time. V60 &amp; Hario Switch recipes, timer and coffee journal.">
+  <meta property="og:url" content="https://brew.nancynesia.com/">
+  <meta property="og:image" content="https://brew.nancynesia.com/preview.png">
+  <meta property="og:image:alt" content="Brew by Nancynesia — Better coffee, one pour at a time.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="brew.svg">
+  <link rel="stylesheet" href="style.css?v=8">
+  <script defer src="pwa.js?v=8"></script>
+  <script defer src="script.js?v=8"></script>
+</head>
+<body>
+  <header><a href="#brew" class="brand"><img src="brew.svg" alt="" width="36" height="36">brew<span>.</span></a>
+    <button id="shareBtn"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg><span data-i18n="shareRecipe"></span></button>
+    <button id="live" hidden></button>
+  </header>
+  <main>
+    <section id="brew" class="page">
+      <div class="recipe-panel">
+        <h1 data-i18n="headline"></h1>
+        <button id="picker" aria-haspopup="dialog">
+          <img src="switch.svg" alt=""><span><small id="brewer"></small><strong id="recipeName"></strong><span><span id="byline"></span> · <b id="duration"></b></span></span>
+          <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <fieldset id="variables">
+          <div class="grid">
+            <label><span data-i18n="coffeeDose"></span><div class="input-unit"><input id="dose" type="number" min="5" max="40" step="0.5" value="10"><b>g</b></div></label>
+            <label><span data-i18n="ratio"></span><div class="input-unit"><span>1 :</span><input id="ratio" type="number" min="8" max="25" step="0.5" value="15"></div></label>
+            <label><span data-i18n="grind"></span><div class="input-unit"><input id="grind" type="number" min="1" max="60" value="28"><b data-i18n="clicks"></b></div></label>
+            <label><span data-i18n="waterTemp"></span><div class="input-unit"><input id="hotTemp" type="number" min="60" max="100" value="90"><b>°C</b></div></label>
+          </div>
+          <details id="advanced"><summary data-i18n="advanced"></summary><div class="grid">
+            <label><span data-i18n="roomTemp"></span><div class="input-unit"><input id="roomTemp" type="number" min="0" max="50" value="28"><b>°C</b></div></label>
+            <label><span data-i18n="finalTemp"></span><div class="input-unit"><input id="coolTemp" type="number" min="0" max="100" value="70"><b>°C</b></div></label>
+          </div></details>
+        </fieldset>
+        <div class="water"><div><small data-i18n="totalWater"></small><strong id="totalWater"></strong></div><div><span data-i18n="hotWater"></span><b id="hotWater"></b></div><div><span data-i18n="roomWater"></span><b id="roomWater"></b></div></div>
+        <div class="cta"><button id="startBrew" class="primary"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg><span></span></button><button id="stop" data-i18n="reset" hidden></button></div>
+      </div>
+      <section id="brewPanel">
+        <details id="timeline"><summary data-i18n="timeline"></summary><ol id="stepList"></ol></details>
+        <dialog id="focusMode" aria-labelledby="focusRecipe"><div class="timer-card">
+          <div class="focus-head"><button id="exitFocus" data-label="exitFocus">×</button><strong id="focusRecipe"></strong><button id="mute" data-label="soundLabel"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/><path class="slash" d="M2 2l20 20"/></svg></button></div>
+          <div class="dial"><div id="bar"><div id="badge"><span></span></div><strong id="time"></strong><span id="targetTime"></span></div></div>
+          <div class="instruction"><small class="micro-label"></small><h2 id="nowText" aria-live="polite"></h2><strong id="pourNow"></strong><p id="scaleTotal"></p></div>
+          <div class="upcoming"><div><small data-i18n="next"></small><p id="nextText"></p></div><strong id="countdown"></strong></div>
+          <div class="timer-actions"><button id="resetBtn" data-i18n="reset"></button><button id="overviewBtn" aria-haspopup="dialog" aria-controls="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg><span data-i18n="overview"></span></button><button id="goBtn"></button></div>
+        </div></dialog>
+      </section>
+    </section>
+    <section class="page" id="notes" hidden>
+      <div class="row"><h1 data-i18n="brewJournal"></h1><button class="primary" id="add" data-label="logCup">+</button></div>
+      <div id="stats" class="water"></div>
+      <div class="filters"><button id="all" data-i18n="all" aria-pressed="true"></button><button id="favorites" aria-pressed="false" data-i18n="favorites"></button></div>
+      <div id="comparison" tabindex="-1" hidden></div><div id="journalList"></div>
+      <p class="hint" data-i18n="privacyNote"></p>
+    </section>
+    <section class="page" id="settings" hidden>
+      <h1 data-i18n="settings"></h1>
+      <div class="card">
+        <label><span data-i18n="appearance"></span><select id="theme"><option value="auto" data-i18n="system"></option><option value="light" data-i18n="light"></option><option value="dark" data-i18n="dark"></option></select></label>
+        <label><span data-i18n="language"></span><select id="languageBtn"><option value="id">Indonesia</option><option value="en">English</option></select></label>
+        <label><span data-i18n="unit"></span><select id="unit"><option>°C</option><option>°F</option></select></label>
+      </div>
+      <div class="card">
+        <label><span data-i18n="soundLabel"></span><input type="checkbox" id="sound" checked></label>
+        <label><span data-i18n="vibration"></span><input type="checkbox" id="vibration" checked></label>
+        <label><span data-i18n="screen"></span><input type="checkbox" id="screen" checked></label>
+        <button id="testCue" data-i18n="testCue"></button><p id="cueStatus" role="status"></p>
+      </div>
+      <div class="card"><h3 data-i18n="defaults"></h3>
+        <label><span data-i18n="coffeeDose"></span><input id="defaultDose" type="number" inputmode="decimal" min="5" max="40" step="0.5" value="10"></label>
+        <label><span data-i18n="grind"></span><input id="defaultGrind" type="number" inputmode="numeric" min="1" max="60" value="28"></label>
+        <button id="apply" data-i18n="apply"></button>
+      </div>
+      <aside class="app-tools card" hidden><span id="offlineStatus" role="status"></span><button id="installApp" hidden></button><p id="installHelp" hidden></p></aside>
+      <div class="card"><h3 data-i18n="backup"></h3><p data-i18n="backupHint"></p>
+        <button id="exportJournal" data-i18n="exportJournal"></button>
+        <button id="importJournal" data-i18n="importJournal"></button>
+        <input id="backupFile" hidden type="file" accept=".json,application/json">
+        <p id="backupStatus" role="status"></p>
+      </div>
+      <button id="aboutBtn" data-i18n="about" aria-haspopup="dialog"></button>
+    </section>
+  </main>
+  <nav class="tabs"><a href="#brew"><svg viewBox="0 0 24 24"><path d="M3 8h14v7a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 9h2a3 3 0 0 1 0 6h-2M7 2v2m5-2v2"/></svg><span data-i18n="brew"></span></a>
+    <a href="#notes"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18m4-12h4m-4 4h3"/></svg><span data-i18n="journal"></span></a>
+    <a href="#settings"><svg viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="6" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg><span data-i18n="settings"></span></a></nav>
+  <dialog id="recipes" class="sheet" aria-labelledby="choose"><div class="row"><h2 id="choose" data-i18n="chooseRecipe"></h2><button data-close data-label="close">×</button></div><div id="recipeOptions"></div><button id="confirm" class="primary" data-i18n="confirm"></button></dialog>
+  <dialog id="entry" class="sheet" aria-labelledby="logTitle">
+    <div class="row"><h2 id="logTitle" data-i18n="logCup"></h2><button data-close data-label="close">×</button></div>
+    <form id="noteForm"><strong id="journalRecipe"></strong>
+      <label><span data-i18n="beans"></span><input id="beans" maxlength="80" placeholder="Gayo Natural"></label>
+      <label><span data-i18n="roast"></span><select id="roast"><option value="">—</option><option>Light</option><option>Medium Light</option><option>Medium</option><option>Medium Dark</option><option>Dark</option></select></label>
+      <fieldset><legend data-i18n="rating"></legend><div id="stars"></div></fieldset>
+      <fieldset><legend data-i18n="flavors"></legend><div id="tags"></div></fieldset>
+      <label><span data-i18n="tastingNote"></span><input id="noteInput" maxlength="240" data-i18n-placeholder="notePlaceholder"></label>
+      <button class="primary" data-i18n="saveBrew"></button>
+    </form>
+  </dialog>
+  <dialog class="sheet" id="overview" aria-labelledby="overviewTitle">
+    <div class="row"><h2 id="overviewTitle" data-i18n="overview"></h2><button data-close data-label="close" autofocus>×</button></div>
+    <div class="overview-clock"><strong id="overviewTime"></strong><span id="overviewNext"></span></div>
+    <div id="overviewScroll" tabindex="0"><ol id="overviewList"></ol></div>
+    <button class="primary" data-close data-i18n="backTimer"></button>
+  </dialog>
+  <dialog id="about" class="sheet" aria-labelledby="aboutTitle">
+    <div class="row"><h2 id="aboutTitle" data-i18n="about"></h2><button data-close data-label="close">×</button></div>
+    <img src="brew.svg" width="76" height="76" alt="">
+    <h2>brew. <small>by Nancynesia</small></h2>
+    <p>Better coffee, one pour at a time.</p>
+    <p data-i18n="credits"></p><p class="hint">Brew v2.2 · MIT · © 2026 Nancynesia</p>
+    <a href="https://nancynesia.com/" target="_blank" rel="noopener">nancynesia.com ↗</a>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+</body></html>

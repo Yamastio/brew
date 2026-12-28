@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 160">
+ <circle cx="128" cy="81" r="72" fill="#f6cb92"/>
+ <g stroke="#273d34" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d="M35 145h178m6 0h9M73 21l41 62h35l41-62" fill="#fff9ea"/>
+  <path d="M84 37q52 12 95 0l-29 45h-37z" fill="#d7834b"/>
+  <ellipse cx="131.5" cy="21" rx="59" ry="8" fill="#fff9ea"/>
+  <path d="M92 21q40-6 80 0m-83 6q12 31 34 51m-15-49q9 31 22 48m1-48q1 21 7 46m17-46q-1 22-11 45m30-47q-5 19-17 32"/>
+  <path d="M99 72h65l-8 22h-49z" fill="#274438"/><rect x="82" y="92" width="99" height="7" rx="3" fill="#fff9ea"/>
+  <path d="M144 81l38-13q8 0 4 7l-42 11z" fill="#fff9ea"/>
+  <path d="M162 110q33-12 21 10-5 9-24 10M94 99h74q0 36-19 45h-36q-19-9-19-45z" fill="#fff9ea"/>
+  <path d="M97 118q29-8 67 0-4 19-15 26h-36q-12-6-16-26z" fill="#aa552e"/><path d="M105 122q2 8 10 14" stroke="#ffe0ae"/>
+  <path d="M52 62l-9-7m14-4-3-10m-7 32-11-1m164 18 9-8m-6 18 11 1"/>
+  <g transform="translate(61 131) rotate(-35)"><ellipse rx="14" ry="9" fill="#c37442"/><path d="M-13 0q6-5 13 0t13 0"/></g>
+  <g transform="translate(80 117) rotate(52)"><ellipse rx="11" ry="7" fill="#c37442"/><path d="M-10 0q5-4 10 0t10 0"/></g>
+ </g>
+</svg>
