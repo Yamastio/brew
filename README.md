@@ -31,6 +31,14 @@ Use **Export** on a custom recipe and **Import recipe** on another device to tra
 
 Use the top-right settings icon to turn the 3–2–1 countdown on or off. Skip it with **Start now**.
 
+## Coffee beans
+
+Open [Collection → Coffee beans](https://brew.nancynesia.com/#coffee) to add a bag. Record the initial weight, roaster, roast date, roast level, origin, process, variety and altitude. Days since roasting use the local calendar date.
+
+Select a bag before brewing or when logging the cup. Remaining stock equals initial weight minus doses in linked journal entries. Stopping the timer has no effect. Deleting an entry restores its dose. Manual notes and older entries without a bag ID do not change stock, even if the bean names match. Each bag has its own history, average rating and highest-rated brew. Removing a bag keeps its past notes.
+
+Journal JSON includes the bag collection. Keep the backup private. Imports skip existing bag and entry IDs. Older backups without bags still work.
+
 ## Journal privacy and migration
 
 Journal entries stay in browser `localStorage`. Clearing site data removes them. Backups contain private notes in plain text. Keep them outside the repository.

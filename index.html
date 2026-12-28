@@ -22,9 +22,9 @@
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="icon" href="icon-192.png">
   <link rel="icon" type="image/svg+xml" href="brew.svg">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
   <script defer src="pwa.js?v=8"></script>
-  <script defer src="script.js?v=11"></script>
+  <script defer src="script.js?v=12"></script>
 </head>
 <body>
   <header><a href="#brew" class="brand"><img src="brew.svg" alt="" width="36" height="36">brew<span>.</span></a>
@@ -36,6 +36,7 @@
     <section id="brew" class="page">
       <div class="recipe-panel">
         <h1 data-i18n="headline"></h1>
+        <button id="activeBag" hidden></button>
         <button id="picker">
           <img src="switch.svg" alt=""><span><small id="brewer"></small><strong id="recipeName"></strong><span><span id="byline"></span> · <b id="duration"></b></span></span>
           <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
@@ -74,14 +75,21 @@
     </section>
     <section id="library" class="page" hidden>
       <h1 id="libraryTitle"></h1>
+      <nav class="collection-tabs" id="collectionTabs" hidden><a href="#collection" aria-current="page" data-i18n="recipes"></a><a href="#coffee" data-i18n="beans"></a></nav>
       <div class="library-tools"><input type="search" id="searchRecipe" data-i18n-placeholder="search" data-label="search"><button class="primary" id="createRecipe" data-i18n="create"></button></div>
       <button id="recent" hidden></button>
       <div id="recipeOptions"></div>
       <button id="importRecipe" data-i18n="importRecipe"></button><input type="file" hidden id="recipeFile" accept=".json,application/json">
     </section>
+    <section class="page" id="coffee" hidden>
+      <h1 data-i18n="collection"></h1>
+      <nav class="collection-tabs"><a href="#collection" data-i18n="recipes"></a><a href="#coffee" aria-current="page" data-i18n="beans"></a></nav>
+      <div class="library-tools"><input type="search" id="bagSearch" data-label="findBag" data-i18n-placeholder="findBag"><button class="primary" id="newBag" data-i18n="addBag"></button></div>
+      <p class="hint" data-i18n="stockHint"></p><div id="bagList"></div>
+    </section>
     <section class="page" id="notes" hidden>
       <div class="row"><h1 data-i18n="brewJournal"></h1><button class="primary" id="add" data-label="logCup">+</button></div>
-      <div id="stats" class="water"></div>
+      <button id="bagFilter" hidden></button><div id="stats" class="water"></div>
       <div class="filters"><button id="all" data-i18n="all" aria-pressed="true"></button><button id="favorites" aria-pressed="false" data-i18n="favorites"></button></div>
       <div id="comparison" tabindex="-1" hidden></div><div id="journalList"></div>
       <p class="hint" data-i18n="privacyNote"></p>
@@ -107,6 +115,7 @@
       </div>
       <aside class="app-tools card" hidden><span id="offlineStatus" role="status"></span><button id="installApp" hidden></button><p id="installHelp" hidden></p></aside>
       <div class="card"><h3 data-i18n="backup"></h3><p data-i18n="backupHint"></p>
+        <p data-i18n="bagBackup"></p>
         <button id="exportJournal" data-i18n="exportJournal"></button>
         <button id="importJournal" data-i18n="importJournal"></button>
         <input id="backupFile" hidden type="file" accept=".json,application/json">
@@ -138,9 +147,28 @@
       <p id="recipeError" role="alert"></p><button class="primary" data-i18n="saveRecipe"></button>
     </form>
   </dialog>
+  <dialog id="bagEditor" class="sheet" aria-labelledby="bagTitle">
+    <div class="row"><h2 id="bagTitle" data-i18n="beans"></h2><button data-close data-label="close">×</button></div>
+    <form id="bagForm">
+      <label><span data-i18n="bagName"></span><input id="bagName" maxlength="80" required placeholder="Gayo Wine"></label>
+      <label>Roaster<input id="bagRoaster" maxlength="80"></label>
+      <label><span data-i18n="origin"></span><input id="bagOrigin" maxlength="80"></label>
+      <div class="grid">
+        <label><span data-i18n="process"></span><input id="bagProcess" maxlength="50" placeholder="Natural"></label>
+        <label><span data-i18n="variety"></span><input id="bagVariety" maxlength="50"></label>
+        <label><span data-i18n="altitude"></span> (m)<input id="bagAltitude" type="number" min="0" max="5000"></label>
+        <label><span data-i18n="roast"></span><select id="bagRoast"></select></label>
+        <label><span data-i18n="roasted"></span><input type="date" id="bagDate" min="1900-01-01"></label>
+        <label><span data-i18n="initial"></span> (g)<input type="number" id="bagWeight" step="0.1" min="0.1" max="100000" required value="200"></label>
+      </div>
+      <p id="bagError" role="alert"></p><button class="primary" data-i18n="saveBag"></button>
+    </form>
+  </dialog>
   <dialog id="entry" class="sheet" aria-labelledby="logTitle">
     <div class="row"><h2 id="logTitle" data-i18n="logCup"></h2><button data-close data-label="close">×</button></div>
     <form id="noteForm"><strong id="journalRecipe"></strong>
+      <label id="bagChoice" hidden><span data-i18n="collection"></span><select id="bagSelect"></select></label>
+      <p id="stockNotice" role="status" hidden></p>
       <label><span data-i18n="beans"></span><input id="beans" maxlength="80" placeholder="Gayo Natural"></label>
       <label><span data-i18n="roast"></span><select id="roast"><option value="">—</option><option>Light</option><option>Medium Light</option><option>Medium</option><option>Medium Dark</option><option>Dark</option></select></label>
       <fieldset><legend data-i18n="rating"></legend><div id="stars"></div></fieldset>
@@ -164,7 +192,7 @@
     <img src="brew.svg" width="76" height="76" alt="">
     <h2>brew. <small>by Nancynesia</small></h2>
     <p>Better coffee, one pour at a time.</p>
-    <p data-i18n="credits"></p><p class="hint">Brew v2.5 · MIT · © 2026 Nancynesia</p>
+    <p data-i18n="credits"></p><p class="hint">Brew v2.6 · MIT · © 2026 Nancynesia</p>
     <a href="https://nancynesia.com/" target="_blank" rel="noopener">nancynesia.com ↗</a>
   </dialog>
   <div class="toast" id="toast" role="status"></div>

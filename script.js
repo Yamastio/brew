@@ -90,6 +90,7 @@
 
   const COPY = {
     id: {
+      findBag:'Cari biji atau roaster',addBag:'+ Tambah',bagName:'Nama biji kopi',origin:'Asal',process:'Proses',variety:'Varietas',altitude:'Ketinggian',roasted:'Tanggal sangrai',initial:'Stok awal',saveBag:'Simpan biji kopi',stockHint:'Pilih biji saat mencatat seduhan. Stok berkurang sesuai dosis dan kembali jika catatan dihapus.',noBags:'Belum ada biji kopi. Tambahkan kemasan pertamamu.',remaining:'Sisa',daysOld:'hari sejak sangrai',useBag:'Pilih untuk seduh',manualBag:'Isi manual · tanpa stok',lowStock:'Stok tidak cukup. Pilih biji lain, isi manual, atau ubah dosis.',afterBrew:'Sisa setelah dicatat',removeBag:'Hapus kemasan dari koleksi? Catatan jurnal tetap tersimpan.',invalidBag:'Periksa nama, tanggal sangrai, dan stok awal. Stok awal tidak boleh kurang dari total pemakaian.',bestBrew:'Seduhan terbaik',unlink:'Lepas pilihan',stockUsed:'Terpakai',bagBackup:'Cadangan mencakup jurnal dan koleksi biji kopi. Impor melewati ID yang sudah ada.',
       recipes:'Resep',collection:'Koleksi',search:'Cari resep atau alat',create:'+ Buat',recent:'Seduhan terakhir',mine:'Resep saya',duplicate:'Duplikat',edit:'Edit',recipeTitle:'Nama resep',equipment:'Alat',addStep:'+ Tambah langkah',saveRecipe:'Simpan resep',prepare:'Hitung mundur 3–2–1',skip:'Mulai sekarang',stepHelp:'Mulai 0:00. Isi waktu dan gram tiap tuangan (0 untuk jeda). Jumlah air otomatis disesuaikan dengan dosis dan rasio. Langkah selesai ditambahkan otomatis.',instruction:'Instruksi',badRecipe:'Periksa nama, urutan waktu, suhu dan jumlah tuangan. Mulai 0:00, minimal satu tuangan.',emptyRecipes:'Belum ada resep. Buat resep atau tandai favorit di menu Resep.',noResults:'Resep tidak ditemukan.',removeRecipe:'Hapus resep dari koleksi? Riwayat jurnal tetap tersimpan.',exportRecipe:'Ekspor',importRecipe:'Impor resep (.json)',up:'Naik',down:'Turun',invalidRecipe:'File resep tidak valid.',saveCopy:'Simpan salinan',storeFail:'Gagal menyimpan koleksi. Periksa penyimpanan browser.',
       balance:'Rasa', strength:'Kekuatan', lightBody:'Ringan',regular:'Sedang',strong:'Kuat',ice:'Es',icedTotal:'AIR + ES',icePrep:'Masukkan es ke teko, pasang V60 berisi kopi, lalu nolkan timbangan sebelum mulai.',
       backup:'Cadangan jurnal', exportJournal:'Ekspor jurnal (.json)', importJournal:'Impor jurnal',
@@ -106,6 +107,7 @@
       edition: 'PANDUAN SEDUH · VOL. 01', eyebrow: 'PERLAHAN. SEDUH LEBIH BAIK.', heroTitle: 'Cangkir<br><em>berikutnya.</em>', heroCopy: 'Seduhan yang nikmat dimulai dari beberapa keputusan kecil. Atur resep, ikuti ritmenya, lalu sesuaikan dengan seleramu.', chooseRecipe: 'Pilih resep', twoMethods: 'DUA METODE', dialIn: 'Atur seduhan', yourVariables: 'SESUAI SELERAMU', coffeeDose: 'Dosis kopi', ratio: 'Rasio', grind: 'Ukuran gilingan', clicks: 'klik', waterTemp: 'Suhu air', advanced: 'Pengaturan air lanjutan', roomTemp: 'Air suhu ruang', finalTemp: 'Target suhu tuangan akhir', totalWater: 'TOTAL AIR', hotWater: 'Air panas', roomWater: 'Suhu ruang', shareRecipe: 'Bagikan resep', startBrew: 'Mulai menyeduh', brewAlong: 'Panduan seduh', ready: 'SIAP', targetTime: 'TARGET WAKTU', currentStep: 'LANGKAH SEKARANG', pressStart: 'Tekan mulai saat siap', start: 'Mulai', pause: 'Jeda', resume: 'Lanjut', reset: 'Reset', alerts: 'Bunyi & getar tiap langkah', brewJournal: 'Jurnal seduhan', storedLocally: 'TERSIMPAN DI PERANGKAT INI', tastingNote: 'Catatan rasa', notePlaceholder: 'Apa yang terasa di cangkir ini?', saveBrew: 'Simpan seduhan', privacyNote: 'Jurnal tersimpan di browser ini. Tautan berbagi hanya memuat pengaturan resep.', footer: 'Dibuat untuk ritual kecil menikmati kopi.', backTop: 'KE ATAS ↑', next: 'Berikutnya', in: 'dalam', switch: 'Switch', open: 'Buka', close: 'Tutup', step: 'Langkah', saved: 'Seduhan tersimpan.', deleted: 'Catatan dihapus.', copied: 'Tautan resep disalin.', copyFailed: 'Tidak bisa menyalin tautan.', emptyJournal: 'Belum ada catatan. Simpan hasil seduhan untuk mulai membuat jurnal.', noNote: 'Tanpa catatan rasa', delete: 'Hapus catatan', hot: 'panas', cool: 'sejuk', pourLabel: 'Tuang {pour} g · total {total} g', ratioInvalid: 'Rasio harus lebih besar dari 0.'
     },
     en: {
+      findBag:'Search beans or roaster',addBag:'+ Add',bagName:'Bean name',origin:'Origin',process:'Process',variety:'Variety',altitude:'Altitude',roasted:'Roast date',initial:'Initial stock',saveBag:'Save beans',stockHint:'Choose a bag when logging a brew. Saving deducts the dose; deleting the entry restores it.',noBags:'No beans yet. Add your first bag.',remaining:'Remaining',daysOld:'days since roast',useBag:'Use for brewing',manualBag:'Manual entry · no stock',lowStock:'Not enough beans. Choose another bag, enter manually or change the dose.',afterBrew:'Remaining after saving',removeBag:'Remove this bag from your collection? Journal entries will remain.',invalidBag:'Check name, roast date and initial stock. Initial stock cannot be less than the amount used.',bestBrew:'Best brew',unlink:'Clear selection',stockUsed:'Used',bagBackup:'Backups include journal entries and coffee bags. Import skips existing IDs.',
       recipes:'Recipes',collection:'Collection',search:'Search recipes or brewers',create:'+ New',recent:'Last brew',mine:'My recipes',duplicate:'Duplicate',edit:'Edit',recipeTitle:'Recipe name',equipment:'Brewer',addStep:'+ Add step',saveRecipe:'Save recipe',prepare:'3–2–1 countdown',skip:'Start now',stepHelp:'Start at 0:00. Enter times and grams per pour (0 for a wait). Pours scale to dose and ratio. The finish step is added automatically.',instruction:'Instruction',badRecipe:'Check the name, times, temperatures and pours. Start at 0:00 with at least one pour.',emptyRecipes:'Create a recipe or mark a favorite in Recipes.',noResults:'No recipes found.',removeRecipe:'Delete this recipe from your collection? Journal history will remain.',exportRecipe:'Export',importRecipe:'Import recipe (.json)',up:'Move up',down:'Move down',invalidRecipe:'Invalid recipe file.',saveCopy:'Save a copy',storeFail:'Could not save collection. Check browser storage.',
       balance:'Balance',strength:'Strength',lightBody:'Light',regular:'Medium',strong:'Strong',ice:'Ice',icedTotal:'WATER + ICE',icePrep:'Put ice in the server, add the V60 with grounds, then tare the scale before starting.',
       backup:'Journal backup', exportJournal:'Export journal (.json)', importJournal:'Import journal',
@@ -178,12 +180,16 @@
       (isV60() || (readTemp('roomTemp') <= readTemp('coolTemp') && readTemp('coolTemp') <= readTemp('hotTemp')));
   }
   function navigate() {
-    page = ['notes','settings','recipes','collection'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'brew';
+    page = ['notes','settings','recipes','collection','coffee'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'brew';
+    if (page!=='notes') filterBag='';
+    if (page==='notes') renderJournal();
+    if (page==='coffee') renderBags();
+    $('collectionTabs').hidden=page!=='collection';
     const library = ['recipes','collection'].includes(page);
     document.querySelectorAll('.page').forEach(section => section.hidden = section.id !== (library?'library':page));
     if (library) { $('searchRecipe').value=''; renderLibrary(); }
     $('settingsLink').setAttribute('aria-current',page==='settings'?'page':'false');
-    document.querySelectorAll('.tabs a').forEach(link => link.setAttribute('aria-current',link.hash === '#'+page ? 'page' : 'false'));
+    document.querySelectorAll('.tabs a').forEach(link => link.setAttribute('aria-current',link.hash === '#'+(page==='coffee'?'collection':page) ? 'page' : 'false'));
     el.shareBtn.hidden = page !== 'brew';
     window.scrollTo(0,0); render();
   }
@@ -212,7 +218,7 @@
       const label = button.closest('.field').querySelector('label');
       button.setAttribute('aria-label', `${t(button.dataset.action)} ${label.textContent}`);
     });
-    renderRecipes(); renderJournal(); updateInfo(); showCueStatus();
+    renderRecipes(); renderJournal(); renderBags(); updateInfo(); showCueStatus();
   }
 
   function renderRecipes() {
@@ -538,14 +544,15 @@
   $('aboutBtn').onclick = () => $('about').showModal();
   $('exportJournal').onclick = () => {
     const entries = readJournal();
-    if (!entries.length) { $('backupStatus').textContent = t('emptyJournal'); return; }
-    const file = new Blob([JSON.stringify({format:'brew-journal',version:1,entries},null,2)], {type:'application/json'});
+    const bags=readBags();
+    if (!entries.length && !bags.length) { $('backupStatus').textContent = t('emptyJournal'); return; }
+    const file = new Blob([JSON.stringify({format:'brew-journal',version:1,entries,bags},null,2)], {type:'application/json'});
     const link = document.createElement('a');
     link.href = URL.createObjectURL(file);
     link.download = `brew-journal-${new Date().toISOString().slice(0,10)}.json`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-    $('backupStatus').textContent = `${entries.length} ${t('brews')} · ${link.download}`;
+    $('backupStatus').textContent = `${entries.length} ${t('brews')} · ${bags.length} ${t('beans')} · ${link.download}`;
   };
   function validEntry(item) {
     const text = (value,max) => typeof value === 'string' && value.length <= max;
@@ -558,7 +565,7 @@
       (item.rating == null || (Number.isInteger(item.rating) && item.rating>=0 && item.rating<=5)) &&
       (item.favorite == null || typeof item.favorite === 'boolean') &&
       (item.tags == null || (Array.isArray(item.tags) && item.tags.length<=tags.length && item.tags.every(tag=>tags.includes(tag)))) &&
-      text(item.beans ?? '',80) && text(item.roast ?? '',40) && text(item.note ?? '',240);
+      (item.bagId==null || text(item.bagId,64)) && text(item.beans ?? '',80) && text(item.roast ?? '',40) && text(item.note ?? '',240);
   }
   $('importJournal').onclick = () => $('backupFile').click();
   $('backupFile').onchange = async event => {
@@ -570,6 +577,10 @@
       if (file.size > 10*1024*1024) throw Error();
       const backup = JSON.parse(await file.text());
       if (backup.format !== 'brew-journal' || backup.version !== 1 || !Array.isArray(backup.entries) || !backup.entries.every(validEntry)) throw Error();
+      const incoming=backup.bags??[];
+      if (!Array.isArray(incoming)||!incoming.every(validBag)) throw Error();
+      const original=readBags(),bags=[...original],bagIds=new Set(bags.map(b=>b.id));
+      for (const bag of incoming) if (!bagIds.has(bag.id)) {bags.push(bag);bagIds.add(bag.id);}
       const entries = JSON.parse(localStorage.getItem('ritual-journal') || '[]');
       const ids = new Set(entries.map(entry => entry.id));
       const before = entries.length;
@@ -578,9 +589,11 @@
         ids.add(entry.id); entries.push(entry);
       }
       entries.sort((a,b)=>Date.parse(a.createdAt)-Date.parse(b.createdAt));
-      if (!saveJournal(entries)) { status.textContent=t('storageError'); return; }
-      status.textContent = `${t('imported')} ${entries.length-before}`;
-      renderJournal();
+      if (bags.some(b=>remaining(b,entries)<0)) {status.textContent=t('lowStock');return;}
+      if (bags.length!==original.length && !writeBags(bags)) {status.textContent=t('storeFail');return;}
+      if (!saveJournal(entries)) { if (bags.length!==original.length) writeBags(original);status.textContent=t('storageError'); return; }
+      status.textContent = `${t('imported')} ${entries.length-before} · ${t('beans')}: +${bags.length-original.length}`;
+      renderJournal();renderBags();
     } catch { status.textContent=t('invalidBackup'); }
   };
   let rating = 0, onlyFavorites = false;
@@ -620,6 +633,7 @@
     for (const [key, fallback] of Object.entries(defaults)) el[key].value = item[key] ?? fallback;
     setTemps(temperatures.map(key => Number(el[key].value)));
     $('beans').value = item.beans || ''; $('roast').value = item.roast || '';
+    activeBag=readBags().find(b=>b.id===item.bagId)?.id||'';renderBags();
     renderRecipes(); updateInfo(); saveSettings();
     location.hash = 'brew';
   }
@@ -655,7 +669,10 @@
       if (chosenTags.has(key)) chosenTags.delete(key); else chosenTags.add(key);
       event.currentTarget.setAttribute('aria-pressed',chosenTags.has(key));
     },chosenTags.has(key))));
-    const entries = readJournal().filter(knownRecipe);
+    const bag=readBags().find(b=>b.id===filterBag);
+    $('bagFilter').hidden=!bag;
+    $('bagFilter').textContent=bag?`${bag.name} ×`:'';
+    const entries = readJournal().filter(item=>knownRecipe(item) && (!bag||item.bagId===bag.id));
     const rated = entries.filter(item=>item.rating);
     const avg = rated.length ? (rated.reduce((sum,item)=>sum+item.rating,0)/rated.length).toFixed(1) : '—';
     $('stats').replaceChildren(node('strong',`${entries.length} ${t('brews')}`),node('strong',`★ ${avg} ${t('avg')}`));
@@ -694,7 +711,7 @@
       compare.disabled = comparing.size === 2 && !comparing.has(item.id);
       const remove = action('×', () => {
         if (!confirm(t('removeAsk')) || !saveJournal(readJournal().filter(entry => entry.id !== item.id))) return;
-        comparing.delete(item.id); renderJournal(); showToast(t('deleted'));
+        comparing.delete(item.id); renderJournal(); renderBags(); showToast(t('deleted'));
       });
       remove.setAttribute('aria-label',t('delete'));
       buttons.append(action(t('repeat'), () => reuse(item)),compare,remove);
@@ -706,6 +723,7 @@
   el.languageBtn.onchange = () => {language=el.languageBtn.value;writePreference('ritual-language',language);translatePage();};
   $('add').onclick = () => {
     if (!valid()) return showToast(t('invalid'));
+    populateBags();
     $('entry').showModal();
   };
   function theme() {
@@ -738,6 +756,10 @@
   $('prestart').onclose=()=>clearInterval(preparation);
   function beginOrLog() {
     if (!valid()) { $('advanced').open = true; showToast(t('invalid')); return; }
+    if (!running && !base && activeBag) {
+      const bag=readBags().find(b=>b.id===activeBag);
+      if (!bag || remaining(bag,readJournal())<dose()) {renderBags();showToast(t('lowStock'));return;}
+    }
     if (base >= currentRecipe().endTime) {
       closeFocus();
       $('add').click();
@@ -779,10 +801,15 @@
   el.noteForm.addEventListener('submit', event => {
     event.preventDefault();
     const items = readJournal();
+    const bagId=$('bagSelect').value,bag=readBags().find(b=>b.id===bagId);
+    if (!valid() || (bagId && (!bag||remaining(bag,items)<dose()))) {
+      $('stockNotice').hidden=false;$('stockNotice').textContent=valid()?t('lowStock'):t('invalid');return;
+    }
     items.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), recipe: selected, ...snapshot(), tags:[...chosenTags],
-      beans:$('beans').value.trim(), roast:$('roast').value, rating,
+      bagId:bag?.id,beans:bag?.name??$('beans').value.trim(), roast:bag?.roast??$('roast').value, rating,
       note: el.noteInput.value.trim(), createdAt: new Date().toISOString() });
     if (!saveJournal(items)) return;
+    activeBag='';filterBag='';if (bag) { $('beans').value='';$('roast').value=''; }renderBags();
     rating = 0; el.noteInput.value = ''; onlyFavorites = false; $('favorites').setAttribute('aria-pressed',false);
     chosenTags.clear(); $('entry').close();
     if (base >= currentRecipe().endTime) resetTimer();
@@ -1012,6 +1039,116 @@
   function recipeParams() {
     return new URLSearchParams(location.hash.startsWith('#plan=')?location.hash.slice(6):location.search);
   }
+  // Stock is derived from linked journal entries, never deducted by the timer.
+  let activeBag='',filterBag='',editingBag='';
+  const bagFields=['Name','Roaster','Origin','Process','Variety','Altitude','Roast','Date','Weight'];
+  $('bagRoast').replaceChildren(...Array.from($('roast').options,o=>o.cloneNode(true)));
+  function localDay() {
+    const now=new Date();
+    return new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  }
+  function validBag(b) {
+    const text=(v,max)=>typeof v==='string' && v.length<=max;
+    return b && text(b.id,64) && b.id.length>0 && text(b.name,80) && b.name.trim().length>0 &&
+      text(b.roaster,80) && text(b.origin,80) && text(b.process,50) && text(b.variety,50) &&
+      text(b.altitude,4) && (b.altitude==='' || (/^\d+$/.test(b.altitude) && +b.altitude<=5000)) &&
+      Array.from($('roast').options).some(o=>o.value===b.roast) &&
+      Number.isFinite(b.weight) && b.weight>=0.1 && b.weight<=100000 &&
+      (b.date==='' || (text(b.date,10) && /^\d{4}-\d{2}-\d{2}$/.test(b.date) && b.date>='1900-01-01' &&
+        Number.isFinite(Date.parse(b.date)) && new Date(b.date).toISOString().slice(0,10)===b.date));
+  }
+  function readBags() {
+    try {const bags=JSON.parse(localStorage.getItem('brew-bags')||'[]');return bags.filter(validBag);} catch {return [];}
+  }
+  function writeBags(bags) {
+    try {localStorage.setItem('brew-bags',JSON.stringify(bags));return true;} catch {return false;}
+  }
+  function remaining(bag,entries) {
+    const used=entries.reduce((sum,item)=>sum+(item?.bagId===bag.id?Number(item.dose):0),0);
+    return Math.round((bag.weight-used)*100)/100;
+  }
+  function editBag(bag) {
+    editingBag=bag?.id||'';$('bagForm').reset();$('bagError').textContent='';$('bagDate').max=localDay();
+    if (bag) for (const field of bagFields) $('bag'+field).value=bag[field.toLowerCase()];
+    $('bagEditor').showModal();$('bagEditor').scrollTop=0;
+  }
+  $('newBag').onclick=()=>editBag();
+  $('bagForm').onsubmit=event=>{
+    event.preventDefault();
+    const bag={id:editingBag||crypto.randomUUID()};
+    for (const field of bagFields) bag[field.toLowerCase()]=$('bag'+field).value.trim();
+    bag.weight=Number(bag.weight);
+    if (!validBag(bag)||bag.date>localDay()||remaining(bag,readJournal())<0) { $('bagError').textContent=t('invalidBag');return; }
+    if (!writeBags([bag,...readBags().filter(b=>b.id!==bag.id)])) { $('bagError').textContent=t('storeFail');return; }
+    $('bagSearch').value='';$('bagEditor').close();renderBags();
+  };
+  function bagLabel(bag,entries) {
+    return [bag.name,bag.roaster,bag.date,`${remaining(bag,entries)} g`].filter(Boolean).join(' · ');
+  }
+  function renderBags() {
+    const list=$('bagList'),query=$('bagSearch').value.trim().toLowerCase(),bags=readBags(),entries=readJournal();
+    const selectedBag=bags.find(b=>b.id===activeBag);
+    if (!selectedBag) activeBag='';
+    $('activeBag').hidden=!selectedBag;
+    $('activeBag').textContent=selectedBag?`${selectedBag.name} · ${remaining(selectedBag,entries)} g ×`:'';
+    $('activeBag').setAttribute('aria-label',`${t('unlink')}: ${$('activeBag').textContent}`);
+    list.replaceChildren();
+    for (const bag of bags) {
+      const info=[bag.roaster,bag.origin,bag.variety,bag.altitude && bag.altitude+' m',bag.process,bag.roast].filter(Boolean).join(' · ');
+      if (!`${bag.name} ${info}`.toLowerCase().includes(query)) continue;
+      const card=node('article','');card.className='bag-card card';
+      const history=entries.filter(e=>e?.bagId===bag.id&&knownRecipe(e));
+      const rated=history.filter(e=>e.rating>0).sort((a,b)=>b.rating-a.rating);
+      const left=remaining(bag,entries),meter=node('progress','');
+      meter.max=bag.weight;meter.value=Math.max(0,left);meter.setAttribute('aria-label',t('remaining'));
+      card.append(node('h3',bag.name));
+      if (info) card.append(node('p',info));
+      if (bag.date) {
+        const days=Math.max(0,(Date.parse(localDay())-Date.parse(bag.date))/86400000);
+        card.append(node('p',`${bag.date} · ${days} ${language==='en' && days===1?'day since roast':t('daysOld')}`));
+      }
+      card.append(node('strong',`${t('remaining')} ${left} / ${bag.weight} g`),meter);
+      if (rated.length) {
+        const avg=(rated.reduce((n,e)=>n+e.rating,0)/rated.length).toFixed(1);
+        card.append(node('p',`★ ${avg} · ${t('bestBrew')}: ${brewDetails(rated[0]).method} (${rated[0].rating}/5)`));
+      }
+      const controls=node('div','');controls.className='bag-actions';
+      const use=action(t('useBag'),()=>{activeBag=bag.id;renderBags();location.hash='brew';});
+      use.disabled=left<5 || running || base>0;
+      const historyButton=action(`${t('history')} (${history.length})`,()=>{
+        filterBag=bag.id;onlyFavorites=false;comparing.clear();location.hash='notes';
+      });
+      historyButton.disabled=!history.length;
+      const remove=action(language==='id'?'Hapus':'Delete',()=>{
+        if (!confirm(t('removeBag'))) return;
+        if (!writeBags(readBags().filter(b=>b.id!==bag.id))) return showToast(t('storeFail'));
+        if (activeBag===bag.id) activeBag='';renderBags();
+      });
+      controls.append(use,historyButton,action(t('edit'),()=>editBag(bag)),remove);card.append(controls);list.append(card);
+    }
+    if (!list.children.length) list.append(node('p',query?(language==='id'?'Biji kopi tidak ditemukan.':'No matching beans.'):t('noBags')));
+  }
+  $('bagSearch').oninput=renderBags;
+  $('bagFilter').onclick=()=>{filterBag='';onlyFavorites=false;comparing.clear();renderJournal();};
+  $('activeBag').onclick=()=>{activeBag='';renderBags();};
+  function populateBags() {
+    const bags=readBags(),entries=readJournal(),select=$('bagSelect');
+    $('bagChoice').hidden=!bags.length;
+    select.replaceChildren(new Option(t('manualBag'),''),...bags.map(b=>new Option(bagLabel(b,entries),b.id)));
+    select.value=bags.some(b=>b.id===activeBag)?activeBag:'';
+    select.onchange();
+  }
+  $('bagSelect').onchange=()=>{
+    const bag=readBags().find(b=>b.id===$('bagSelect').value);
+    $('beans').closest('label').hidden=$('roast').closest('label').hidden=!!bag;
+    $('stockNotice').hidden=!bag;
+    if (!bag) return;
+    const left=remaining(bag,readJournal())-dose();
+    $('stockNotice').textContent=left<0?t('lowStock'):`${t('afterBrew')}: ${Number(left.toFixed(2))} g`;
+  };
+  window.addEventListener('storage',e=>{
+    if (['brew-bags','ritual-journal'].includes(e.key)) {renderBags();renderJournal();}
+  });
   let prefs = {};
   try { prefs = JSON.parse(readPreference('ritual-prefs') || '{}') || {}; } catch {}
   for (const key of preferences) if (key in prefs) {
