@@ -90,6 +90,9 @@
 
   const COPY = {
     id: {
+      tasteQuestion:'Apa yang ingin kamu perbaiki?',tooSour:'Terlalu asam',tooBitter:'Terlalu pahit',tooWeak:'Terlalu encer',tooStrong:'Terlalu pekat',dryCup:'Sepat',flatCup:'Kurang manis',justRight:'Sudah pas',
+      reverseClicks:'Di grinder saya, angka lebih besar berarti lebih halus.',applyDial:'Terapkan ke seduhan berikutnya',undoTrial:'Kembalikan',dialHint:'Coba satu perubahan dengan biji yang sama. Saran ini titik awal; catatan lama tetap utuh.',
+      finer:'Giling sedikit lebih halus untuk membantu ekstraksi jika rasa asamnya tajam.',coarser:'Giling sedikit lebih kasar untuk mengurangi ekstraksi dan rasa pahit.',lessWater:'Kurangi air per gram kopi untuk memperkuat rasa.',moreWater:'Tambah air per gram kopi agar seduhan terasa lebih ringan.',warmer:'Coba air sedikit lebih panas jika rasa manis belum muncul. Suhu lebih tinggi bisa meningkatkan ekstraksi.',cooler:'Coba turunkan suhu air panas untuk mengurangi ekstraksi.',gentle:'Tuang lebih dekat ke permukaan kopi dan kurangi adukan agar partikel halus tidak terlalu banyak bergerak.',even:'Basahi semua bubuk secara merata saat tuangan pertama. Hindari bagian yang tetap kering.',repeatSame:'Pertahankan takaran dan teknik untuk menguji konsistensi.',technique:'Teknik',gentleCue:'Tuang dari dekat, kurangi adukan.',evenCue:'Basahi seluruh bubuk secara merata.',sameCup:'Pertahankan resep',compareTrial:'Bandingkan dengan awal',
       findBag:'Cari biji atau roaster',addBag:'+ Tambah',bagName:'Nama biji kopi',origin:'Asal',process:'Proses',variety:'Varietas',altitude:'Ketinggian',roasted:'Tanggal sangrai',initial:'Stok awal',saveBag:'Simpan biji kopi',stockHint:'Pilih biji saat mencatat seduhan. Stok berkurang sesuai dosis dan kembali jika catatan dihapus.',noBags:'Belum ada biji kopi. Tambahkan kemasan pertamamu.',remaining:'Sisa',daysOld:'hari sejak sangrai',useBag:'Pilih untuk seduh',manualBag:'Isi manual · tanpa stok',lowStock:'Stok tidak cukup. Pilih biji lain, isi manual, atau ubah dosis.',afterBrew:'Sisa setelah dicatat',removeBag:'Hapus kemasan dari koleksi? Catatan jurnal tetap tersimpan.',invalidBag:'Periksa nama, tanggal sangrai, dan stok awal. Stok awal tidak boleh kurang dari total pemakaian.',bestBrew:'Seduhan terbaik',unlink:'Lepas pilihan',stockUsed:'Terpakai',bagBackup:'Cadangan mencakup jurnal dan koleksi biji kopi. Impor melewati ID yang sudah ada.',
       recipes:'Resep',collection:'Koleksi',search:'Cari resep atau alat',create:'+ Buat',recent:'Seduhan terakhir',mine:'Resep saya',duplicate:'Duplikat',edit:'Edit',recipeTitle:'Nama resep',equipment:'Alat',addStep:'+ Tambah langkah',saveRecipe:'Simpan resep',prepare:'Hitung mundur 3–2–1',skip:'Mulai sekarang',stepHelp:'Mulai 0:00. Isi waktu dan gram tiap tuangan (0 untuk jeda). Jumlah air otomatis disesuaikan dengan dosis dan rasio. Langkah selesai ditambahkan otomatis.',instruction:'Instruksi',badRecipe:'Periksa nama, urutan waktu, suhu dan jumlah tuangan. Mulai 0:00, minimal satu tuangan.',emptyRecipes:'Belum ada resep. Buat resep atau tandai favorit di menu Resep.',noResults:'Resep tidak ditemukan.',removeRecipe:'Hapus resep dari koleksi? Riwayat jurnal tetap tersimpan.',exportRecipe:'Ekspor',importRecipe:'Impor resep (.json)',up:'Naik',down:'Turun',invalidRecipe:'File resep tidak valid.',saveCopy:'Simpan salinan',storeFail:'Gagal menyimpan koleksi. Periksa penyimpanan browser.',
       balance:'Rasa', strength:'Kekuatan', lightBody:'Ringan',regular:'Sedang',strong:'Kuat',ice:'Es',icedTotal:'AIR + ES',icePrep:'Masukkan es ke teko, pasang V60 berisi kopi, lalu nolkan timbangan sebelum mulai.',
@@ -107,6 +110,9 @@
       edition: 'PANDUAN SEDUH · VOL. 01', eyebrow: 'PERLAHAN. SEDUH LEBIH BAIK.', heroTitle: 'Cangkir<br><em>berikutnya.</em>', heroCopy: 'Seduhan yang nikmat dimulai dari beberapa keputusan kecil. Atur resep, ikuti ritmenya, lalu sesuaikan dengan seleramu.', chooseRecipe: 'Pilih resep', twoMethods: 'DUA METODE', dialIn: 'Atur seduhan', yourVariables: 'SESUAI SELERAMU', coffeeDose: 'Dosis kopi', ratio: 'Rasio', grind: 'Ukuran gilingan', clicks: 'klik', waterTemp: 'Suhu air', advanced: 'Pengaturan air lanjutan', roomTemp: 'Air suhu ruang', finalTemp: 'Target suhu tuangan akhir', totalWater: 'TOTAL AIR', hotWater: 'Air panas', roomWater: 'Suhu ruang', shareRecipe: 'Bagikan resep', startBrew: 'Mulai menyeduh', brewAlong: 'Panduan seduh', ready: 'SIAP', targetTime: 'TARGET WAKTU', currentStep: 'LANGKAH SEKARANG', pressStart: 'Tekan mulai saat siap', start: 'Mulai', pause: 'Jeda', resume: 'Lanjut', reset: 'Reset', alerts: 'Bunyi & getar tiap langkah', brewJournal: 'Jurnal seduhan', storedLocally: 'TERSIMPAN DI PERANGKAT INI', tastingNote: 'Catatan rasa', notePlaceholder: 'Apa yang terasa di cangkir ini?', saveBrew: 'Simpan seduhan', privacyNote: 'Jurnal tersimpan di browser ini. Tautan berbagi hanya memuat pengaturan resep.', footer: 'Dibuat untuk ritual kecil menikmati kopi.', backTop: 'KE ATAS ↑', next: 'Berikutnya', in: 'dalam', switch: 'Switch', open: 'Buka', close: 'Tutup', step: 'Langkah', saved: 'Seduhan tersimpan.', deleted: 'Catatan dihapus.', copied: 'Tautan resep disalin.', copyFailed: 'Tidak bisa menyalin tautan.', emptyJournal: 'Belum ada catatan. Simpan hasil seduhan untuk mulai membuat jurnal.', noNote: 'Tanpa catatan rasa', delete: 'Hapus catatan', hot: 'panas', cool: 'sejuk', pourLabel: 'Tuang {pour} g · total {total} g', ratioInvalid: 'Rasio harus lebih besar dari 0.'
     },
     en: {
+      tasteQuestion:'What would you like to improve?',tooSour:'Too sour',tooBitter:'Too bitter',tooWeak:'Too weak',tooStrong:'Too strong',dryCup:'Astringent',flatCup:'Not sweet enough',justRight:'Just right',
+      reverseClicks:'On my grinder, higher numbers mean a finer grind.',applyDial:'Apply to next brew',undoTrial:'Restore',dialHint:'Try one change with the same beans. This is a starting point. The original entry stays intact.',
+      finer:'Grind a little finer to increase extraction if the acidity tastes sharp.',coarser:'Grind a little coarser to reduce extraction and bitterness.',lessWater:'Use less water per gram of coffee for a stronger cup.',moreWater:'Use more water per gram of coffee for a lighter cup.',warmer:'If sweetness is hard to taste, try slightly hotter water to increase extraction.',cooler:'Try slightly cooler brewing water to reduce extraction.',gentle:'Pour closer to the bed and stir less to reduce disturbance of fine particles.',even:'Saturate the bed evenly on the first pour. Avoid dry pockets.',repeatSame:'Repeat the same settings and technique to check consistency.',technique:'Technique',gentleCue:'Pour close to the bed and stir less.',evenCue:'Wet all the grounds evenly.',sameCup:'Keep this recipe',compareTrial:'Compare with original',
       findBag:'Search beans or roaster',addBag:'+ Add',bagName:'Bean name',origin:'Origin',process:'Process',variety:'Variety',altitude:'Altitude',roasted:'Roast date',initial:'Initial stock',saveBag:'Save beans',stockHint:'Choose a bag when logging a brew. Saving deducts the dose; deleting the entry restores it.',noBags:'No beans yet. Add your first bag.',remaining:'Remaining',daysOld:'days since roast',useBag:'Use for brewing',manualBag:'Manual entry · no stock',lowStock:'Not enough beans. Choose another bag, enter manually or change the dose.',afterBrew:'Remaining after saving',removeBag:'Remove this bag from your collection? Journal entries will remain.',invalidBag:'Check name, roast date and initial stock. Initial stock cannot be less than the amount used.',bestBrew:'Best brew',unlink:'Clear selection',stockUsed:'Used',bagBackup:'Backups include journal entries and coffee bags. Import skips existing IDs.',
       recipes:'Recipes',collection:'Collection',search:'Search recipes or brewers',create:'+ New',recent:'Last brew',mine:'My recipes',duplicate:'Duplicate',edit:'Edit',recipeTitle:'Recipe name',equipment:'Brewer',addStep:'+ Add step',saveRecipe:'Save recipe',prepare:'3–2–1 countdown',skip:'Start now',stepHelp:'Start at 0:00. Enter times and grams per pour (0 for a wait). Pours scale to dose and ratio. The finish step is added automatically.',instruction:'Instruction',badRecipe:'Check the name, times, temperatures and pours. Start at 0:00 with at least one pour.',emptyRecipes:'Create a recipe or mark a favorite in Recipes.',noResults:'No recipes found.',removeRecipe:'Delete this recipe from your collection? Journal history will remain.',exportRecipe:'Export',importRecipe:'Import recipe (.json)',up:'Move up',down:'Move down',invalidRecipe:'Invalid recipe file.',saveCopy:'Save a copy',storeFail:'Could not save collection. Check browser storage.',
       balance:'Balance',strength:'Strength',lightBody:'Light',regular:'Medium',strong:'Strong',ice:'Ice',icedTotal:'WATER + ICE',icePrep:'Put ice in the server, add the V60 with grounds, then tare the scale before starting.',
@@ -218,7 +224,7 @@
       const label = button.closest('.field').querySelector('label');
       button.setAttribute('aria-label', `${t(button.dataset.action)} ${label.textContent}`);
     });
-    renderRecipes(); renderJournal(); renderBags(); updateInfo(); showCueStatus();
+    renderRecipes(); renderJournal(); renderBags(); updateInfo(); showCueStatus();renderTrial();
   }
 
   function renderRecipes() {
@@ -243,6 +249,7 @@
   $('picker').onclick = () => { location.hash='recipes'; };
   function chooseRecipe(key, definition) {
     if ((running || base>0) && !confirm(t('replaceAsk'))) return;
+    clearTrial();
     resetTimer();
     if (key !== selected || definition) {
       selected = key;
@@ -565,6 +572,7 @@
       (item.rating == null || (Number.isInteger(item.rating) && item.rating>=0 && item.rating<=5)) &&
       (item.favorite == null || typeof item.favorite === 'boolean') &&
       (item.tags == null || (Array.isArray(item.tags) && item.tags.length<=tags.length && item.tags.every(tag=>tags.includes(tag)))) &&
+      (item.dialFrom==null || (text(item.dialFrom,100) && dialReasons.includes(item.dialReason))) &&
       (item.bagId==null || text(item.bagId,64)) && text(item.beans ?? '',80) && text(item.roast ?? '',40) && text(item.note ?? '',240);
   }
   $('importJournal').onclick = () => $('backupFile').click();
@@ -624,8 +632,72 @@
     $('favorites').setAttribute('aria-pressed', onlyFavorites);
     renderJournal();
   };
+  const tasteKeys=['tooSour','tooBitter','tooWeak','tooStrong','dryCup','flatCup','justRight'];
+  const dialReasons=['finer','coarser','lessWater','moreWater','warmer','cooler','gentle','even','repeatSame'];
+  let trial=null;
+  function recommend(item,taste) {
+    const tryChange=(field,delta,min,max,reason)=>{
+      const before=Number(item[field]);
+      const after=Math.min(max,Math.max(min,before+delta));
+      if (!Number.isFinite(before) || before<min || before>max || after===before) return null;
+      return {field,before,after,reason};
+    };
+    const grind=(finer)=>tryChange('grind',(finer?-1:1)*($('reverseClicks').checked?-1:1),1,60,finer?'finer':'coarser');
+    const temperature=hotter=>tryChange('hotTemp',hotter?2:-2,Math.max(60,Number(item.coolTemp||0)),100,hotter?'warmer':'cooler');
+    switch(taste) {
+      case 'tooSour': return grind(true)||temperature(true)||{reason:'even'};
+      case 'tooBitter': return grind(false)||temperature(false)||{reason:'gentle'};
+      case 'tooWeak': return tryChange('ratio',-0.5,8,25,'lessWater')||grind(true)||{reason:'even'};
+      case 'tooStrong': return tryChange('ratio',0.5,8,25,'moreWater')||grind(false)||{reason:'gentle'};
+      case 'flatCup': return temperature(true)||grind(true)||{reason:'even'};
+      case 'dryCup': return {reason:'gentle'};
+      case 'justRight': return {reason:'repeatSame'};
+    }
+  }
+  function dialSummary(change) {
+    const {field,before,after,reason}=change;
+    if (!field) return reason==='repeatSame'?t('sameCup'):t(reason+'Cue');
+    const format=n=>field==='ratio'?`1:${n}`:field==='hotTemp'?`${displayTemp(n)} ${$('unit').value}`:`${n} ${t('clicks')}`;
+    return `${t(field==='hotTemp'?'waterTemp':field)}: ${format(before)} → ${format(after)}`;
+  }
+  function openDial(item) {
+    const info=brewDetails(item),button=$('applyDial');
+    $('dialSource').textContent=[info.beans,info.method].filter(Boolean).join(' · ');
+    $('dialParams').textContent=[info.coffeeDose,info.ratio,info.grind,info.waterTemp].join(' · ');
+    button.disabled=true;$('dialAdvice').hidden=$('grinderDirection').hidden=true;
+    $('reverseClicks').checked=readPreference('brew-reverse-clicks')==='true';
+    function choose(taste) {
+      const change=recommend(item,taste);
+      Array.from($('tasteOptions').children).forEach((btn,i)=>btn.setAttribute('aria-pressed',tasteKeys[i]===taste));
+      $('grinderDirection').hidden=change.field!=='grind' && !['tooSour','tooBitter'].includes(taste) &&
+        !(taste==='flatCup'&&+item.hotTemp===100) && !(taste==='tooWeak'&&+item.ratio===8) && !(taste==='tooStrong'&&+item.ratio===25);
+      $('dialChange').textContent=dialSummary(change);
+      $('dialReason').textContent=t(change.reason);
+      $('dialAdvice').hidden=false;button.disabled=false;
+      $('reverseClicks').onchange=()=>{writePreference('brew-reverse-clicks',String($('reverseClicks').checked));choose(taste);};
+      button.onclick=()=>{
+        const next=change.field?{...item,[change.field]:change.after}:item;
+        if (!reuse(next)) return;
+        trial={item,change};renderTrial();$('dialIn').close();
+      };
+    }
+    $('tasteOptions').replaceChildren(...tasteKeys.map(key=>action(t(key),()=>choose(key),false)));
+    $('dialIn').showModal();$('dialIn').scrollTop=0;
+  }
+  function renderTrial() {
+    $('trial').hidden=!trial;
+    $('techniqueCue').hidden=!trial || !!trial.change.field || trial.change.reason==='repeatSame';
+    if (!trial) return;
+    $('trialText').textContent=`Dial-In · ${dialSummary(trial.change)}`;
+    $('techniqueCue').textContent=dialSummary(trial.change);
+  }
+  function clearTrial() { trial=null;renderTrial(); }
+  $('undoTrial').onclick=()=>{ if (trial) reuse(trial.item); };
+  $('variables').addEventListener('input',clearTrial);
+  $('apply').addEventListener('click',clearTrial);
   function reuse(item) {
-    if ((running || (base && base < currentRecipe().endTime)) && !confirm(t('replaceAsk'))) return;
+    if ((running || (base && base < currentRecipe().endTime)) && !confirm(t('replaceAsk'))) return false;
+    clearTrial();
     resetTimer(); selected = item.recipe;
     if (selected==='custom') setCustom(item.definition);
     if (selected==='kasuya') setProfile(item);
@@ -636,6 +708,7 @@
     activeBag=readBags().find(b=>b.id===item.bagId)?.id||'';renderBags();
     renderRecipes(); updateInfo(); saveSettings();
     location.hash = 'brew';
+    return true;
   }
   function brewDetails(item) {
     const unit = (value, suffix) => value == null || value === '' ? '—' : `${value} ${suffix}`;
@@ -649,14 +722,18 @@
   }
   function renderComparison(entries) {
     const box = $('comparison'); box.replaceChildren();
-    const pair = entries.filter(item => comparing.has(item.id)).map(brewDetails);
+    const pair = entries.filter(item => comparing.has(item.id)).map(item=>({
+      ...brewDetails(item), technique:['gentle','even'].includes(item.dialReason)?t(item.dialReason+'Cue'):''
+    }));
     box.hidden = !pair.length;
     if (!pair.length) return;
     if (pair.length === 1) box.append(node('p', t('pick')));
     else {
       const table = document.createElement('table');
       for (const key of Object.keys(pair[0])) {
+        if (key==='technique' && !pair.some(data=>data.technique)) continue;
         const row = table.insertRow();
+        if (['coffeeDose','ratio','grind','waterTemp','roomTemp','finalTemp','technique'].includes(key) && pair[0][key]!==pair[1][key]) row.className='changed';
         row.append(node('th', t(key)), ...pair.map(data => node('td', data[key] || '—')));
       }
       box.append(table);
@@ -680,6 +757,7 @@
     $('favorites').setAttribute('aria-pressed',onlyFavorites);
     renderComparison(entries);
     const visible = entries.filter(item => !onlyFavorites || item.favorite);
+    const entryIds=new Set(entries.map(item=>item.id));
     el.journalList.replaceChildren();
     if (!visible.length) el.journalList.append(node('p',t(onlyFavorites ? 'noFavorites' : 'emptyJournal')));
     const today = new Date(), yesterday = new Date(); yesterday.setDate(today.getDate()-1);
@@ -714,7 +792,15 @@
         comparing.delete(item.id); renderJournal(); renderBags(); showToast(t('deleted'));
       });
       remove.setAttribute('aria-label',t('delete'));
-      buttons.append(action(t('repeat'), () => reuse(item)),compare,remove);
+      buttons.append(action(t('repeat'), () => reuse(item)),action('Dial-In',()=>openDial(item)),compare);
+      if (item.dialFrom && dialReasons.includes(item.dialReason)) {
+        content.append(node('p',`Dial-In · ${t(item.dialReason)}`));
+        if (entryIds.has(item.dialFrom)) buttons.append(action(t('compareTrial'),()=>{
+          comparing.clear();comparing.add(item.dialFrom);comparing.add(item.id);renderJournal();
+          $('comparison').focus();$('comparison').scrollIntoView();
+        }));
+      }
+      buttons.append(remove);
       row.append(content,favorite,buttons); el.journalList.appendChild(row);
     });
   }
@@ -806,9 +892,11 @@
       $('stockNotice').hidden=false;$('stockNotice').textContent=valid()?t('lowStock'):t('invalid');return;
     }
     items.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), recipe: selected, ...snapshot(), tags:[...chosenTags],
+      dialFrom:trial?.item.id,dialReason:trial?.change.reason,
       bagId:bag?.id,beans:bag?.name??$('beans').value.trim(), roast:bag?.roast??$('roast').value, rating,
       note: el.noteInput.value.trim(), createdAt: new Date().toISOString() });
     if (!saveJournal(items)) return;
+    clearTrial();
     activeBag='';filterBag='';if (bag) { $('beans').value='';$('roast').value=''; }renderBags();
     rating = 0; el.noteInput.value = ''; onlyFavorites = false; $('favorites').setAttribute('aria-pressed',false);
     chosenTags.clear(); $('entry').close();

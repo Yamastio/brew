@@ -31,6 +31,12 @@ Use **Export** on a custom recipe and **Import recipe** on another device to tra
 
 Use the top-right settings icon to turn the 3–2–1 countdown on or off. Skip it with **Start now**.
 
+## Dial-In
+
+Open **Journal → Dial-In** on a saved brew. Choose a taste issue to preview one adjustment. Grind suggestions assume smaller numbers mean finer grounds unless you select the reverse option. Temperature changes use 2 °C steps, shown in your preferred unit. At the limits of a setting, the assistant tries another variable or suggests a pouring technique. These offline rules are starting points for experimentation.
+
+Apply loads the brew and the suggested change. The original entry stays intact. Save the next cup to link the trial to its original and compare them. Manual parameter edits end the trial. Technique reminders and the pending comparison link last for the current page session. No stock is deducted until you log the cup.
+
 ## Coffee beans
 
 Open [Collection → Coffee beans](https://brew.nancynesia.com/#coffee) to add a bag. Record the initial weight, roaster, roast date, roast level, origin, process, variety and altitude. Days since roasting use the local calendar date.

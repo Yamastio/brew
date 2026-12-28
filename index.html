@@ -22,9 +22,9 @@
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="icon" href="icon-192.png">
   <link rel="icon" type="image/svg+xml" href="brew.svg">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <script defer src="pwa.js?v=8"></script>
-  <script defer src="script.js?v=12"></script>
+  <script defer src="script.js?v=13"></script>
 </head>
 <body>
   <header><a href="#brew" class="brand"><img src="brew.svg" alt="" width="36" height="36">brew<span>.</span></a>
@@ -37,6 +37,7 @@
       <div class="recipe-panel">
         <h1 data-i18n="headline"></h1>
         <button id="activeBag" hidden></button>
+        <div id="trial" hidden><span id="trialText"></span><button id="undoTrial" data-i18n="undoTrial"></button></div>
         <button id="picker">
           <img src="switch.svg" alt=""><span><small id="brewer"></small><strong id="recipeName"></strong><span><span id="byline"></span> · <b id="duration"></b></span></span>
           <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
@@ -66,6 +67,7 @@
         <details id="timeline"><summary data-i18n="timeline"></summary><ol id="stepList"></ol></details>
         <dialog id="focusMode" aria-labelledby="focusRecipe"><div class="timer-card">
           <div class="focus-head"><button id="exitFocus" data-label="exitFocus">×</button><strong id="focusRecipe"></strong><button id="mute" data-label="soundLabel"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/><path class="slash" d="M2 2l20 20"/></svg></button></div>
+          <small id="techniqueCue" hidden></small>
           <div class="dial"><div id="bar"><div id="badge"><span></span></div><strong id="time"></strong><span id="targetTime"></span></div></div>
           <div class="instruction"><small class="micro-label"></small><h2 id="nowText" aria-live="polite"></h2><strong id="pourNow"></strong><p id="scaleTotal"></p></div>
           <div class="upcoming"><div><small data-i18n="next"></small><p id="nextText"></p></div><strong id="countdown"></strong></div>
@@ -187,12 +189,21 @@
     <div id="overviewScroll" tabindex="0"><ol id="overviewList"></ol></div>
     <div class="overview-actions"><button id="overviewToggle"></button><button class="primary" data-close data-i18n="backTimer"></button></div>
   </dialog>
+  <dialog id="dialIn" class="sheet" aria-labelledby="dialTitle">
+    <div class="row"><h2 id="dialTitle">Dial-In</h2><button data-close data-label="close">×</button></div>
+    <strong id="dialSource"></strong><p id="dialParams" class="hint"></p>
+    <fieldset><legend data-i18n="tasteQuestion"></legend><div id="tasteOptions"></div></fieldset>
+    <label id="grinderDirection" hidden><input type="checkbox" id="reverseClicks"><span data-i18n="reverseClicks"></span></label>
+    <div id="dialAdvice" aria-live="polite" hidden><strong id="dialChange"></strong><p id="dialReason"></p></div>
+    <p class="hint" data-i18n="dialHint"></p>
+    <button id="applyDial" class="primary" data-i18n="applyDial" disabled></button>
+  </dialog>
   <dialog id="about" class="sheet" aria-labelledby="aboutTitle">
     <div class="row"><h2 id="aboutTitle" data-i18n="about"></h2><button data-close data-label="close">×</button></div>
     <img src="brew.svg" width="76" height="76" alt="">
     <h2>brew. <small>by Nancynesia</small></h2>
     <p>Better coffee, one pour at a time.</p>
-    <p data-i18n="credits"></p><p class="hint">Brew v2.6 · MIT · © 2026 Nancynesia</p>
+    <p data-i18n="credits"></p><p class="hint">Brew v2.7 · MIT · © 2026 Nancynesia</p>
     <a href="https://nancynesia.com/" target="_blank" rel="noopener">nancynesia.com ↗</a>
   </dialog>
   <div class="toast" id="toast" role="status"></div>

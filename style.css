@@ -251,3 +251,22 @@ header .brand{margin-right:auto}
 #activeBag,#bagFilter,#stockNotice{background:var(--sage);padding:10px 14px;border-radius:14px;margin-bottom:10px;font-size:14px}
 #bagError{color:var(--accent)}
 #bagError:empty{display:none}
+#dialSource,#dialChange,#trialText{overflow-wrap:anywhere}
+#dialParams{margin-top:5px;font-variant-numeric:tabular-nums}
+#dialIn fieldset{margin:18px 0 10px}
+#dialIn legend{font-weight:700;margin-bottom:10px}
+#tasteOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#tasteOptions button{background:var(--card);border:1px solid var(--line);font-size:14px;padding:6px}
+#tasteOptions button:last-child{grid-column:1/-1}
+#tasteOptions button[aria-pressed=true],.journal-entry nav button:nth-child(2){background:var(--primary);color:var(--on)}
+#grinderDirection,#trial{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.45}
+#reverseClicks{flex:none;width:20px;height:20px;accent-color:var(--primary)}
+#dialAdvice,#trial{background:var(--sage);padding:14px;border-radius:16px;margin:10px 0}
+#dialReason{margin-top:6px;font-size:14px;line-height:1.45}
+#applyDial{margin-top:14px}
+#trial{justify-content:space-between;padding:6px 12px}
+#undoTrial{color:var(--accent);flex:none}
+#techniqueCue{color:#ffcb8e;font-size:15px;font-weight:700}
+#comparison tr.changed{background:var(--sage);font-weight:700}
+@media(max-height:760px){#tasteOptions button{min-height:44px}#dialAdvice{padding:10px}#dialIn fieldset{margin-top:12px}}
+@media(max-width:390px){.journal-entry nav button{padding:0 6px;font-size:12px}.journal-entry nav button:last-child{width:40px}}
