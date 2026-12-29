@@ -41,6 +41,9 @@ Mobile-first coffee guide in Indonesian and English. Adjust dose, ratio, grind a
 | V60 | [Japanese Iced Coffee](https://brew.nancynesia.com/?recipe=iced&dose=20) | 2:30 |
 | Hario Switch | Hybrid Method | 2:00 |
 | Hario Switch | New Hybrid Method | 3:30 |
+| Hario Switch | [Full Immersion Switch](https://brew.nancynesia.com/?recipe=immersion) | 4:30–5:30 |
+
+**Full Immersion Switch:** Start with 16 g coffee, 28 clicks and 210 g water at 97 °C (1:13.1). Close the switch, add coffee and pour all the water. Stir gently three times at 0:15 and once at 3:00. Open at 4:00. Log the cup when drained, typically between 4:30 and 5:30. Estimated yield: 178–185 ml.
 
 These are adaptations with suggested timings. For Tetsu Kasuya’s 4:6, balance changes the first two pours (40% combined). Strength splits the remaining 60% into one, two or three pours. Ultimate and Better 1 Cup adapt James Hoffmann’s methods; 1-2-1 adapts Lance Hedrick’s long bloom. For iced coffee, put 40% of the water weight in the server as ice and tare before pouring. Scale targets count hot water only.
 

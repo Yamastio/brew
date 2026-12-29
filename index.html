@@ -26,7 +26,7 @@
   <script defer src="pwa.js?v=17"></script>
   <script defer src="qrcode.js?v=18"></script>
   <script defer src="brew-card.js?v=18"></script>
-  <script defer src="script.js?v=18"></script>
+  <script defer src="script.js?v=19"></script>
 </head>
 <body>
   <header><a href="#brew" class="brand" aria-label="Mr. Brew"><img src="brew.svg?v=17" alt="Mr." width="40" height="40">Brew</a>
@@ -62,6 +62,7 @@
         </fieldset>
         <div class="water"><div><small data-i18n="totalWater"></small><strong id="totalWater"></strong></div><div><span data-i18n="hotWater"></span><b id="hotWater"></b></div><div><span data-i18n="roomWater"></span><b id="roomWater"></b></div></div>
         <p class="hint" id="icePrep" data-i18n="icePrep" hidden></p>
+        <p class="hint" id="yieldHint" hidden></p>
         <div class="cta"><button id="startBrew" class="primary"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg><span></span></button><button id="stop" data-i18n="reset" hidden></button></div>
         <button id="saveCopy" hidden data-i18n="saveCopy"></button>
       </div>
@@ -147,7 +148,7 @@
       <div class="grid">
         <label><span data-i18n="equipment"></span><select id="customBrewer"><option>V60</option><option>Switch</option><option value="iced">V60 · Iced</option></select></label>
         <label><span data-i18n="coffeeDose"></span> (g)<input required type="number" id="customDose" min="5" max="40" step="0.5"></label>
-        <label><span data-i18n="ratio"></span> (1:x)<input required type="number" id="customRatio" min="8" max="25" step="0.5"></label>
+        <label><span data-i18n="ratio"></span> (1:x)<input required type="number" id="customRatio" min="8" max="25" step="0.1"></label>
         <label><span data-i18n="waterTemp"></span> (°C)<input required type="number" id="customTemp" min="60" max="100" step="any"></label>
         <label id="coolField"><span data-i18n="finalTemp"></span> (°C)<input type="number" id="customCool" min="0" max="100" step="any"></label>
       </div>
@@ -220,7 +221,7 @@
     <img src="brew.svg?v=17" width="76" height="76" alt="">
     <h2>Mr. Brew <small>by Nancynesia</small></h2>
     <p>Better coffee, one pour at a time.</p>
-    <p data-i18n="credits"></p><p class="hint">Mr. Brew v2.9 · MIT · © 2026 Nancynesia</p>
+    <p data-i18n="credits"></p><p class="hint">Mr. Brew v2.9.1 · MIT · © 2026 Nancynesia</p>
     <a href="https://nancynesia.com/" target="_blank" rel="noopener">nancynesia.com ↗</a>
   </dialog>
   <div class="toast" id="toast" role="status"></div>

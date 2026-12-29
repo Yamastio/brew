@@ -59,6 +59,18 @@
         stage(80,3.6,'Tuang sisa air panas','Pour the remaining hot water','Tuangan akhir','Final pour'),drain(105),
         stage(150,0,'Angkat V60, putar teko hingga es larut','Lift the V60 and swirl until the ice melts','Sajikan','Serve')]
     },
+    immersion: {
+      name:'Full Immersion Switch', dose:16, grind:28, totalRatio:13.1, hotTemp:97, finishFrom:270, endTime:330,
+      description:{id:'16 g kopi · 210 g air · 28 klik · 97°C. Estimasi hasil 178–185 ml.',en:'16 g coffee · 210 g water · 28 clicks · 97°C. Estimated yield: 178–185 ml.'},
+      steps:[
+        {...stage(0,1,'Tutup switch, masukkan kopi, lalu tuang seluruh air','Close the switch, add coffee, then pour all the water','Imersi','Immersion'),sw:'Tutup'},
+        {...stage(15,0,'Aduk perlahan 3 kali','Stir gently three times','Imersi','Immersion'),sw:'Tutup'},
+        {...stage(180,0,'Aduk perlahan sekali','Stir gently once','Imersi','Immersion'),sw:'Tutup'},
+        {...stage(240,0,'Buka switch','Open the switch','Biarkan air menetes','Let the coffee drain'),sw:'Buka'},
+        {...stage(270,0,'Cek aliran. Jika sudah selesai, sajikan','Check the flow. Serve when drained','Estimasi selesai 4:30–5:30','Estimated finish 4:30–5:30'),sw:'Buka'},
+        {...stage(330,0,'Angkat Switch setelah aliran berhenti dan sajikan','Remove the Switch once drained and serve','Estimasi selesai','Estimated finish'),sw:'Buka'}
+      ]
+    },
     hybrid: {
       name: { id: 'Hybrid Method', en: 'Hybrid Method' },
       description: { id: 'Perkolasi dulu, imersi di tuangan akhir.', en: 'Percolate first, finish with immersion.' },
@@ -172,7 +184,9 @@
     });
   }
   const isV60 = () => currentRecipe().brewer === 'V60';
-  const activeFields = () => isV60() ? ['dose','ratio','grind','hotTemp',...(selected==='kasuya'?['balance','strength']:[])] : fields;
+  const singleTemp = () => isV60() || selected==='immersion';
+  const durationText = r => r.finishFrom ? `${fmt(r.finishFrom)}–${fmt(r.endTime)}` : fmt(r.endTime);
+  const activeFields = () => singleTemp() ? ['dose','ratio','grind','hotTemp',...(selected==='kasuya'?['balance','strength']:[])] : fields;
   function setProfile(source) {
     for (const [key,fallback] of [['balance','balanced'],['strength','strong']]) {
       $(key).value = source[key];
@@ -187,7 +201,7 @@
   }
   function valid() {
     return activeFields().every(key => $(key).value !== '' && $(key).validity.valid) &&
-      (isV60() || (readTemp('roomTemp') <= readTemp('coolTemp') && readTemp('coolTemp') <= readTemp('hotTemp')));
+      (singleTemp() || (readTemp('roomTemp') <= readTemp('coolTemp') && readTemp('coolTemp') <= readTemp('hotTemp')));
   }
   function navigate() {
     const insights=location.hash==='#insights';
@@ -236,24 +250,31 @@
 
   function renderRecipes() {
     $('brewer').textContent = isV60() ? 'HARIO V60' : 'HARIO SWITCH';
-    $('byline').textContent = selected==='custom' ? t('mine') : currentRecipe().author || (isV60() ? (language === 'id' ? '3 tuangan' : '3 pours') : 'Tetsu Kasuya');
+    $('byline').textContent = selected==='immersion' ? (language==='id'?'1 tuangan':'1 pour') : selected==='custom' ? t('mine') : currentRecipe().author || (isV60() ? (language === 'id' ? '3 tuangan' : '3 pours') : 'Tetsu Kasuya');
+    el.ratio.step=selected==='immersion'||selected==='custom'?'0.1':'0.5';
     $('picker').querySelector('img').src = isV60() ? 'v60.svg' : 'switch.svg';
     const iced = isIced();
     $('profile').hidden = selected !== 'kasuya';
-    $('advanced').hidden = isV60();
+    $('advanced').hidden = singleTemp();
     $('icePrep').hidden = !iced;
-    el.roomWater.parentElement.hidden = isV60() && !iced;
+    el.roomWater.parentElement.hidden = singleTemp() && !iced;
     el.totalWater.previousElementSibling.textContent = t(iced?'icedTotal':'totalWater');
     el.roomWater.previousElementSibling.textContent = t(iced?'ice':'roomWater');
-    el.hotWater.previousElementSibling.textContent = t(isV60() && !iced ? 'waterTemp' : 'hotWater');
+    el.hotWater.previousElementSibling.textContent = t(singleTemp() && !iced ? 'waterTemp' : 'hotWater');
     $('recipeName').textContent = localized(currentRecipe().name);
-    $('duration').textContent = fmt(currentRecipe().endTime);
+    $('duration').textContent = durationText(currentRecipe());
     $('saveCopy').hidden=selected!=='custom' || collection.items.some(isCurrentCopy);
     if (selected==='custom') setCustom(custom);
     if (['recipes','collection'].includes(page)) renderLibrary();
   }
 
   $('picker').onclick = () => { location.hash='recipes'; };
+  function applyRecipeDefaults() {
+    const r=currentRecipe();
+    if(r.dose) el.dose.value=r.dose;
+    if(r.grind) el.grind.value=r.grind;
+    el.ratio.value=r.totalRatio;
+  }
   function chooseRecipe(key, definition) {
     if ((running || base>0) && !confirm(t('replaceAsk'))) return;
     clearTrial();
@@ -261,9 +282,9 @@
     if (key !== selected || definition) {
       selected = key;
       if (definition) { setCustom(definition); el.dose.value=definition.dose; }
-      el.ratio.value = currentRecipe().totalRatio;
+      applyRecipeDefaults();
       el.hotTemp.value = displayTemp(currentRecipe().hotTemp ?? 90);
-      if (!isV60()) el.coolTemp.value = displayTemp(currentRecipe().coolTemp);
+      if (!singleTemp()) el.coolTemp.value = displayTemp(currentRecipe().coolTemp);
       resetTimer(); renderRecipes(); updateInfo(); saveSettings();
     }
     location.hash='brew';
@@ -275,7 +296,7 @@
       const ice = Math.round(total*0.4);
       return {total,ice,hot:Math.round(total)-ice,room:0};
     }
-    if (isV60()) return {total,hot:total,room:0};
+    if (singleTemp()) return {total,hot:total,room:0};
     const recipeScale = totalRatio / r.totalRatio;
     const before = Math.min(r.hotRatio * recipeScale, totalRatio) * grams;
     const finalPour = Math.max(0, total - before);
@@ -304,9 +325,9 @@
       }
       if (Object.hasOwn(RECIPES,params.get('recipe'))) {
         selected = params.get('recipe'); el.hotTemp.value = currentRecipe().hotTemp ?? 90;
-        el.ratio.value = currentRecipe().totalRatio;
+        applyRecipeDefaults();
         if (selected==='kasuya') setProfile(Object.fromEntries(params));
-        if (!isV60()) el.coolTemp.value = currentRecipe().coolTemp;
+        if (!singleTemp()) el.coolTemp.value = currentRecipe().coolTemp;
       }
       activeFields().forEach(key => { if (fields.includes(key) && params.has(key)) $(key).value = params.get(key); });
     } catch (_) { showToast(t('invalidRecipe')); }
@@ -316,7 +337,9 @@
     const water = calcWater(), r = currentRecipe();
     $('journalRecipe').textContent = `${localized(r.name)} · ${dose()} g · 1:${ratio()}`;
     el.totalWater.innerHTML = Math.round(water.total) + ' <small>g</small>';
-    el.hotWater.textContent = isV60() ? el.hotTemp.value + $('unit').value : (Math.round(water.total)-Math.round(water.room)) + ' ml';
+    el.hotWater.textContent = singleTemp() ? el.hotTemp.value + $('unit').value : (Math.round(water.total)-Math.round(water.room)) + ' ml';
+    $('yieldHint').hidden=selected!=='immersion'||dose()!==16||Math.round(water.total)!==210||!valid();
+    $('yieldHint').textContent=language==='id'?'Estimasi hasil: 178–185 ml':'Estimated yield: 178–185 ml';
     el.roomWater.textContent = Math.round(water.room) + ' ml';
     if (isIced()) {
       el.hotWater.textContent = water.hot + ' g';
@@ -496,7 +519,7 @@
     el.startBrew.querySelector('span').textContent = t(finished ? 'logCup' : started ? 'focus' : 'startBrew');
     el.badge.classList.toggle('running', running);
     const state = t(finished ? 'done' : running ? 'brewing' : started ? 'paused' : 'ready');
-    el.goBtn.textContent = t(finished ? 'logCup' : running ? 'pause' : started ? 'resume' : 'start');
+    el.goBtn.textContent = t(finished || e>=currentRecipe().finishFrom ? 'logCup' : running ? 'pause' : started ? 'resume' : 'start');
     const step = steps[Math.max(0, idx)];
     const status = focusMode.querySelector('.micro-label');
     status.textContent = finished ? t('done') : isV60() ? localized(step.note) : `Switch: ${t(step.sw === 'Buka' ? 'open' : 'close')}`;
@@ -1017,6 +1040,9 @@
     if (!running && !base) startTimer();
   }
   el.goBtn.addEventListener('click', () => {
+    if (elapsed()>=currentRecipe().finishFrom && base<currentRecipe().endTime) {
+      closeFocus();resetTimer();$('add').click();return;
+    }
     if (running) pauseTimer();
     else if (base > 0 && base < currentRecipe().endTime) startTimer();
     else beginOrLog();
@@ -1087,7 +1113,7 @@
     const range=(v,min,max)=>Number.isFinite(v) && v>=min && v<=max;
     const text=(s,max)=>typeof s==='string' && s.trim().length>0 && s.length<=max;
     return d && text(d.name,48) && ['V60','Switch','iced'].includes(d.brewer) &&
-      range(d.dose,5,40) && Number.isInteger(d.dose*2) && range(d.ratio,8,25) && Number.isInteger(d.ratio*2) &&
+      range(d.dose,5,40) && Number.isInteger(d.dose*2) && range(d.ratio,8,25) && Number.isInteger(d.ratio*10) &&
       range(d.temp,60,100) && range(d.cool,0,d.temp) && Number.isInteger(d.end) && range(d.end,1,5999) &&
       Array.isArray(d.steps) && d.steps.length>0 && d.steps.length<=24 && d.steps.every((s,i)=>
         s && text(s.text,120) && Number.isInteger(s.at) && (i ? s.at>d.steps[i-1].at : s.at===0) && s.at<d.end &&
@@ -1134,10 +1160,10 @@
       const group=pinned?'favorites':own?'mine':brewer;
       const detail=own?`${brewer} · ${r.dose} g · 1:${r.ratio}`:localized(r.description);
       if (page==='collection' && !pinned && !own) continue;
-      if (![name,brewer,detail,r.author||(!own&&!r.brewer?'Tetsu Kasuya':'')].join(' ').toLowerCase().includes(search)) continue;
+      if (![name,brewer,detail,r.author||(!own&&!r.brewer&&key!=='immersion'?'Tetsu Kasuya':'')].join(' ').toLowerCase().includes(search)) continue;
       const card=node('article','');card.className='library-card';
       const use=action('',()=>chooseRecipe(own?'custom':key,own?r:null));
-      use.className='recipe-use';use.append(node('strong',name),node('small',`${fmt(own?r.end:r.endTime)} · ${detail}`));
+      use.className='recipe-use';use.append(node('strong',name),node('small',`${own?fmt(r.end):durationText(r)} · ${detail}`));
       if (own?isCurrentCopy(r):selected===key) card.classList.add('selected');
       const pin=action(pinned?'★':'☆',()=>persist(items,pinned?pins.filter(id=>id!==key):[key,...pins]),pinned);
       pin.setAttribute('aria-label',`${t('favorites')} · ${name}`);pin.className='pin';
@@ -1171,7 +1197,7 @@
     }
   });
   function copyBuiltin(key) {
-    const r=RECIPES[key], grams=el.dose.validity.valid?dose():15, factor=key==='iced'?0.6:1;
+    const r=RECIPES[key], grams=r.dose??(el.dose.validity.valid?dose():15), factor=key==='iced'?0.6:1;
     const sum=r.steps.reduce((n,s)=>n+(s.pourRatio||0),0);
     return {name:localized(r.name),brewer:key==='iced'?'iced':r.brewer||'Switch',dose:grams,ratio:r.totalRatio,temp:r.hotTemp||90,cool:r.coolTemp||70,end:r.endTime,
       steps:r.steps.slice(0,-1).map(s=>({at:s.t,text:localized(s.text),grams:+((s.pourRatio||0)*grams*r.totalRatio*factor/sum).toFixed(3),sw:s.sw||'Buka',temp:s.temp||'hot'}))};
@@ -1394,8 +1420,8 @@
   $('screen').disabled = !navigator.wakeLock;
   loadSettings();
   const params = recipeParams();
-  if (prefs.defaultDose && !params.has('dose') && selected!=='custom') el.dose.value=prefs.defaultDose;
-  if (prefs.defaultGrind && !params.has('grind')) el.grind.value=prefs.defaultGrind;
+  if (prefs.defaultDose && !params.has('dose') && selected!=='custom' && selected!=='immersion') el.dose.value=prefs.defaultDose;
+  if (prefs.defaultGrind && !params.has('grind') && selected!=='immersion') el.grind.value=prefs.defaultGrind;
   setTemps(temperatures.map(key => Number($(key).value)));
   $('timeline').open = matchMedia('(min-width:900px)').matches;
   theme();translatePage();navigate();
