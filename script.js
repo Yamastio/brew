@@ -6,6 +6,20 @@
   function stage(t, pourRatio, id, en, noteId, noteEn = noteId) {
     return {t, label:fmt(t), pourRatio, temp:pourRatio ? 'hot' : null, text:{id,en}, note:{id:noteId,en:noteEn}};
   }
+  function longImmersion(bypass = false) {
+    const finish = bypass
+      ? ['Setelah tiris, angkat Switch. Tambah 30–50 g air panas ke cangkir sesuai selera','Once drained, lift the Switch. Add 30–50 g hot water to the cup to taste']
+      : ['Setelah tiris, angkat Switch, putar server perlahan dan sajikan','Once drained, lift the Switch, gently swirl the server and serve'];
+    return [
+      {...stage(0,1,'Tutup Switch, masukkan kopi dan tuang air seduh','Close the Switch, add coffee and pour the brewing water','Imersi','Immersion'),sw:'Tutup'},
+      {...stage(15,0,'Aduk perlahan 5 kali hingga semua bubuk basah','Stir gently five times to wet all grounds','Imersi','Immersion'),sw:'Tutup'},
+      {...stage(60,0,'Biarkan kopi terendam tanpa diaduk','Leave to steep undisturbed','Imersi','Immersion'),sw:'Tutup'},
+      {...stage(180,0,'Aduk perlahan 2 kali, lalu diamkan','Stir gently twice, then let steep','Imersi','Immersion'),sw:'Tutup'},
+      {...stage(300,0,'Buka Switch','Open the Switch','Biarkan air menetes','Let the coffee drain'),sw:'Buka'},
+      {...stage(330,0,...finish,'Estimasi selesai 5:30–6:30','Estimated finish 5:30–6:30'),sw:'Buka'},
+      {...stage(390,0,bypass?'Setelah tiris, sajikan dengan total 30–50 g air tambahan':'Sajikan setelah tiris',bypass?'Once drained, serve with 30–50 g extra water in total':'Serve once drained','Estimasi selesai','Estimated finish'),sw:'Buka'}
+    ];
+  }
   const bloom = (weight, seconds) => stage(0,weight,'Basahi semua bubuk, putar V60 perlahan','Wet the grounds and gently swirl',`Bloom ${seconds} dtk`,`Bloom ${seconds}s`);
   const drain = t => stage(t,0,'Putar V60 perlahan, biarkan air turun','Gently swirl and let drain','Drawdown');
   const serve = t => stage(t,0,'Angkat V60 dan sajikan','Lift the V60 and serve','Target waktu','Target time');
@@ -60,8 +74,8 @@
         stage(150,0,'Angkat V60, putar teko hingga es larut','Lift the V60 and swirl until the ice melts','Sajikan','Serve')]
     },
     immersion: {
-      name:'Full Immersion Switch', dose:16, grind:28, totalRatio:13.1, hotTemp:97, finishFrom:270, endTime:330,
-      description:{id:'16 g kopi · 210 g air · 28 klik · 97°C. Estimasi hasil 178–185 ml.',en:'16 g coffee · 210 g water · 28 clicks · 97°C. Estimated yield: 178–185 ml.'},
+      name:'Full Immersion Switch', dose:16, grind:25, totalRatio:13.1, hotTemp:97, finishFrom:270, endTime:330, yieldMl:'178–185',
+      description:{id:'16 g kopi · 210 g air · 25 klik · 97°C. Estimasi hasil 178–185 ml.',en:'16 g coffee · 210 g water · 25 clicks · 97°C. Estimated yield: 178–185 ml.'},
       steps:[
         {...stage(0,1,'Tutup switch, masukkan kopi, lalu tuang seluruh air','Close the switch, add coffee, then pour all the water','Imersi','Immersion'),sw:'Tutup'},
         {...stage(15,0,'Aduk perlahan 3 kali','Stir gently three times','Imersi','Immersion'),sw:'Tutup'},
@@ -70,6 +84,16 @@
         {...stage(270,0,'Cek aliran. Jika sudah selesai, sajikan','Check the flow. Serve when drained','Estimasi selesai 4:30–5:30','Estimated finish 4:30–5:30'),sw:'Buka'},
         {...stage(330,0,'Angkat Switch setelah aliran berhenti dan sajikan','Remove the Switch once drained and serve','Estimasi selesai','Estimated finish'),sw:'Buka'}
       ]
+    },
+    bold: {
+      name:'Bold Immersion Switch', dose:16, grind:24, totalRatio:12, hotTemp:98, finishFrom:330, endTime:390, yieldMl:'160–168',
+      description:{id:'16 g kopi · 192 g air · 24 klik · 98°C. Lebih pekat, untuk pencinta kopi pahit.',en:'16 g coffee · 192 g water · 24 clicks · 98°C. A stronger cup for fans of bitterness.'},
+      steps:longImmersion()
+    },
+    americano: {
+      name:'Switch Americano Style', dose:16, grind:24, totalRatio:10, hotTemp:98, finishFrom:330, endTime:390,
+      description:{id:'16 g kopi · 160 g air seduh · 24 klik · 98°C. Tambah 30–50 g air panas di cangkir.',en:'16 g coffee · 160 g brewing water · 24 clicks · 98°C. Add 30–50 g hot water in the cup.'},
+      steps:longImmersion(true)
     },
     hybrid: {
       name: { id: 'Hybrid Method', en: 'Hybrid Method' },
@@ -184,7 +208,8 @@
     });
   }
   const isV60 = () => currentRecipe().brewer === 'V60';
-  const singleTemp = () => isV60() || selected==='immersion';
+  const isImmersion = () => !!currentRecipe().finishFrom;
+  const singleTemp = () => isV60() || isImmersion();
   const durationText = r => r.finishFrom ? `${fmt(r.finishFrom)}–${fmt(r.endTime)}` : fmt(r.endTime);
   const activeFields = () => singleTemp() ? ['dose','ratio','grind','hotTemp',...(selected==='kasuya'?['balance','strength']:[])] : fields;
   function setProfile(source) {
@@ -250,15 +275,15 @@
 
   function renderRecipes() {
     $('brewer').textContent = isV60() ? 'HARIO V60' : 'HARIO SWITCH';
-    $('byline').textContent = selected==='immersion' ? (language==='id'?'1 tuangan':'1 pour') : selected==='custom' ? t('mine') : currentRecipe().author || (isV60() ? (language === 'id' ? '3 tuangan' : '3 pours') : 'Tetsu Kasuya');
-    el.ratio.step=selected==='immersion'||selected==='custom'?'0.1':'0.5';
+    $('byline').textContent = isImmersion() ? (language==='id'?'1 tuangan':'1 pour') : selected==='custom' ? t('mine') : currentRecipe().author || (isV60() ? (language === 'id' ? '3 tuangan' : '3 pours') : 'Tetsu Kasuya');
+    el.ratio.step=isImmersion()||selected==='custom'?'0.1':'0.5';
     $('picker').querySelector('img').src = isV60() ? 'v60.svg' : 'switch.svg';
     const iced = isIced();
     $('profile').hidden = selected !== 'kasuya';
     $('advanced').hidden = singleTemp();
     $('icePrep').hidden = !iced;
     el.roomWater.parentElement.hidden = singleTemp() && !iced;
-    el.totalWater.previousElementSibling.textContent = t(iced?'icedTotal':'totalWater');
+    el.totalWater.previousElementSibling.textContent = selected==='americano' ? (language==='id'?'Air seduh':'Brew water') : t(iced?'icedTotal':'totalWater');
     el.roomWater.previousElementSibling.textContent = t(iced?'ice':'roomWater');
     el.hotWater.previousElementSibling.textContent = t(singleTemp() && !iced ? 'waterTemp' : 'hotWater');
     $('recipeName').textContent = localized(currentRecipe().name);
@@ -338,8 +363,11 @@
     $('journalRecipe').textContent = `${localized(r.name)} · ${dose()} g · 1:${ratio()}`;
     el.totalWater.innerHTML = Math.round(water.total) + ' <small>g</small>';
     el.hotWater.textContent = singleTemp() ? el.hotTemp.value + $('unit').value : (Math.round(water.total)-Math.round(water.room)) + ' ml';
-    $('yieldHint').hidden=selected!=='immersion'||dose()!==16||Math.round(water.total)!==210||!valid();
-    $('yieldHint').textContent=language==='id'?'Estimasi hasil: 178–185 ml':'Estimated yield: 178–185 ml';
+    const showYield = r.yieldMl && dose()===r.dose && ratio()===r.totalRatio;
+    $('yieldHint').hidden=!valid() || (!showYield && selected!=='americano');
+    $('yieldHint').textContent=selected==='americano'
+      ? (language==='id'?'Siapkan 30–50 g air panas terpisah untuk ditambahkan ke cangkir setelah tiris.':'Reserve an extra 30–50 g hot water to add to the cup after draining.')
+      : (language==='id'?'Estimasi hasil: ':'Estimated yield: ')+r.yieldMl+' ml';
     el.roomWater.textContent = Math.round(water.room) + ' ml';
     if (isIced()) {
       el.hotWater.textContent = water.hot + ' g';
@@ -1160,7 +1188,7 @@
       const group=pinned?'favorites':own?'mine':brewer;
       const detail=own?`${brewer} · ${r.dose} g · 1:${r.ratio}`:localized(r.description);
       if (page==='collection' && !pinned && !own) continue;
-      if (![name,brewer,detail,r.author||(!own&&!r.brewer&&key!=='immersion'?'Tetsu Kasuya':'')].join(' ').toLowerCase().includes(search)) continue;
+      if (![name,brewer,detail,r.author||(!own&&!r.brewer&&!r.finishFrom?'Tetsu Kasuya':'')].join(' ').toLowerCase().includes(search)) continue;
       const card=node('article','');card.className='library-card';
       const use=action('',()=>chooseRecipe(own?'custom':key,own?r:null));
       use.className='recipe-use';use.append(node('strong',name),node('small',`${own?fmt(r.end):durationText(r)} · ${detail}`));
@@ -1420,8 +1448,8 @@
   $('screen').disabled = !navigator.wakeLock;
   loadSettings();
   const params = recipeParams();
-  if (prefs.defaultDose && !params.has('dose') && selected!=='custom' && selected!=='immersion') el.dose.value=prefs.defaultDose;
-  if (prefs.defaultGrind && !params.has('grind') && selected!=='immersion') el.grind.value=prefs.defaultGrind;
+  if (prefs.defaultDose && !params.has('dose') && selected!=='custom' && !isImmersion()) el.dose.value=prefs.defaultDose;
+  if (prefs.defaultGrind && !params.has('grind') && !isImmersion()) el.grind.value=prefs.defaultGrind;
   setTemps(temperatures.map(key => Number($(key).value)));
   $('timeline').open = matchMedia('(min-width:900px)').matches;
   theme();translatePage();navigate();
